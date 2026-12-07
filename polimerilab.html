@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoliLab 3D – Polimeri in Odontotecnica</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts: Inter & Atkinson Hyperlegible for DSA mode -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* DSA / High Legibility Mode */
+    body.dsa-mode {
+      font-family: 'Atkinson Hyperlegible', 'Verdana', sans-serif !important;
+      letter-spacing: 0.045em !important;
+      word-spacing: 0.14em !important;
+      line-height: 1.8 !important;
+      background-color: #faf8f2 !important;
+      color: #111827 !important;
+    }
+    body.dsa-mode p, body.dsa-mode li, body.dsa-mode span, body.dsa-mode button {
+      line-height: 1.75 !important;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Canvas responsive container */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-teal-600 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/>
+            <path d="M8.2 7.2L15.8 7.2M7.3 8.2L10.8 15.8M16.7 8.2L13.2 15.8"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
+            PoliLab <span class="text-cyan-400">3D</span>
+          </h1>
+          <p id="hdr-subtitle" class="text-xs text-slate-300 leading-tight"></p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Language + DSA Toggle -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Language Switcher -->
+        <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700" role="group" aria-label="Language selector">
+          <button onclick="setLang('it')" id="btn-lang-it" class="px-2.5 py-1.5 text-xs font-bold rounded-lg transition">🇮🇹 ITA</button>
+          <button onclick="setLang('es')" id="btn-lang-es" class="px-2.5 py-1.5 text-xs font-bold rounded-lg transition">🇪🇸 ESP</button>
+          <button onclick="setLang('en')" id="btn-lang-en" class="px-2.5 py-1.5 text-xs font-bold rounded-lg transition">🇬🇧 ENG</button>
+        </div>
+
+        <!-- DSA / High Legibility Toggle -->
+        <button onclick="toggleDSA()" id="btn-dsa" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-400/50 bg-slate-800 text-amber-300 hover:bg-slate-700 transition flex items-center gap-1.5">
+          <span>Aa</span>
+          <span id="lbl-dsa"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-slate-800/90 border-t border-slate-700/80 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1 py-1.5 min-w-max" id="main-nav">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- TAB 1: 3D POLYMER VIEWER -->
+    <section id="tab-3d" class="tab-section space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800 mb-2" id="t3d-badge"></span>
+            <h2 class="text-2xl font-extrabold text-slate-900" id="t3d-title"></h2>
+            <p class="text-sm text-slate-600 mt-1" id="t3d-desc"></p>
+          </div>
+          <!-- Structure selector -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setPolymer3D('linear')" id="btn-3d-linear" class="px-4 py-2.5 rounded-xl text-sm font-bold transition shadow-sm"></button>
+            <button onclick="setPolymer3D('branched')" id="btn-3d-branched" class="px-4 py-2.5 rounded-xl text-sm font-bold transition shadow-sm"></button>
+            <button onclick="setPolymer3D('crosslinked')" id="btn-3d-crosslinked" class="px-4 py-2.5 rounded-xl text-sm font-bold transition shadow-sm"></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- 3D Viewport -->
+          <div class="lg:col-span-2 flex flex-col">
+            <div class="canvas-box rounded-2xl bg-slate-950 border border-slate-800 h-[360px] sm:h-[430px] shadow-inner" id="three-container">
+              <!-- Three.js canvas injected here -->
+              <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 pointer-events-none" id="t3d-hint"></div>
+              <div class="absolute bottom-3 right-3 flex gap-2">
+                <button onclick="zoom3D(-1.2)" class="w-9 h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white font-bold border border-slate-600">+</button>
+                <button onclick="zoom3D(1.2)" class="w-9 h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white font-bold border border-slate-600">−</button>
+                <button onclick="reset3DCamera()" class="px-3 h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600" id="btn-3d-reset"></button>
+              </div>
+            </div>
+
+            <!-- Color Legend -->
+            <div class="mt-3 flex flex-wrap items-center gap-4 bg-slate-100 rounded-xl p-3 text-xs font-semibold text-slate-700 border border-slate-200">
+              <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-cyan-400 inline-block shadow"></span><span id="leg-mono"></span></div>
+              <div class="flex items-center gap-2"><span class="w-5 h-1.5 rounded bg-slate-400 inline-block"></span><span id="leg-cov"></span></div>
+              <div class="flex items-center gap-2"><span class="w-5 h-1.5 rounded bg-amber-500 inline-block"></span><span id="leg-cross"></span></div>
+              <div class="flex items-center gap-2"><span class="w-5 h-0.5 border-b-2 border-dashed border-emerald-400 inline-block"></span><span id="leg-sec"></span></div>
+            </div>
+          </div>
+
+          <!-- Info & Comparative Properties Card -->
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 mb-2" id="t3d-info-title"></h3>
+              <p class="text-sm text-slate-700 leading-relaxed mb-4" id="t3d-info-text"></p>
+
+              <div class="space-y-2.5">
+                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                  <div class="text-xs font-bold text-slate-500 uppercase" id="lbl-prop-func"></div>
+                  <div class="text-sm font-bold text-slate-900 mt-0.5" id="val-prop-func"></div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                  <div class="text-xs font-bold text-slate-500 uppercase" id="lbl-prop-tg"></div>
+                  <div class="text-sm font-bold text-slate-900 mt-0.5" id="val-prop-tg"></div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                  <div class="text-xs font-bold text-slate-500 uppercase" id="lbl-prop-rig"></div>
+                  <div class="text-sm font-bold text-slate-900 mt-0.5" id="val-prop-rig"></div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                  <div class="text-xs font-bold text-slate-500 uppercase" id="lbl-prop-therm"></div>
+                  <div class="text-sm font-bold text-slate-900 mt-0.5" id="val-prop-therm"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LAB 1 - THERMOPLASTIC TO THERMOSET -->
+    <section id="tab-lab1" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-2" id="l1-badge"></span>
+        <h2 class="text-2xl font-extrabold text-slate-900" id="l1-title"></h2>
+        <p class="text-sm text-slate-600 mt-1 mb-5" id="l1-desc"></p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Controls & Status -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
+              <!-- Temperature Slider -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="slider-temp" class="text-sm font-bold text-slate-800" id="l1-lbl-temp"></label>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-cyan-300 font-mono font-bold text-sm" id="l1-val-temp">25 °C</span>
+                </div>
+                <input type="range" id="slider-temp" min="20" max="300" value="25" class="w-full accent-cyan-600 cursor-pointer" oninput="onLab1Input()" />
+                <div class="flex justify-between text-[11px] font-semibold text-slate-500 mt-1">
+                  <span>20°C</span>
+                  <span class="text-amber-600 font-bold" id="l1-tg-mark">Tg ≈ 105°C</span>
+                  <span>300°C</span>
+                </div>
+              </div>
+
+              <!-- Crosslinking Slider -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="slider-cross" class="text-sm font-bold text-slate-800" id="l1-lbl-cross"></label>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-600 text-white font-mono font-bold text-sm" id="l1-val-cross">0 %</span>
+                </div>
+                <input type="range" id="slider-cross" min="0" max="100" value="0" class="w-full accent-amber-600 cursor-pointer" oninput="onLab1Input()" />
+                <div class="flex justify-between text-[11px] font-semibold text-slate-500 mt-1">
+                  <span id="l1-cross-low"></span>
+                  <span id="l1-cross-high"></span>
+                </div>
+              </div>
+
+              <!-- Thermal Cycle Button -->
+              <div class="pt-2 flex flex-wrap gap-2">
+                <button onclick="startThermalCycle()" id="btn-thermal-cycle" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm shadow transition"></button>
+                <button onclick="resetLab1()" id="btn-l1-reset" class="py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition"></button>
+              </div>
+            </div>
+
+            <!-- Live State Box -->
+            <div class="p-4 rounded-2xl border-2 transition" id="l1-status-box">
+              <div class="text-xs font-bold uppercase tracking-wider opacity-75" id="l1-state-lbl"></div>
+              <div class="text-lg font-extrabold mt-0.5" id="l1-state-title"></div>
+              <p class="text-sm mt-1.5 leading-relaxed" id="l1-state-desc"></p>
+            </div>
+
+            <!-- Dental Connection Box -->
+            <div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-4">
+              <h4 class="text-sm font-extrabold text-cyan-900 mb-1" id="l1-dental-title"></h4>
+              <p class="text-xs text-cyan-900/90 leading-relaxed" id="l1-dental-text"></p>
+            </div>
+          </div>
+
+          <!-- Visualizations: 2D Molecular Canvas + Young's Modulus Graph -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-slate-950 rounded-2xl p-3 border border-slate-800">
+              <div class="flex justify-between items-center text-xs text-slate-300 mb-2 px-1">
+                <span class="font-bold" id="l1-canvas-title"></span>
+                <span class="font-mono text-amber-400" id="l1-cycle-badge"></span>
+              </div>
+              <canvas id="canvas-lab1" class="w-full h-[250px] rounded-xl bg-slate-900 block"></canvas>
+            </div>
+
+            <!-- Young's Modulus vs Temperature Graph -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="text-sm font-extrabold text-slate-800" id="l1-graph-title"></h4>
+                <span class="text-xs font-semibold text-slate-500" id="l1-graph-sub"></span>
+              </div>
+              <canvas id="canvas-lab1-graph" class="w-full h-[170px] block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LAB 2 - RADICALS, ACTIVATIONS & 3 PHASES -->
+    <section id="tab-lab2" class="tab-section hidden space-y-6">
+      <!-- Part A: 4 Activation Methods -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 mb-2" id="l2a-badge"></span>
+        <h2 class="text-2xl font-extrabold text-slate-900" id="l2a-title"></h2>
+        <p class="text-sm text-slate-600 mt-1 mb-4" id="l2a-desc"></p>
+
+        <!-- Free radical callout -->
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl mb-5">
+          <h4 class="text-sm font-extrabold text-amber-900" id="l2a-rad-title"></h4>
+          <p class="text-xs sm:text-sm text-amber-900/90 mt-1" id="l2a-rad-text"></p>
+        </div>
+
+        <!-- 4 Activation Buttons -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-5">
+          <button onclick="setActivationMethod('thermal')" id="btn-act-thermal" class="p-3 rounded-xl text-left border-2 transition"></button>
+          <button onclick="setActivationMethod('chemical')" id="btn-act-chemical" class="p-3 rounded-xl text-left border-2 transition"></button>
+          <button onclick="setActivationMethod('photo')" id="btn-act-photo" class="p-3 rounded-xl text-left border-2 transition"></button>
+          <button onclick="setActivationMethod('microwave')" id="btn-act-microwave" class="p-3 rounded-xl text-left border-2 transition"></button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-3 border border-slate-800">
+            <canvas id="canvas-lab2a" class="w-full h-[210px] rounded-xl bg-slate-900 block"></canvas>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <h3 class="text-lg font-extrabold text-slate-900" id="l2a-detail-title"></h3>
+            <div class="font-mono text-xs bg-slate-900 text-cyan-300 px-3 py-2 rounded-lg" id="l2a-detail-eq"></div>
+            <p class="text-sm text-slate-700 leading-relaxed" id="l2a-detail-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: 3 Phases + Residual Monomer Simulator -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 mb-2" id="l2b-badge"></span>
+        <h2 class="text-2xl font-extrabold text-slate-900" id="l2b-title"></h2>
+        <p class="text-sm text-slate-600 mt-1 mb-5" id="l2b-desc"></p>
+
+        <!-- Phase selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+          <button onclick="setPolyPhase(1)" id="btn-phase-1" class="p-3.5 rounded-xl border-2 text-left transition"></button>
+          <button onclick="setPolyPhase(2)" id="btn-phase-2" class="p-3.5 rounded-xl border-2 text-left transition"></button>
+          <button onclick="setPolyPhase(3)" id="btn-phase-3" class="p-3.5 rounded-xl border-2 text-left transition"></button>
+        </div>
+
+        <!-- Auto Cycle & Reset Controls -->
+        <div class="flex flex-wrap gap-2.5 mb-5">
+          <button onclick="startLab2BAutoCycle()" id="btn-l2b-auto" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition flex items-center gap-2"></button>
+          <button onclick="resetLab2BSim(1)" id="btn-l2b-reset" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition"></button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Animation Canvas & Live KPI Telemetry -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-950 rounded-2xl p-3 border border-slate-800">
+              <canvas id="canvas-lab2b" class="w-full h-[340px] sm:h-[380px] rounded-xl bg-slate-900 block"></canvas>
+              <!-- Compact Legend -->
+              <div class="mt-2.5 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-300 px-1">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span><span id="leg2b-rad"></span></span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span><span id="leg2b-chain"></span></span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span><span id="leg2b-closed"></span></span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-400 inline-block"></span><span id="leg2b-inhib"></span></span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 ring-2 ring-rose-400/60 inline-block"></span><span id="leg2b-res"></span></span>
+              </div>
+            </div>
+
+            <!-- 4-KPI Real-Time Telemetry Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="bg-amber-50 rounded-xl p-3 border border-amber-200">
+                <div class="text-[11px] font-bold text-amber-800 uppercase" id="l2b-lbl-active"></div>
+                <div class="text-xl font-extrabold text-amber-700 font-mono mt-0.5" id="l2b-val-active">12</div>
+              </div>
+              <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
+                <div class="text-[11px] font-bold text-emerald-800 uppercase" id="l2b-lbl-closed"></div>
+                <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5" id="l2b-val-closed">0</div>
+              </div>
+              <div class="bg-cyan-50 rounded-xl p-3 border border-cyan-200">
+                <div class="text-[11px] font-bold text-cyan-800 uppercase" id="l2b-lbl-conv"></div>
+                <div class="text-xl font-extrabold text-cyan-700 font-mono mt-0.5" id="l2b-val-conv">0 %</div>
+              </div>
+              <div class="rounded-xl p-3 border-2 transition" id="l2b-res-card">
+                <div class="text-[11px] font-bold uppercase" id="l2b-lbl-res"></div>
+                <div class="text-xl font-extrabold font-mono mt-0.5" id="l2b-val-res">100 %</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls for Inhibitors & Early Termination -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+              <h3 class="text-base font-extrabold text-slate-900 mb-1" id="l2b-phase-title"></h3>
+              <div class="font-mono text-xs bg-slate-900 text-emerald-300 px-3 py-2 rounded-lg mb-2" id="l2b-phase-eq"></div>
+              <p class="text-sm text-slate-700 leading-relaxed" id="l2b-phase-text"></p>
+            </div>
+
+            <!-- Interactive Residual Monomer Control -->
+            <div class="bg-rose-50 rounded-2xl p-4 border border-rose-200 space-y-3">
+              <h4 class="text-sm font-extrabold text-rose-900 flex items-center gap-2">
+                <span>⚠️</span>
+                <span id="l2b-ctrl-title"></span>
+              </h4>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-rose-900 mb-1">
+                  <label for="slider-inhib" id="l2b-lbl-inhib"></label>
+                  <span id="l2b-val-inhib">0%</span>
+                </div>
+                <input type="range" id="slider-inhib" min="0" max="100" value="0" class="w-full accent-rose-600 cursor-pointer" oninput="syncLab2BInhibitors()" />
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <label class="flex items-center gap-1.5 text-xs font-bold bg-white px-2.5 py-1.5 rounded-lg border border-rose-200 cursor-pointer">
+                  <input type="checkbox" id="chk-o2" onchange="syncLab2BInhibitors()" class="accent-rose-600" />
+                  <span id="lbl-chk-o2"></span>
+                </label>
+                <label class="flex items-center gap-1.5 text-xs font-bold bg-white px-2.5 py-1.5 rounded-lg border border-rose-200 cursor-pointer">
+                  <input type="checkbox" id="chk-hq" onchange="syncLab2BInhibitors()" class="accent-rose-600" />
+                  <span id="lbl-chk-hq"></span>
+                </label>
+                <label class="flex items-center gap-1.5 text-xs font-bold bg-white px-2.5 py-1.5 rounded-lg border border-rose-200 cursor-pointer">
+                  <input type="checkbox" id="chk-eug" onchange="syncLab2BInhibitors()" class="accent-rose-600" />
+                  <span id="lbl-chk-eug"></span>
+                </label>
+              </div>
+
+              <p class="text-xs text-rose-900/90 leading-relaxed bg-white/80 p-3 rounded-xl border border-rose-200" id="l2b-clinical-warn"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GLOSSARY -->
+    <section id="tab-glossary" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-1" id="glo-title"></h2>
+        <p class="text-sm text-slate-600 mb-4" id="glo-desc"></p>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-5">
+          <input type="text" id="glo-search" oninput="renderGlossary()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-sm" />
+          <div class="flex flex-wrap gap-1.5" id="glo-filters"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="glo-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900" id="fc-title"></h2>
+            <p class="text-sm text-slate-600" id="fc-desc"></p>
+          </div>
+          <button onclick="shuffleFlashcards()" id="btn-fc-shuffle" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition"></button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="mb-5">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+            <span id="fc-counter">1 / 16</span>
+            <span class="text-emerald-600" id="fc-known-count"></span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="fc-progress" class="h-full bg-cyan-600 transition-all duration-300" style="width: 6%"></div>
+          </div>
+        </div>
+
+        <!-- 3D Card -->
+        <div class="perspective-1000 w-full h-[260px] sm:h-[280px] cursor-pointer mb-5" onclick="flipFlashcard()">
+          <div id="fc-inner" class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-lg border border-slate-700">
+              <span class="text-xs uppercase tracking-widest text-cyan-400 font-bold mb-3" id="fc-front-lbl"></span>
+              <h3 class="text-xl sm:text-2xl font-extrabold leading-snug" id="fc-front-text"></h3>
+              <span class="text-xs text-slate-400 mt-5" id="fc-tap-hint"></span>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-gradient-to-br from-cyan-50 to-white text-slate-900 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-lg border-2 border-cyan-400">
+              <span class="text-xs uppercase tracking-widest text-cyan-700 font-bold mb-3" id="fc-back-lbl"></span>
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" id="fc-back-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition" id="btn-fc-prev"></button>
+          <div class="flex gap-2">
+            <button onclick="markFlashcard(false)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm border border-amber-300 transition" id="btn-fc-review"></button>
+            <button onclick="markFlashcard(true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition" id="btn-fc-known"></button>
+          </div>
+          <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition" id="btn-fc-next"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: QUIZ -->
+    <section id="tab-quiz" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900" id="qz-title"></h2>
+            <p class="text-sm text-slate-600" id="qz-desc"></p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-cyan-100 text-cyan-900 font-extrabold text-sm" id="qz-score-badge"></span>
+        </div>
+
+        <div id="qz-body"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: HANGMAN (20 PHRASES) -->
+    <section id="tab-hangman" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900" id="hm-title"></h2>
+            <p class="text-sm text-slate-600" id="hm-desc"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-extrabold text-sm" id="hm-solved-badge"></span>
+            <select id="hm-select" onchange="selectHangmanPhrase(this.value)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- SVG Hangman -->
+          <div class="lg:col-span-4 flex flex-col items-center bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <svg viewBox="0 0 200 220" class="w-48 h-52">
+              <!-- Gallows -->
+              <line x1="20" y1="205" x2="140" y2="205" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+              <line x1="55" y1="205" x2="55" y2="20" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+              <line x1="55" y1="20" x2="135" y2="20" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+              <line x1="135" y1="20" x2="135" y2="45" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+              <!-- 6 Body Parts -->
+              <circle id="hm-p1" cx="135" cy="63" r="18" stroke="#e11d48" stroke-width="4" fill="none" class="hidden"/>
+              <line id="hm-p2" x1="135" y1="81" x2="135" y2="135" stroke="#e11d48" stroke-width="4" stroke-linecap="round" class="hidden"/>
+              <line id="hm-p3" x1="135" y1="95" x2="108" y2="120" stroke="#e11d48" stroke-width="4" stroke-linecap="round" class="hidden"/>
+              <line id="hm-p4" x1="135" y1="95" x2="162" y2="120" stroke="#e11d48" stroke-width="4" stroke-linecap="round" class="hidden"/>
+              <line id="hm-p5" x1="135" y1="135" x2="112" y2="172" stroke="#e11d48" stroke-width="4" stroke-linecap="round" class="hidden"/>
+              <line id="hm-p6" x1="135" y1="135" x2="158" y2="172" stroke="#e11d48" stroke-width="4" stroke-linecap="round" class="hidden"/>
+            </svg>
+            <div class="text-sm font-bold text-slate-700 mt-2" id="hm-attempts"></div>
+          </div>
+
+          <!-- Phrase + Hint + Keyboard -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-3.5 text-sm text-cyan-950">
+              <span class="font-extrabold uppercase text-xs text-cyan-700 mr-2" id="hm-hint-lbl"></span>
+              <span id="hm-hint-text" class="font-medium"></span>
+            </div>
+
+            <!-- Word display -->
+            <div id="hm-word-display" class="flex flex-wrap gap-y-3 gap-x-4 justify-center py-3"></div>
+
+            <!-- Status Banner -->
+            <div id="hm-status" class="hidden p-3.5 rounded-xl text-center font-bold text-sm"></div>
+
+            <!-- Keyboard A-Z -->
+            <div id="hm-keyboard" class="flex flex-wrap justify-center gap-1.5"></div>
+
+            <!-- Next Phrase -->
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="resetCurrentHangman()" id="btn-hm-retry" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold transition"></button>
+              <button onclick="nextHangmanPhrase()" id="btn-hm-next" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow transition"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: TEACHER GUIDE (PASSWORD PROTECTED) -->
+    <section id="tab-teacher" class="tab-section hidden space-y-5">
+      <!-- Login View -->
+      <div id="teacher-login" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-md mx-auto text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-2xl shadow">🔒</div>
+        <h2 class="text-xl font-extrabold text-slate-900" id="tg-login-title"></h2>
+        <p class="text-sm text-slate-600" id="tg-login-desc"></p>
+        <div class="space-y-3">
+          <input type="password" id="teacher-pwd" onkeydown="if(event.key==='Enter') unlockTeacher()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-center font-mono" />
+          <p id="teacher-pwd-err" class="text-xs font-bold text-rose-600 hidden"></p>
+          <button onclick="unlockTeacher()" id="btn-tg-unlock" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition shadow"></button>
+        </div>
+      </div>
+
+      <!-- Unlocked Content -->
+      <div id="teacher-content" class="hidden space-y-6">
+        <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold" id="tg-panel-title"></h2>
+            <p class="text-xs text-slate-300 mt-0.5" id="tg-panel-sub"></p>
+          </div>
+          <button onclick="logoutTeacher()" id="btn-tg-logout" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition"></button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="teacher-cards"></div>
+
+        <!-- Quiz Keys -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-3" id="tg-quiz-keys-title"></h3>
+          <div class="space-y-3" id="tg-quiz-keys-list"></div>
+        </div>
+
+        <!-- 20 Hangman Phrases List -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-3" id="tg-hm-list-title"></h3>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700 list-decimal list-inside" id="tg-hm-list"></ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    <span id="footer-text"></span>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & TRI-LINGUAL DICTIONARY (ITA / ESP / ENG)
+    // =========================================================================
+    let currentLang = 'it';
+    let currentTab = '3d';
+    let isTeacherUnlocked = false;
+    let currentPoly3D = 'linear';
+
+    const UI = {
+      it: {
+        subtitle: "Scienza dei Materiali Dentali • Modulo 2: Polimeri",
+        dsa: "Modalità DSA",
+        tabs: [
+          { id: '3d', icon: '🧬', label: 'Visuale 3D' },
+          { id: 'lab1', icon: '🔥', label: 'Lab 1: Termo' },
+          { id: 'lab2', icon: '⚡', label: 'Lab 2: Radicali' },
+          { id: 'glossary', icon: '📖', label: 'Glossario' },
+          { id: 'flashcards', icon: '🗂️', label: 'Flashcards' },
+          { id: 'quiz', icon: '✅', label: 'Quiz (12)' },
+          { id: 'hangman', icon: '🎯', label: 'Impiccato (20)' },
+          { id: 'teacher', icon: '🔒', label: 'Guida Docente' }
+        ],
+        // 3D
+        t3dBadge: "VISUALIZZATORE MOLECOLARE 3D",
+        t3dTitle: "Architettura 3D delle Catene Polimeriche",
+        t3dDesc: "Trascina per ruotare il modello nello spazio tridimensionale e confronta struttura lineare, ramificata e reticolata.",
+        t3dHint: "🖱️ Trascina per ruotare • Rotella o +/- per zoom",
+        t3dReset: "Reset",
+        btnLinear: "1. Lineare",
+        btnBranched: "2. Ramificata",
+        btnCross: "3. Reticolata",
+        legMono: "Unità monomerica (C)",
+        legCov: "Legame covalente forte",
+        legCross: "Ponte trasversale (Reticolazione)",
+        legSec: "Legami secondari deboli",
+        lblFunc: "Funzionalità Monomeri",
+        lblTg: "Comportamento rispetto a Tg",
+        lblRig: "Rigidità e Resistenza Solventi",
+        lblTherm: "Lavorabilità Termica",
+        poly3DInfo: {
+          linear: {
+            title: "Struttura Lineare (Piatto di Spaghetti)",
+            text: "Lunghe macromolecole separate e aggrovigliate come spaghetti. Tra le catene agiscono solo deboli legami secondari: scaldando sopra Tg le catene scorrono facilmente.",
+            func: "Monomeri bifunzionali (2 punti di legame)",
+            tg: "Sotto Tg vetroso/fragile; sopra Tg scorre (termoplastico)",
+            rig: "Bassa/media rigidità; soggetto a rigonfiamento da solventi",
+            therm: "Reversibile: rammollisce col calore e indurisce raffreddando"
+          },
+          branched: {
+            title: "Struttura Ramificata",
+            text: "Catena principale lineare da cui si dipanano catene laterali. Le ramificazioni ostacolano l'impaccamento ordinato (riducono la cristallinità) ma non creano una rete unica.",
+            func: "Monomeri polifunzionali (≥ 3 punti di legame)",
+            tg: "Comportamento termoplastico con maggiore ingombro sterico",
+            rig: "Densità e compattezza inferiori rispetto alle lineari ordinate",
+            therm: "Ancora lavorabile a caldo se priva di ponti tra catene"
+          },
+          crosslinked: {
+            title: "Struttura Reticolata (Cross-linked)",
+            text: "Le catene sono unite da numerosi ponti covalenti trasversali formando un'unica enorme macromolecola 3D. Le catene non possono più scorrere l'una sull'altra.",
+            func: "Monomeri polifunzionali + Agenti reticolanti",
+            tg: "Non fonde sopra Tg; ad alte T° si decompone/degrada",
+            rig: "Alta rigidità (fragile come ceramica), alta resistenza ai solventi",
+            therm: "Termoindurente (irreversibile): nessuna rilavorazione termica"
+          }
+        },
+        // Lab 1
+        l1Badge: "LABORATORIO VIRTUALE 1",
+        l1Title: "Passaggio da Termoplastico a Termoindurente",
+        l1Desc: "Esplora come Temperatura (rispetto a Tg) e grado di Reticolazione determinano lo scorrimento delle catene e la reversibilità termica.",
+        l1LblTemp: "Temperatura (°C)",
+        l1LblCross: "Agente Reticolante / Reticolazione (%)",
+        l1CrossLow: "0% Termoplastico (Lineare)",
+        l1CrossHigh: "100% Termoindurente (Reticolato)",
+        l1CycleBtn: "▶ Avvia Ciclo Termico (Riscalda → Raffredda → Riscalda)",
+        l1ResetBtn: "Reset",
+        l1StateLbl: "Stato Fisico & Comportamento",
+        l1CanvasTitle: "Simulazione Dinamica delle Catene Polimeriche",
+        l1GraphTitle: "Diagramma Modulo di Young (E) vs Temperatura",
+        l1GraphSub: "Rigidezza meccanica al variare di T°",
+        l1DentalTitle: "🦷 Collegamento Odontotecnico",
+        l1DentalText: "Il PMMA (resina acrilica) è un polimero termoplastico, ma in odontotecnica si aggiungono agenti reticolanti per aumentare la resistenza ai solventi e ridurre l'assorbimento d'acqua. Le resine fenoliche (bachelite) ed epossidiche sono termoindurenti; i polimeri IPN intrecciano catene termoplastiche in un reticolo termoindurente.",
+        // Lab 2
+        l2aBadge: "LABORATORIO VIRTUALE 2 • PARTE A",
+        l2aTitle: "Attivazione dell'Iniziatore e Formazione dei Radicali Liberi",
+        l2aDesc: "Seleziona uno dei 4 metodi di attivazione usati in ambito dentale per osservare la scissione dell'iniziatore.",
+        l2aRadTitle: "Cos'è un Radicale Libero (I•)?",
+        l2aRadText: "È una particella estremamente reattiva dotata di un elettrone spaiato. Tende immediatamente a riformare il doppietto elettronico attaccando il doppio legame insaturo (C=C) dei monomeri.",
+        actMethods: {
+          thermal: {
+            short: "1. Termica",
+            sub: "Calore 50–100°C",
+            title: "Attivazione Termica (es. Perossido di Benzoile)",
+            eq: "R–O–O–R (50–100°C) ⟶ 2 R–O•  (I–I ⟶ 2 I•)",
+            text: "Il riscaldamento tra 50°C e 100°C rompe il legame instabile O–O del perossido di benzoile generando due radicali liberi. È il meccanismo classico delle resine acriliche termopolimerizzanti."
+          },
+          chemical: {
+            short: "2. Chimica",
+            sub: "T° Ambiente + Attivatore",
+            title: "Attivazione Chimica (Autopolimerizzanti)",
+            eq: "Iniziatore + Attivatore Chimico (T amb.) ⟶ 2 I•",
+            text: "I radicali liberi sono prodotti a temperatura ambiente tramite reazione chimica tra l'iniziatore (es. perossido) e un attivatore chimico (es. ammina terziaria). Utilizzata per riparazioni e provvisori."
+          },
+          photo: {
+            short: "3. Fotochimica",
+            sub: "Luce Visibile",
+            title: "Attivazione Fotochimica (Fotopolimerizzanti)",
+            eq: "Fotoiniziatore + hν (Luce visibile) ⟶ Radicali•",
+            text: "Un fascio di luce visibile a temperatura ambiente attiva il fotoiniziatore (es. canforochinone), generando radicali liberi su comando. Tipica delle resine composite dentali."
+          },
+          microwave: {
+            short: "4. Microonde",
+            sub: "Onde Elettromagnetiche",
+            title: "Attivazione tramite Microonde",
+            eq: "Iniziatore + Microonde (λ, f opportune) ⟶ 2 I•",
+            text: "Microonde di lunghezza d'onda e frequenza opportune generano calore rapido e uniforme all'interno della massa resinosa, decomponendo l'iniziatore in radicali liberi in tempi ridotti."
+          }
+        },
+        l2bBadge: "LABORATORIO VIRTUALE 2 • PARTE B (FOCUS CRITICO)",
+        l2bTitle: "Le 3 Fasi della Poliaddizione Radicalica e il Monomero Residuo",
+        l2bDesc: "Osserva passo-passo le 3 fasi. La FASE DI CHIUSURA è determinante: se avviene precocemente o in presenza di inibitori, resta molto monomero residuo libero!",
+        phases: {
+          1: {
+            short: "Fase 1: Iniziazione",
+            sub: "Attivazione monomero",
+            title: "1. Periodo di Iniziazione",
+            eq: "I–I ⟶ 2 I•  |  I• + CH₂=CH₂ ⟶ I–CH₂–CH₂•",
+            text: "L'iniziatore decomposto in radicale libero (I•) apre il doppio legame C=C del monomero insaturo, trasferendo l'elettrone spaiato all'estremità del monomero."
+          },
+          2: {
+            short: "Fase 2: Propagazione",
+            sub: "Crescita rapida a catena",
+            title: "2. Periodo di Propagazione",
+            eq: "IM• + M ⟶ IMM• ⟶ IMMM• ... ⟶ (CH₂–CH₂)n",
+            text: "La catena cresce rapidissimamente per addizione successiva di monomeri senza eliminazione di molecole piccole. Il grado di polimerizzazione (n) e il peso molecolare aumentano drasticamente."
+          },
+          3: {
+            short: "Fase 3: Chiusura",
+            sub: "⚠️ Determina Monomero Residuo",
+            title: "3. Periodo di Chiusura (Terminazione)",
+            eq: "R₁• + R₂• ⟶ R₁–R₂   oppure   R• + Inibitore ⟶ Catena morta",
+            text: "La crescita termina per accoppiamento diretto di due radicali o per reazione con un iniziatore/inibitore. Questa fase è DETERMINANTE: una chiusura precoce lascia monomeri non legati (monomero residuo)."
+          }
+        },
+        l2bLblDp: "Grado di Polimerizzazione",
+        l2bLblActive: "Catene Attive (R•)",
+        l2bLblClosed: "Catene Chiuse",
+        l2bLblConv: "Polimerizzato",
+        l2bLblRes: "Monomero Residuo",
+        l2bAutoBtn: "▶ Avvia Ciclo Automatico (1 → 2 → 3)",
+        l2bResetBtn: "🔄 Reset Camera",
+        leg2bRad: "Radicale attivo (I• / R•)",
+        leg2bChain: "Catena in crescita",
+        leg2bClosed: "Chiusura / Accoppiamento",
+        leg2bInhib: "Inibitore (O₂/HQ/Eug)",
+        leg2bRes: "Monomero Residuo",
+        l2bCtrlTitle: "Simulatore Inibitori & Chiusura Precoce",
+        l2bLblInhib: "Intensità Chiusura Precoce / Inibizione",
+        chkO2: "Ossigeno (Aria)",
+        chkHq: "Idrochinone",
+        chkEug: "Eugenolo",
+        // Glossary
+        gloTitle: "Glossario Triidioma dei Polimeri",
+        gloDesc: "Cerca o filtra per categoria i 24 termini fondamentali del Modulo 2.",
+        gloPlaceholder: "Cerca un termine (es. Tg, Radicale, Ebanite)...",
+        gloCats: { all: "Tutti", struct: "Struttura", poly: "Polimerizzazione", prop: "Proprietà", elast: "Elastomeri & Additivi" },
+        // Flashcards
+        fcTitle: "Flashcards Interattive (16 Carte)",
+        fcDesc: "Clicca sulla carta per girarla e verifica la tua preparazione.",
+        fcShuffle: "🔀 Mescola",
+        fcFrontLbl: "Domanda / Concetto",
+        fcBackLbl: "Risposta Tecnica",
+        fcTapHint: "Clicca per girare la carta",
+        fcPrev: "← Prec.",
+        fcNext: "Succ. →",
+        fcReview: "Da ripassare",
+        fcKnown: "✓ Conosco",
+        fcKnownCount: "Conosciute",
+        // Quiz
+        qzTitle: "Quiz di Verifica – Modulo 2",
+        qzDesc: "12 domande a scelta multipla con distrattori tecnici credibili e feedback immediato.",
+        qzScore: "Punteggio",
+        qzNext: "Prossima Domanda →",
+        qzFinish: "Vedi Risultato Finale",
+        qzRestart: "🔄 Ripeti Quiz",
+        qzCorrect: "Corretto!",
+        qzWrong: "Risposta non corretta.",
+        // Hangman
+        hmTitle: "Gioco dell'Impiccato – 20 Frasi sui Polimeri",
+        hmDesc: "Indovina le 20 espressioni chiave della scienza dei materiali dentali usando tastiera cliccabile o fisica.",
+        hmSolved: "Risolte",
+        hmHintLbl: "Indizio:",
+        hmAttempts: "Tentativi rimasti:",
+        hmRetry: "🔄 Riprova Frase",
+        hmNext: "Prossima Frase →",
+        hmWin: "🎉 Ottimo! Hai indovinato la frase!",
+        hmLose: "❌ Tentativi esauriti! La frase era:",
+        // Teacher
+        tgLoginTitle: "Area Riservata Docente",
+        tgLoginDesc: "Inserisci la password docente per accedere a mappa didattica, strategie DSA, chiavi del quiz e lista delle 20 frasi.",
+        tgPwdPlaceholder: "Password docente...",
+        tgUnlock: "Sblocca Guida Docente",
+        tgErr: "Password errata. Riprova.",
+        tgPanelTitle: "👩‍🏫 Guida Docente – Modulo 2: Polimeri",
+        tgPanelSub: "Materiale didattico riservato per classi 3ª–5ª Odontotecnico",
+        tgLogout: "🔒 Esci (Blocca)",
+        tgQuizKeysTitle: "Chiavi Commentate delle 12 Domande del Quiz",
+        tgHmListTitle: "Elenco Completo delle 20 Frasi dell'Impiccato (ITA)",
+        footer: "PoliLab 3D • App Didattica per Scienza dei Materiali Dentali (Modulo 2: Polimeri)"
+      },
+
+      es: {
+        subtitle: "Ciencia de los Materiales Dentales • Módulo 2: Polímeros",
+        dsa: "Modo Dislexia",
+        tabs: [
+          { id: '3d', icon: '🧬', label: 'Vista 3D' },
+          { id: 'lab1', icon: '🔥', label: 'Lab 1: Termo' },
+          { id: 'lab2', icon: '⚡', label: 'Lab 2: Radicales' },
+          { id: 'glossary', icon: '📖', label: 'Glosario' },
+          { id: 'flashcards', icon: '🗂️', label: 'Tarjetas' },
+          { id: 'quiz', icon: '✅', label: 'Test (12)' },
+          { id: 'hangman', icon: '🎯', label: 'Ahorcado (20)' },
+          { id: 'teacher', icon: '🔒', label: 'Guía Docente' }
+        ],
+        t3dBadge: "VISOR MOLECULAR 3D",
+        t3dTitle: "Arquitectura 3D de las Cadenas Poliméricas",
+        t3dDesc: "Arrastra para rotar el modelo en 3D y compara las estructuras lineal, ramificada y reticulada.",
+        t3dHint: "🖱️ Arrastra para rotar • Rueda o +/- para zoom",
+        t3dReset: "Reset",
+        btnLinear: "1. Lineal",
+        btnBranched: "2. Ramificada",
+        btnCross: "3. Reticulada",
+        legMono: "Unidad monomérica (C)",
+        legCov: "Enlace covalente fuerte",
+        legCross: "Puente transversal (Reticulación)",
+        legSec: "Enlaces secundarios débiles",
+        lblFunc: "Funcionalidad de Monómeros",
+        lblTg: "Comportamiento respecto a Tg",
+        lblRig: "Rigidez y Resistencia a Solventes",
+        lblTherm: "Procesabilidad Térmica",
+        poly3DInfo: {
+          linear: {
+            title: "Estructura Lineal (Plato de Espaguetis)",
+            text: "Largas macromoléculas separadas y enredadas como espaguetis. Entre cadenas solo actúan enlaces secundarios débiles: al calentar por encima de Tg deslizan fácilmente.",
+            func: "Monómeros bifuncionales (2 puntos de unión)",
+            tg: "Bajo Tg vítreo/frágil; sobre Tg fluye (termoplástico)",
+            rig: "Rigidez baja/media; sensible al hinchamiento por solventes",
+            therm: "Reversible: se ablanda con calor y endurece al enfriar"
+          },
+          branched: {
+            title: "Estructura Ramificada",
+            text: "Cadena principal lineal con ramificaciones laterales. Las ramas dificultan el empaquetamiento ordenado (baja cristalinidad) pero no forman una red única.",
+            func: "Monómeros polifuncionales (≥ 3 puntos de unión)",
+            tg: "Comportamiento termoplástico con mayor impedimento estérico",
+            rig: "Menor densidad y compacidad frente a las lineales ordenadas",
+            therm: "Aún moldeable en caliente si no hay puentes entre cadenas"
+          },
+          crosslinked: {
+            title: "Estructura Reticulada (Cross-linked)",
+            text: "Las cadenas están unidas por numerosos puentes covalentes transversales formando una sola gran macromolécula 3D. Las cadenas ya no pueden deslizarse.",
+            func: "Monómeros polifuncionales + Agentes reticulantes",
+            tg: "No funde sobre Tg; a altas temperaturas se descompone",
+            rig: "Alta rigidez (frágil como cerámica), alta resistencia a solventes",
+            therm: "Termoestable (irreversible): no admite nuevo moldeo térmico"
+          }
+        },
+        l1Badge: "LABORATORIO VIRTUAL 1",
+        l1Title: "Paso de Termoplástico a Termoestable",
+        l1Desc: "Explora cómo la Temperatura (respecto a Tg) y el grado de Reticulación determinan el deslizamiento de cadenas y la reversibilidad térmica.",
+        l1LblTemp: "Temperatura (°C)",
+        l1LblCross: "Agente Reticulante / Reticulación (%)",
+        l1CrossLow: "0% Termoplástico (Lineal)",
+        l1CrossHigh: "100% Termoestable (Reticulado)",
+        l1CycleBtn: "▶ Iniciar Ciclo Térmico (Calentar → Enfriar → Calentar)",
+        l1ResetBtn: "Reset",
+        l1StateLbl: "Estado Físico y Comportamiento",
+        l1CanvasTitle: "Simulación Dinámica de Cadenas Poliméricas",
+        l1GraphTitle: "Gráfico Módulo de Young (E) vs Temperatura",
+        l1GraphSub: "Rigidez mecánica según T°",
+        l1DentalTitle: "🦷 Conexión Protésica Dental",
+        l1DentalText: "El PMMA (resina acrílica) es termoplástico, pero en laboratorio dental se añaden agentes reticulantes para mejorar la resistencia a solventes y reducir la absorción de agua. Las resinas fenólicas (baquelita) y epóxicas son termoestables; los polímeros IPN entrelazan cadenas termoplásticas en una red termoestable.",
+        l2aBadge: "LABORATORIO VIRTUAL 2 • PARTE A",
+        l2aTitle: "Activación del Iniciador y Formación de Radicales Libres",
+        l2aDesc: "Selecciona uno de los 4 métodos de activación dental para observar la descomposición del iniciador.",
+        l2aRadTitle: "¿Qué es un Radical Libre (I•)?",
+        l2aRadText: "Es una partícula muy reactiva con un electrón desapareado. Tiende inmediatamente a recuperar el par electrónico atacando el doble enlace insaturado (C=C) de los monómeros.",
+        actMethods: {
+          thermal: {
+            short: "1. Térmica",
+            sub: "Calor 50–100°C",
+            title: "Activación Térmica (ej. Peróxido de Benzoilo)",
+            eq: "R–O–O–R (50–100°C) ⟶ 2 R–O•  (I–I ⟶ 2 I•)",
+            text: "El calentamiento entre 50°C y 100°C rompe el enlace inestable O–O del peróxido de benzoilo generando dos radicales libres. Clásico en resinas acrílicas termopolimerizables."
+          },
+          chemical: {
+            short: "2. Química",
+            sub: "T° Ambiente + Activador",
+            title: "Activación Química (Autopolimerizables)",
+            eq: "Iniciador + Activador Químico (T amb.) ⟶ 2 I•",
+            text: "Los radicales libres se generan a temperatura ambiente por reacción química entre el iniciador y un activador químico (ej. amina terciaria). Usado en reparaciones y provisionales."
+          },
+          photo: {
+            short: "3. Fotoquímica",
+            sub: "Luz Visible",
+            title: "Activación Fotoquímica (Fotopolimerizables)",
+            eq: "Fotoiniciador + hν (Luz visible) ⟶ Radicales•",
+            text: "Un haz de luz visible a temperatura ambiente activa el fotoiniciador generando radicales libres a demanda. Característico de las resinas compuestas dentales."
+          },
+          microwave: {
+            short: "4. Microondas",
+            sub: "Ondas Electromagnéticas",
+            title: "Activación por Microondas",
+            eq: "Iniciador + Microondas (λ, f adecuadas) ⟶ 2 I•",
+            text: "Microondas de longitud de onda y frecuencia adecuadas generan calentamiento rápido y homogéneo, descomponiendo el iniciador en radicales libres en poco tiempo."
+          }
+        },
+        l2bBadge: "LABORATORIO VIRTUAL 2 • PARTE B (ENFOQUE CRÍTICO)",
+        l2bTitle: "Las 3 Fases de la Poliadición Radicalaria y el Monómero Residual",
+        l2bDesc: "Observa paso a paso las 3 fases. La FASE DE TERMINACIÓN es determinante: si ocurre prematuramente o con inhibidores, queda mucho monómero residual libre.",
+        phases: {
+          1: {
+            short: "Fase 1: Iniciación",
+            sub: "Activación del monómero",
+            title: "1. Periodo de Iniciación",
+            eq: "I–I ⟶ 2 I•  |  I• + CH₂=CH₂ ⟶ I–CH₂–CH₂•",
+            text: "El radical libre (I•) abre el doble enlace C=C del monómero insaturado, transfiriendo el electrón desapareado al extremo del monómero."
+          },
+          2: {
+            short: "Fase 2: Propagación",
+            sub: "Crecimiento rápido en cadena",
+            title: "2. Periodo de Propagación",
+            eq: "IM• + M ⟶ IMM• ⟶ IMMM• ... ⟶ (CH₂–CH₂)n",
+            text: "La cadena crece rápidamente por adición sucesiva de monómeros sin eliminar moléculas pequeñas. El grado de polimerización (n) aumenta drásticamente."
+          },
+          3: {
+            short: "Fase 3: Terminación",
+            sub: "⚠️ Determina Monómero Residual",
+            title: "3. Periodo de Terminación (Cierre)",
+            eq: "R₁• + R₂• ⟶ R₁–R₂   o   R• + Inhibidor ⟶ Cadena inactiva",
+            text: "El crecimiento cesa por acoplamiento directo de dos radicales o reacción con iniciador/inhibidor. Esta fase es DETERMINANTE: un cierre precoz deja monómeros sin enlazar (monómero residual)."
+          }
+        },
+        l2bLblDp: "Grado de Polimerización",
+        l2bLblActive: "Cadenas Activas (R•)",
+        l2bLblClosed: "Cadenas Cerradas",
+        l2bLblConv: "Polimerizado",
+        l2bLblRes: "Monómero Residual",
+        l2bAutoBtn: "▶ Iniciar Ciclo Automático (1 → 2 → 3)",
+        l2bResetBtn: "🔄 Reiniciar Cámara",
+        leg2bRad: "Radical activo (I• / R•)",
+        leg2bChain: "Cadena en crecimiento",
+        leg2bClosed: "Cierre / Acoplamiento",
+        leg2bInhib: "Inhibidor (O₂/HQ/Eug)",
+        leg2bRes: "Monómero Residual",
+        l2bCtrlTitle: "Simulador de Inhibidores y Cierre Precoz",
+        l2bLblInhib: "Intensidad de Cierre Precoz / Inhibición",
+        chkO2: "Oxígeno (Aire)",
+        chkHq: "Hidroquinona",
+        chkEug: "Eugenol",
+        gloTitle: "Glosario Trilingüe de Polímeros",
+        gloDesc: "Busca o filtra por categoría los 24 términos clave del Módulo 2.",
+        gloPlaceholder: "Buscar término (ej. Tg, Radical, Ebonita)...",
+        gloCats: { all: "Todos", struct: "Estructura", poly: "Polimerización", prop: "Propiedades", elast: "Elastómeros y Aditivos" },
+        fcTitle: "Tarjetas Interactivas (16 Cartas)",
+        fcDesc: "Haz clic en la tarjeta para girarla y comprueba tu preparación.",
+        fcShuffle: "🔀 Mezclar",
+        fcFrontLbl: "Pregunta / Concepto",
+        fcBackLbl: "Respuesta Técnica",
+        fcTapHint: "Haz clic para girar",
+        fcPrev: "← Ant.",
+        fcNext: "Sig. →",
+        fcReview: "Repasar",
+        fcKnown: "✓ Lo sé",
+        fcKnownCount: "Dominadas",
+        qzTitle: "Test de Evaluación – Módulo 2",
+        qzDesc: "12 preguntas de opción múltiple con distractores técnicos creíbles y retroalimentación inmediata.",
+        qzScore: "Puntuación",
+        qzNext: "Siguiente Pregunta →",
+        qzFinish: "Ver Resultado Final",
+        qzRestart: "🔄 Repetir Test",
+        qzCorrect: "¡Correcto!",
+        qzWrong: "Respuesta incorrecta.",
+        hmTitle: "Juego del Ahorcado – 20 Frases sobre Polímeros",
+        hmDesc: "Adivina las 20 expresiones clave de materiales dentales usando el teclado en pantalla o físico.",
+        hmSolved: "Resueltas",
+        hmHintLbl: "Pista:",
+        hmAttempts: "Intentos restantes:",
+        hmRetry: "🔄 Reintentar Frase",
+        hmNext: "Siguiente Frase →",
+        hmWin: "🎉 ¡Excelente! ¡Has adivinado la frase!",
+        hmLose: "❌ ¡Sin intentos! La frase era:",
+        tgLoginTitle: "Área Reservada Docente",
+        tgLoginDesc: "Introduce la contraseña docente para acceder al mapa didáctico, estrategias DUA/dislexia, claves del test y lista de las 20 frases.",
+        tgPwdPlaceholder: "Contraseña docente...",
+        tgUnlock: "Desbloquear Guía Docente",
+        tgErr: "Contraseña incorrecta. Inténtalo de nuevo.",
+        tgPanelTitle: "👩‍🏫 Guía Docente – Módulo 2: Polímeros",
+        tgPanelSub: "Material didáctico reservado para 3.º–5.º curso de Prótesis Dental",
+        tgLogout: "🔒 Salir (Bloquear)",
+        tgQuizKeysTitle: "Claves Comentadas de las 12 Preguntas del Test",
+        tgHmListTitle: "Lista Completa de las 20 Frases del Ahorcado (ESP)",
+        footer: "PoliLab 3D • App Didáctica para Ciencia de los Materiales Dentales (Módulo 2: Polímeros)"
+      },
+
+      en: {
+        subtitle: "Dental Materials Science • Module 2: Polymers",
+        dsa: "Dyslexia Mode",
+        tabs: [
+          { id: '3d', icon: '🧬', label: '3D Viewer' },
+          { id: 'lab1', icon: '🔥', label: 'Lab 1: Thermo' },
+          { id: 'lab2', icon: '⚡', label: 'Lab 2: Radicals' },
+          { id: 'glossary', icon: '📖', label: 'Glossary' },
+          { id: 'flashcards', icon: '🗂️', label: 'Flashcards' },
+          { id: 'quiz', icon: '✅', label: 'Quiz (12)' },
+          { id: 'hangman', icon: '🎯', label: 'Hangman (20)' },
+          { id: 'teacher', icon: '🔒', label: 'Teacher Guide' }
+        ],
+        t3dBadge: "3D MOLECULAR VIEWER",
+        t3dTitle: "3D Architecture of Polymer Chains",
+        t3dDesc: "Drag to freely rotate the 3D model and compare linear, branched, and cross-linked structures.",
+        t3dHint: "🖱️ Drag to rotate • Scroll or +/- to zoom",
+        t3dReset: "Reset",
+        btnLinear: "1. Linear",
+        btnBranched: "2. Branched",
+        btnCross: "3. Cross-linked",
+        legMono: "Monomer unit (C)",
+        legCov: "Strong covalent bond",
+        legCross: "Cross-link bridge",
+        legSec: "Weak secondary bonds",
+        lblFunc: "Monomer Functionality",
+        lblTg: "Behavior relative to Tg",
+        lblRig: "Rigidity & Solvent Resistance",
+        lblTherm: "Thermal Processability",
+        poly3DInfo: {
+          linear: {
+            title: "Linear Structure (Plate of Spaghetti)",
+            text: "Long separate entangled macromolecules like spaghetti. Only weak secondary bonds hold chains together: heating above Tg allows chains to slide easily.",
+            func: "Bifunctional monomers (2 bonding sites)",
+            tg: "Below Tg glassy/brittle; above Tg flows (thermoplastic)",
+            rig: "Low/medium rigidity; prone to solvent swelling",
+            therm: "Reversible: softens with heat and hardens on cooling"
+          },
+          branched: {
+            title: "Branched Structure",
+            text: "Linear main chain with side branches extending outward. Branches hinder close packing (reducing crystallinity) but do not form a single network.",
+            func: "Polyfunctional monomers (≥ 3 bonding sites)",
+            tg: "Thermoplastic behavior with higher steric hindrance",
+            rig: "Lower density and packing than ordered linear chains",
+            therm: "Still heat-processable if no inter-chain bridges exist"
+          },
+          crosslinked: {
+            title: "Cross-linked Structure (Network)",
+            text: "Chains are joined by numerous covalent cross-links into one giant 3D macromolecule. Chains can no longer slide past each other.",
+            func: "Polyfunctional monomers + Cross-linking agents",
+            tg: "Does not melt above Tg; decomposes at high temperatures",
+            rig: "High rigidity (ceramic-like brittleness), high solvent resistance",
+            therm: "Thermoset (irreversible): cannot be thermally reshaped"
+          }
+        },
+        l1Badge: "VIRTUAL LAB 1",
+        l1Title: "Transition from Thermoplastic to Thermoset",
+        l1Desc: "Explore how Temperature (relative to Tg) and Cross-linking (%) govern chain mobility and thermal reversibility.",
+        l1LblTemp: "Temperature (°C)",
+        l1LblCross: "Cross-linking Agent / Cross-linking (%)",
+        l1CrossLow: "0% Thermoplastic (Linear)",
+        l1CrossHigh: "100% Thermoset (Cross-linked)",
+        l1CycleBtn: "▶ Run Thermal Cycle (Heat → Cool → Reheat)",
+        l1ResetBtn: "Reset",
+        l1StateLbl: "Physical State & Behavior",
+        l1CanvasTitle: "Dynamic Polymer Chain Simulation",
+        l1GraphTitle: "Young's Modulus (E) vs Temperature",
+        l1GraphSub: "Mechanical stiffness across T°",
+        l1DentalTitle: "🦷 Dental Laboratory Connection",
+        l1DentalText: "PMMA (acrylic resin) is thermoplastic, yet cross-linking agents are added in dental prosthetics to boost solvent resistance and lower water sorption. Phenolic (bakelite) and epoxy resins are thermosets; IPN polymers interweave thermoplastic chains within a thermoset network.",
+        l2aBadge: "VIRTUAL LAB 2 • PART A",
+        l2aTitle: "Initiator Activation & Free Radical Formation",
+        l2aDesc: "Select one of the 4 dental activation methods to watch initiator decomposition.",
+        l2aRadTitle: "What is a Free Radical (I•)?",
+        l2aRadText: "An extremely reactive species carrying an unpaired electron. It immediately seeks to re-pair its electron by attacking the unsaturated double bond (C=C) of monomers.",
+        actMethods: {
+          thermal: {
+            short: "1. Thermal",
+            sub: "Heat 50–100°C",
+            title: "Thermal Activation (e.g. Benzoyl Peroxide)",
+            eq: "R–O–O–R (50–100°C) ⟶ 2 R–O•  (I–I ⟶ 2 I•)",
+            text: "Heating between 50°C and 100°C cleaves the unstable O–O bond of benzoyl peroxide, yielding two free radicals. Classic mechanism for heat-cured acrylic resins."
+          },
+          chemical: {
+            short: "2. Chemical",
+            sub: "Room Temp + Activator",
+            title: "Chemical Activation (Self-curing)",
+            eq: "Initiator + Chemical Activator (Room T) ⟶ 2 I•",
+            text: "Free radicals form at room temperature via chemical reaction between an initiator and a chemical activator (e.g. tertiary amine). Used for repairs and temporaries."
+          },
+          photo: {
+            short: "3. Photochemical",
+            sub: "Visible Light",
+            title: "Photochemical Activation (Light-cured)",
+            eq: "Photoinitiator + hν (Visible light) ⟶ Radicals•",
+            text: "A visible light beam at room temperature excites the photoinitiator, generating free radicals on demand. Standard in dental resin composites."
+          },
+          microwave: {
+            short: "4. Microwave",
+            sub: "Electromagnetic Waves",
+            title: "Microwave Activation",
+            eq: "Initiator + Microwaves (proper λ, f) ⟶ 2 I•",
+            text: "Microwaves of suitable wavelength and frequency produce rapid, uniform heating inside the resin mass, decomposing the initiator into free radicals quickly."
+          }
+        },
+        l2bBadge: "VIRTUAL LAB 2 • PART B (CRITICAL FOCUS)",
+        l2bTitle: "The 3 Phases of Radical Addition & Residual Monomer",
+        l2bDesc: "Step through the 3 phases. The TERMINATION PHASE is decisive: premature termination or inhibitors leave high levels of free residual monomer!",
+        phases: {
+          1: {
+            short: "Phase 1: Initiation",
+            sub: "Monomer activation",
+            title: "1. Initiation Period",
+            eq: "I–I ⟶ 2 I•  |  I• + CH₂=CH₂ ⟶ I–CH₂–CH₂•",
+            text: "The free radical (I•) opens the C=C double bond of the unsaturated monomer, transferring the unpaired electron to the monomer end."
+          },
+          2: {
+            short: "Phase 2: Propagation",
+            sub: "Rapid chain growth",
+            title: "2. Propagation Period",
+            eq: "IM• + M ⟶ IMM• ⟶ IMMM• ... ⟶ (CH₂–CH₂)n",
+            text: "The chain grows rapidly by sequential monomer addition without releasing small byproducts. Degree of polymerization (n) and molecular weight rise sharply."
+          },
+          3: {
+            short: "Phase 3: Termination",
+            sub: "⚠️ Governs Residual Monomer",
+            title: "3. Termination (Closing) Period",
+            eq: "R₁• + R₂• ⟶ R₁–R₂   or   R• + Inhibitor ⟶ Dead chain",
+            text: "Growth stops via direct coupling of two radicals or reaction with an initiator/inhibitor. This phase is DECISIVE: early termination leaves unreacted monomers (residual monomer)."
+          }
+        },
+        l2bLblDp: "Degree of Polymerization",
+        l2bLblActive: "Active Chains (R•)",
+        l2bLblClosed: "Closed Chains",
+        l2bLblConv: "Polymerized",
+        l2bLblRes: "Residual Monomer",
+        l2bAutoBtn: "▶ Run Auto Cycle (1 → 2 → 3)",
+        l2bResetBtn: "🔄 Reset Chamber",
+        leg2bRad: "Active radical (I• / R•)",
+        leg2bChain: "Growing chain",
+        leg2bClosed: "Closure / Coupling",
+        leg2bInhib: "Inhibitor (O₂/HQ/Eug)",
+        leg2bRes: "Residual Monomer",
+        l2bCtrlTitle: "Inhibitors & Early Termination Simulator",
+        l2bLblInhib: "Early Termination / Inhibition Intensity",
+        chkO2: "Oxygen (Air)",
+        chkHq: "Hydroquinone",
+        chkEug: "Eugenol",
+        gloTitle: "Tri-lingual Polymer Glossary",
+        gloDesc: "Search or filter by category the 24 core terms of Module 2.",
+        gloPlaceholder: "Search term (e.g. Tg, Radical, Ebonite)...",
+        gloCats: { all: "All", struct: "Structure", poly: "Polymerization", prop: "Properties", elast: "Elastomers & Additives" },
+        fcTitle: "Interactive Flashcards (16 Cards)",
+        fcDesc: "Click the card to flip it and test your knowledge.",
+        fcShuffle: "🔀 Shuffle",
+        fcFrontLbl: "Question / Concept",
+        fcBackLbl: "Technical Answer",
+        fcTapHint: "Click to flip card",
+        fcPrev: "← Prev",
+        fcNext: "Next →",
+        fcReview: "Review again",
+        fcKnown: "✓ I know it",
+        fcKnownCount: "Mastered",
+        qzTitle: "Assessment Quiz – Module 2",
+        qzDesc: "12 multiple-choice questions with plausible technical distractors and instant feedback.",
+        qzScore: "Score",
+        qzNext: "Next Question →",
+        qzFinish: "See Final Score",
+        qzRestart: "🔄 Retake Quiz",
+        qzCorrect: "Correct!",
+        qzWrong: "Incorrect answer.",
+        hmTitle: "Hangman Game – 20 Polymer Phrases",
+        hmDesc: "Guess the 20 key dental materials expressions using the on-screen or physical keyboard.",
+        hmSolved: "Solved",
+        hmHintLbl: "Hint:",
+        hmAttempts: "Attempts left:",
+        hmRetry: "🔄 Retry Phrase",
+        hmNext: "Next Phrase →",
+        hmWin: "🎉 Great job! You solved the phrase!",
+        hmLose: "❌ Out of attempts! The phrase was:",
+        tgLoginTitle: "Teacher Restricted Area",
+        tgLoginDesc: "Enter the teacher password to access the didactic map, dyslexia strategies, quiz answer keys, and the 20 hangman phrases.",
+        tgPwdPlaceholder: "Teacher password...",
+        tgUnlock: "Unlock Teacher Guide",
+        tgErr: "Incorrect password. Please try again.",
+        tgPanelTitle: "👩‍🏫 Teacher Guide – Module 2: Polymers",
+        tgPanelSub: "Restricted teaching guide for Years 3–5 Dental Technology",
+        tgLogout: "🔒 Logout (Lock)",
+        tgQuizKeysTitle: "Annotated Answer Keys for the 12 Quiz Questions",
+        tgHmListTitle: "Complete List of 20 Hangman Phrases (ENG)",
+        footer: "PoliLab 3D • Educational App for Dental Materials Science (Module 2: Polymers)"
+      }
+    };
+
+    // =========================================================================
+    // 2. GLOSSARY DATA (24 RIGOROUS TERMS FROM MODULE 2)
+    // =========================================================================
+    const GLOSSARY = [
+      { cat: 'struct', it: ["Polimero", "Composto macromolecolare costituito dal ripetersi di numerose unità strutturali analoghe unite da legami covalenti (catena C o Si–O nei siliconi)."], es: ["Polímero", "Compuesto macromolecular formado por la repetición de numerosas unidades estructurales unidas por enlaces covalentes (cadena C o Si–O en siliconas)."], en: ["Polymer", "Macromolecular compound made of repeating structural units joined by covalent bonds (C backbone, or Si–O in silicones)."] },
+      { cat: 'struct', it: ["Monomero", "Sostanza organica capace di formare macromolecole per legame covalente. Può essere bifunzionale (catene lineari) o polifunzionale (ramificazioni/reticoli)."], es: ["Monómero", "Sustancia orgánica capaz de formar macromoléculas por enlace covalente. Puede ser bifuncional (lineal) o polifuncional (ramificado/reticulado)."], en: ["Monomer", "Organic substance able to form macromolecules via covalent bonds. Bifunctional (linear chains) or polyfunctional (branches/networks)."] },
+      { cat: 'struct', it: ["Grado di polimerizzazione (n)", "Numero medio di unità strutturali concatenate nella macromolecola. Determina il peso molecolare medio: PM polimero = PM monomero × n."], es: ["Grado de polimerización (n)", "Número medio de unidades estructurales enlazadas en la macromolécula. Determina el peso molecular medio: PM polímero = PM monómero × n."], en: ["Degree of polymerization (n)", "Average number of linked structural units in the macromolecule. Determines average MW: MW polymer = MW monomer × n."] },
+      { cat: 'struct', it: ["Oligomero", "Polimero a bassissimo grado di polimerizzazione, costituito da sole 2–10 unità strutturali concatenate."], es: ["Oligómero", "Polímero de grado de polimerización muy bajo, formado por solo 2–10 unidades estructurales."], en: ["Oligomer", "Polymer with a very low degree of polymerization, consisting of only 2–10 linked structural units."] },
+      { cat: 'struct', it: ["Omopolimero", "Polimero formato dalla concatenazione di un solo tipo di monomero (es. polietilene, PMMA)."], es: ["Homopolímero", "Polímero formado por la unión de un solo tipo de monómero (ej. polietileno, PMMA)."], en: ["Homopolymer", "Polymer formed by linking a single type of monomer (e.g., polyethylene, PMMA)."] },
+      { cat: 'struct', it: ["Copolimero", "Polimero costituito da due o più tipi di monomeri diversi. Può essere alternato, statistico (random), a blocchi o ad innesto."], es: ["Copolímero", "Polímero formado por dos o más tipos de monómeros distintos. Puede ser alternado, estadístico (random), en bloques o de injerto."], en: ["Copolymer", "Polymer made of two or more different monomer types. Can be alternating, random, block, or graft."] },
+      { cat: 'poly', it: ["Poliaddizione", "Polimerizzazione a catena tipica di monomeri insaturi (C=C) senza eliminazione di molecole piccole. Permette alti gradi di polimerizzazione."], es: ["Poliadición", "Polimerización en cadena típica de monómeros insaturados (C=C) sin eliminación de moléculas pequeñas. Alcanza altos grados de polimerización."], en: ["Addition polymerization", "Chain-growth polymerization typical of unsaturated monomers (C=C) with no small-molecule byproduct. Achieves high degrees of polymerization."] },
+      { cat: 'poly', it: ["Policondensazione", "Reazione tra gruppi funzionali che forma una molecola più grande espellendo una molecola semplice (es. acqua/alcol). Usata in alcuni siliconi e polisolfuri."], es: ["Policondensación", "Reacción entre grupos funcionales que forma una molécula mayor expulsando una molécula simple (ej. agua/alcohol). Usada en algunas siliconas y polisulfuros."], en: ["Condensation polymerization", "Reaction between functional groups forming a larger molecule while releasing a small byproduct (e.g., water/alcohol). Used in some silicones and polysulfides."] },
+      { cat: 'poly', it: ["Iniziatore", "Sostanza chimicamente instabile (spesso perossidi organici R–O–O–R) che si decompone generando radicali liberi per avviare la poliaddizione."], es: ["Iniciador", "Sustancia químicamente inestable (a menudo peróxidos orgánicos R–O–O–R) que se descompone generando radicales libres para iniciar la poliadición."], en: ["Initiator", "Chemically unstable substance (often organic peroxides R–O–O–R) that decomposes into free radicals to start addition polymerization."] },
+      { cat: 'poly', it: ["Radicale libero", "Particella estremamente reattiva con un elettrone spaiato (I•), che tende a riformare il doppietto elettronico attaccando i monomeri."], es: ["Radical libre", "Partícula extremadamente reactiva con un electrón desapareado (I•), que tiende a reformar el par electrónico atacando monómeros."], en: ["Free radical", "Highly reactive species with an unpaired electron (I•) that tends to re-pair by attacking unsaturated monomers."] },
+      { cat: 'poly', it: ["Perossido di benzoile", "Perossido organico ampiamente usato come iniziatore nelle resine dentali; si decompone termicamente tra 50°C e 100°C formando due radicali liberi."], es: ["Peróxido de benzoilo", "Peróxido orgánico muy usado como iniciador en resinas dentales; se descompone térmicamente entre 50°C y 100°C generando dos radicales libres."], en: ["Benzoyl peroxide", "Organic peroxide widely used as an initiator in dental resins; decomposes thermally between 50°C and 100°C into two free radicals."] },
+      { cat: 'poly', it: ["Inibitori", "Sostanze che reagiscono con i radicali liberi ostacolando la polimerizzazione (es. idrochinone per stoccaggio, eugenolo, ossigeno dell'aria)."], es: ["Inhibidores", "Sustancias que reaccionan con los radicales libres obstaculizando la polimerización (ej. hidroquinona en almacenamiento, eugenol, oxígeno del aire)."], en: ["Inhibitors", "Substances that react with free radicals hindering polymerization (e.g., hydroquinone for shelf life, eugenol, atmospheric oxygen)."] },
+      { cat: 'poly', it: ["Monomero residuo", "Quota di monomero rimasto libero (non legato) al termine della fase di chiusura. Causa citotossicità/irritazione, porosità e calo meccanico."], es: ["Monómero residual", "Fracción de monómero que queda libre (sin enlazar) tras la fase de terminación. Causa citotoxicidad/irritación, porosidad y caída mecánica."], en: ["Residual monomer", "Fraction of unreacted free monomer left after termination. Causes cytotoxicity/irritation, porosity, and lower mechanical strength."] },
+      { cat: 'prop', it: ["Termoplastico", "Polimero a catene lineari o poco ramificate che rammollisce al calore e indurisce raffreddando in modo reversibile, senza reazione chimica."], es: ["Termoplástico", "Polímero de cadenas lineales o poco ramificadas que se ablanda con calor y endurece al enfriar de forma reversible, sin reacción química."], en: ["Thermoplastic", "Linear or lightly branched polymer that softens upon heating and hardens on cooling reversibly, without chemical reaction."] },
+      { cat: 'prop', it: ["Termoindurente", "Polimero altamente reticolato che durante il riscaldamento subisce trasformazioni chimiche irreversibili; non fonde ma si decompone ad alte T°."], es: ["Termoestable", "Polímero altamente reticulado que al calentarse sufre transformaciones químicas irreversibles; no funde, sino que se descompone a altas T°."], en: ["Thermoset", "Highly cross-linked polymer undergoing irreversible chemical changes during curing; does not melt but decomposes at high T°."] },
+      { cat: 'prop', it: ["Temperatura di transizione vetrosa (Tg)", "Temperatura alla quale un polimero amorfo passa dallo stato vetroso (rigido, alto modulo di Young) a stato coriaceo/gommoso con rapido aumento di volume specifico."], es: ["Temperatura de transición vítrea (Tg)", "Temperatura a la cual un polímero amorfo pasa del estado vítreo (rígido, alto módulo de Young) a estado coriáceo/gomoso con rápido aumento de volumen específico."], en: ["Glass transition temperature (Tg)", "Temperature at which an amorphous polymer shifts from glassy (rigid, high Young's modulus) to leathery/rubbery with rapid specific volume increase."] },
+      { cat: 'prop', it: ["Viscoelasticità", "Comportamento intermedio tra elastico e viscoso: sotto carico la deformazione elastica scompare al cessare della forza, mentre quella plastica permane."], es: ["Viscoelasticidad", "Comportamiento intermedio entre elástico y viscoso: al cesar la carga desaparece la deformación elástica pero permanece la plástica."], en: ["Viscoelasticity", "Intermediate behavior between elastic and viscous: upon unloading, elastic deformation recovers while plastic deformation remains."] },
+      { cat: 'struct', it: ["Polimeri IPN", "Interpenetrating Polymer Networks: catene lineari termoplastiche intrecciate in un reticolo termoindurente (o due reticoli termoindurenti compenetrati)."], es: ["Polímeros IPN", "Redes Poliméricas Interpenetradas: cadenas lineales termoplásticas entrelazadas en una red termoestable (o dos redes termoestables)."], en: ["IPN Polymers", "Interpenetrating Polymer Networks: linear thermoplastic chains interwoven through a thermoset network (or two interpenetrating thermoset networks)."] },
+      { cat: 'elast', it: ["Elastomero", "Polimero organico ad alto PM con elevata elasticità, basso modulo di Young e Tg inferiore alla temperatura ambiente (es. caucciù, siliconi)."], es: ["Elastómero", "Polímero orgánico de alto PM con elevada elasticidad, bajo módulo de Young y Tg inferior a la temperatura ambiente (ej. caucho, siliconas)."], en: ["Elastomer", "High-MW organic polymer with high elasticity, low Young's modulus, and Tg below room temperature (e.g., natural rubber, silicones)."] },
+      { cat: 'elast', it: ["Vulcanizzazione", "Riscaldamento del caucciù (cis-poliisoprene) in presenza di zolfo per creare ponti trasversali di reticolazione che stabilizzano l'elasticità."], es: ["Vulcanización", "Calentamiento del caucho (cis-poliisopreno) en presencia de azufre para crear puentes de reticulación que estabilizan la elasticidad."], en: ["Vulcanization", "Heating natural rubber (cis-polyisoprene) with sulfur to form cross-linking bridges that stabilize elasticity."] },
+      { cat: 'elast', it: ["Ebanite", "Materiale duro e rigido ottenuto per vulcanizzazione spinta del caucciù, storicamente usato in odontotecnica prima delle resine acriliche."], es: ["Ebonita", "Material duro y rígido obtenido por vulcanización extrema del caucho, usado históricamente en prótesis dental antes de las resinas acrílicas."], en: ["Ebonite", "Hard, rigid material obtained by extensive vulcanization of rubber, historically used in dental prosthetics before acrylic resins."] },
+      { cat: 'elast', it: ["Plastificante", "Additivo a basso peso molecolare che si interpone tra le catene polimeriche, riducendo le forze intermolecolari e abbassando la Tg."], es: ["Plastificante", "Aditivo de bajo peso molecular que se interpone entre las cadenas poliméricas, reduciendo fuerzas intermoleculares y bajando la Tg."], en: ["Plasticizer", "Low-MW additive placed between polymer chains, reducing intermolecular forces and lowering Tg."] },
+      { cat: 'elast', it: ["Agente reticolante", "Additivo polifunzionale che crea ponti covalenti tra catene, aumentando la resistenza meccanica e ai solventi e riducendo l'assorbimento d'acqua."], es: ["Agente reticulante", "Aditivo polifuncional que crea puentes covalentes entre cadenas, aumentando la resistencia mecánica y a solventes y reduciendo la absorción de agua."], en: ["Cross-linking agent", "Polyfunctional additive creating covalent bridges between chains, boosting mechanical/solvent resistance and lowering water sorption."] },
+      { cat: 'prop', it: ["Rigonfiamento", "Penetrazione di piccole molecole (acqua o solventi) tra le macromolecole del polimero, con rottura dei legami secondari e indebolimento strutturale."], es: ["Hinchamiento", "Penetración de moléculas pequeñas (agua o solventes) entre las macromoléculas, rompiendo enlaces secundarios y debilitando el polímero."], en: ["Swelling", "Penetration of small molecules (water or solvents) between macromolecules, breaking secondary bonds and weakening the polymer."] }
+    ];
+
+    // =========================================================================
+    // 3. FLASHCARDS DATA (16 CARDS)
+    // =========================================================================
+    const FLASHCARDS = [
+      { it: ["Che tipo di catena formano i monomeri bifunzionali?", "Solo catene lineari, perché dispongono di soli due punti di legame covalente."], es: ["¿Qué tipo de cadena forman los monómeros bifuncionales?", "Solo cadenas lineales, porque disponen únicamente de dos puntos de enlace covalente."], en: ["What chain type do bifunctional monomers form?", "Only linear chains, because they have only two covalent bonding sites."] },
+      { it: ["Qual è la formula del Peso Molecolare medio di un polimero?", "PM medio = PM del monomero × Grado medio di polimerizzazione (n)."], es: ["¿Cuál es la fórmula del Peso Molecular medio de un polímero?", "PM medio = PM del monómero × Grado medio de polimerización (n)."], en: ["What is the formula for average Polymer Molecular Weight?", "Average MW = Monomer MW × Average Degree of Polymerization (n)."] },
+      { it: ["Qual è la differenza chiave tra poliaddizione e policondensazione?", "La poliaddizione non elimina molecole piccole (monomeri C=C, alti PM); la policondensazione espelle una molecola semplice (es. acqua)."], es: ["¿Cuál es la diferencia clave entre poliadición y policondensación?", "La poliadición no elimina moléculas pequeñas (monómeros C=C, altos PM); la policondensación expulsa una molécula simple (ej. agua)."], en: ["Key difference between addition and condensation polymerization?", "Addition releases no small byproduct (C=C monomers, high MW); condensation expels a small molecule (e.g., water)."] },
+      { it: ["A quale temperatura si decompone il perossido di benzoile?", "Tra 50°C e 100°C, generando due radicali liberi (I–I → 2 I•)."], es: ["¿A qué temperatura se descompone el peróxido de benzoilo?", "Entre 50°C y 100°C, generando dos radicales libres (I–I → 2 I•)."], en: ["At what temperature does benzoyl peroxide decompose?", "Between 50°C and 100°C, generating two free radicals (I–I → 2 I•)."] },
+      { it: ["Quali sono i 4 metodi di attivazione dell'iniziatore in odontoiatria?", "1) Termica, 2) Chimica, 3) Fotochimica (luce visibile), 4) Microonde."], es: ["¿Cuáles son los 4 métodos de activación del iniciador en odontología?", "1) Térmica, 2) Química, 3) Fotoquímica (luz visible), 4) Microondas."], en: ["What are the 4 dental initiator activation methods?", "1) Thermal, 2) Chemical, 3) Photochemical (visible light), 4) Microwave."] },
+      { it: ["Perché la fase di chiusura è critica nella poliaddizione?", "Perché determina quando si arresta la crescita delle catene e quindi la quantità di monomero residuo rimasto libero."], es: ["¿Por qué la fase de terminación es crítica en la poliadición?", "Porque determina cuándo se detiene el crecimiento de las cadenas y la cantidad de monómero residual libre."], en: ["Why is the termination phase critical in radical addition?", "Because it determines when chain growth stops and therefore the amount of unreacted residual monomer."] },
+      { it: ["Cita tre noti inibitori della polimerizzazione radicalica.", "Idrochinone, eugenolo ed elevate quantità di ossigeno (aria)."], es: ["Cita tres inhibidores conocidos de la polimerización radicalaria.", "Hidroquinona, eugenol y elevadas cantidades de oxígeno (aire)."], en: ["Name three well-known inhibitors of radical polymerization.", "Hydroquinone, eugenol, and high levels of oxygen (air)."] },
+      { it: ["Cosa succede a un polimero termoplastico amorfo sotto la sua Tg?", "Si trova allo stato vetroso: ha modulo di Young elevato ed è rigido e fragile."], es: ["¿Qué ocurre con un polímero termoplástico amorfo por debajo de su Tg?", "Está en estado vítreo: tiene un módulo de Young elevado y es rígido y frágil."], en: ["What happens to an amorphous thermoplastic below its Tg?", "It is in the glassy state: high Young's modulus, rigid and brittle."] },
+      { it: ["Come reagisce un materiale termoindurente se viene riscaldato nuovamente?", "Non fonde e non rammollisce: ad alte temperature subisce decomposizione/degradazione."], es: ["¿Cómo reacciona un material termoestable si se vuelve a calentar?", "No funde ni se ablanda: a altas temperaturas sufre descomposición/degradación."], en: ["How does a thermoset react if reheated?", "It does not melt or soften: at high temperatures it decomposes/degrades."] },
+      { it: ["Qual è la catena principale dei siliconi?", "Una catena inorganica costituita da atomi alternati di Silicio e Ossigeno (Si–O)."], es: ["¿Cuál es la cadena principal de las siliconas?", "Una cadena constituida por átomos alternados de Silicio y Oxígeno (Si–O)."], en: ["What is the main backbone of silicones?", "A backbone made of alternating Silicon and Oxygen atoms (Si–O)."] },
+      { it: ["Perché un polimero amorfo è trasparente mentre uno semicristallino è opaco?", "Nell'amorfo la luce passa senza dispersione; nelle zone cristalline la luce viene dispersa rendendo il materiale opaco."], es: ["¿Por qué un polímero amorfo es transparente y uno semicristalino opaco?", "En el amorfo la luz atraviesa sin dispersión; en las zonas cristalinas la luz se dispersa volviéndolo opaco."], en: ["Why is an amorphous polymer transparent while a semi-crystalline one is opaque?", "Light passes through amorphous regions unhindered, whereas crystalline regions scatter light causing opacity."] },
+      { it: ["Che effetto hanno i plastificanti su un polimero?", "Si interpongono tra le catene, riducono le forze intermolecolari, aumentano la plasticità e abbassano la Tg."], es: ["¿Qué efecto tienen los plastificantes en un polímero?", "Se interponen entre cadenas, reducen fuerzas intermoleculares, aumentan la plasticidad y bajan la Tg."], en: ["What effect do plasticizers have on a polymer?", "They fit between chains, reduce intermolecular forces, increase plasticity, and lower Tg."] },
+      { it: ["Perché gli elastomeri sono elastici a temperatura ambiente?", "Perché hanno una Tg inferiore alla temperatura ambiente e lunghe catene lineari aggrovigliate con basso modulo di Young."], es: ["¿Por qué los elastómeros son elásticos a temperatura ambiente?", "Porque tienen una Tg inferior a la temperatura ambiente y largas cadenas lineales enredadas con bajo módulo de Young."], en: ["Why are elastomers elastic at room temperature?", "Because their Tg is below room temperature and they have long entangled linear chains with low Young's modulus."] },
+      { it: ["Cos'è l'ebanite?", "Gomma naturale (caucciù) sottoposta a vulcanizzazione spinta con zolfo: diventa dura e rigida, usata un tempo in odontotecnica."], es: ["¿Qué es la ebonita?", "Caucho natural sometido a vulcanización extrema con azufre: se vuelve duro y rígido, usado antiguamente en prótesis dental."], en: ["What is ebonite?", "Natural rubber subjected to extensive sulfur vulcanization: hard and rigid, historically used in dental prosthetics."] },
+      { it: ["Differenza tra degradazione e ossidazione nell'invecchiamento dei polimeri?", "La degradazione (UV) scinde le catene in molecole più piccole; l'ossidazione crea ponti di ossigeno riducendo l'elasticità."], es: ["¿Diferencia entre degradación y oxidación en el envejecimiento?", "La degradación (UV) escinde cadenas en moléculas menores; la oxidación crea puentes de oxígeno reduciendo la elasticidad."], en: ["Difference between degradation and oxidation in polymer aging?", "Degradation (UV) breaks chains into smaller molecules; oxidation forms oxygen bridges reducing elasticity."] },
+      { it: ["Quali prove di durezza si usano comunemente per le materie plastiche?", "Le prove di durezza Vickers e Knoop (in genere i polimeri hanno durezza bassa e scarsa resistenza all'usura)."], es: ["¿Qué ensayos de dureza se usan habitualmente para plásticos?", "Los ensayos de dureza Vickers y Knoop (generalmente los polímeros tienen baja dureza y escasa resistencia al desgaste)."], en: ["Which hardness tests are commonly used for plastics?", "Vickers and Knoop hardness tests (polymers generally have low hardness and poor wear resistance)."] }
+    ];
+
+    // =========================================================================
+    // 4. QUIZ DATA (12 QUESTIONS WITH CREDIBLE TECHNICAL DISTRACTORS)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        it: {
+          q: "Un monomero bifunzionale, sottoposto a polimerizzazione, quale architettura molecolare può generare?",
+          opts: [
+            "Esclusivamente catene lineari, disponendo di soli due siti reattivi per legami covalenti.",
+            "Catene altamente reticolate tridimensionali grazie ai legami secondari tra i due gruppi.",
+            "Strutture ramificate ad innesto se la temperatura supera la transizione vetrosa.",
+            "Reticoli termoindurenti compenetrati (IPN) in assenza di agenti reticolanti."
+          ],
+          ans: 0,
+          exp: "I monomeri bifunzionali hanno solo due punti di legame covalente, quindi la crescita può avvenire esclusivamente in modo lineare."
+        },
+        es: {
+          q: "Un monómero bifuncional sometido a polimerización, ¿qué arquitectura molecular puede generar?",
+          opts: [
+            "Exclusivamente cadenas lineales, al disponer de solo dos sitios reactivos covalentes.",
+            "Cadenas altamente reticuladas tridimensionales gracias a enlaces secundarios.",
+            "Estructuras ramificadas de injerto si la temperatura supera la transición vítrea.",
+            "Redes termoestables interpenetradas (IPN) sin necesidad de agentes reticulantes."
+          ],
+          ans: 0,
+          exp: "Los monómeros bifuncionales solo tienen dos puntos de enlace covalente, por lo que únicamente crecen de forma lineal."
+        },
+        en: {
+          q: "When polymerized, which molecular architecture can a bifunctional monomer generate?",
+          opts: [
+            "Exclusively linear chains, since it has only two covalent bonding sites.",
+            "Highly cross-linked 3D networks driven by secondary bonds between the two groups.",
+            "Graft branched structures whenever temperature exceeds glass transition.",
+            "Interpenetrating thermoset networks (IPN) without cross-linking agents."
+          ],
+          ans: 0,
+          exp: "Bifunctional monomers possess only two covalent bonding sites, restricting chain growth to linear structures."
+        }
+      },
+      {
+        it: {
+          q: "Quale affermazione distingue correttamente la polimerizzazione per addizione dalla policondensazione?",
+          opts: [
+            "La poliaddizione richiede sempre l'espulsione di acqua o alcol per raggiungere alti pesi molecolari.",
+            "La poliaddizione avviene su monomeri insaturi (C=C) con meccanismo a catena e senza eliminazione di molecole piccole.",
+            "La policondensazione raggiunge gradi di polimerizzazione più elevati a temperatura ambiente senza riscaldamento.",
+            "La poliaddizione è usata esclusivamente per gomme al polisolfuro e siliconi per condensazione."
+          ],
+          ans: 1,
+          exp: "La poliaddizione coinvolge monomeri insaturi (C=C) con crescita a catena, senza liberare sottoprodotti semplici, raggiungendo alti PM."
+        },
+        es: {
+          q: "¿Qué afirmación distingue correctamente la polimerización por adición de la policondensación?",
+          opts: [
+            "La poliadición requiere siempre expulsar agua o alcohol para lograr altos pesos moleculares.",
+            "La poliadición ocurre en monómeros insaturados (C=C) por mecanismo en cadena sin eliminar moléculas pequeñas.",
+            "La policondensación alcanza mayores grados de polimerización a temperatura ambiente sin calor.",
+            "La poliadición se usa exclusivamente en gomas de polisulfuro y siliconas por condensación."
+          ],
+          ans: 1,
+          exp: "La poliadición actúa sobre monómeros insaturados (C=C) con crecimiento en cadena y sin liberar moléculas simples, logrando altos PM."
+        },
+        en: {
+          q: "Which statement accurately distinguishes addition polymerization from polycondensation?",
+          opts: [
+            "Addition polymerization always expels water or alcohol to achieve high molecular weight.",
+            "Addition occurs on unsaturated monomers (C=C) via chain growth with no small-molecule byproduct.",
+            "Polycondensation reaches higher degrees of polymerization at room temperature without heating.",
+            "Addition polymerization is used exclusively for polysulfide rubbers and condensation silicones."
+          ],
+          ans: 1,
+          exp: "Addition polymerization involves unsaturated (C=C) monomers growing by a chain mechanism without releasing small byproducts."
+        }
+      },
+      {
+        it: {
+          q: "Nella polimerizzazione radicalica, perché la fase di chiusura (terminazione) è considerata clinicamente e tecnicamente determinante?",
+          opts: [
+            "Perché controlla la temperatura di decomposizione del perossido di benzoile tra 50°C e 100°C.",
+            "Perché una chiusura precoce o inibita arresta le catene lasciando elevate quantità di monomero residuo libero.",
+            "Perché trasforma automaticamente un polimero lineare termoplastico in un elastomero vulcanizzato.",
+            "Perché elimina completamente l'ossigeno atmosferico dalla superficie della resina."
+          ],
+          ans: 1,
+          exp: "La chiusura termina la crescita delle catene: se avviene troppo presto (es. per inibitori), aumenta il monomero residuo, peggiorando biocompatibilità e proprietà meccaniche."
+        },
+        es: {
+          q: "En la polimerización radicalaria, ¿por qué la fase de terminación (cierre) es clínica y técnicamente determinante?",
+          opts: [
+            "Porque controla la temperatura de descomposición del peróxido de benzoilo entre 50°C y 100°C.",
+            "Porque un cierre precoz o inhibido detiene las cadenas dejando altas cantidades de monómero residual libre.",
+            "Porque transforma automáticamente un polímero lineal termoplástico en un elastómero vulcanizado.",
+            "Porque elimina por completo el oxígeno atmosférico de la superficie de la resina."
+          ],
+          ans: 1,
+          exp: "La terminación detiene el crecimiento: si ocurre prematuramente (ej. por inhibidores), aumenta el monómero residual, afectando biocompatibilidad y resistencia."
+        },
+        en: {
+          q: "In radical polymerization, why is the termination (closing) phase clinically and technically decisive?",
+          opts: [
+            "Because it controls the decomposition temperature of benzoyl peroxide between 50°C and 100°C.",
+            "Because premature or inhibited termination halts chain growth, leaving high levels of free residual monomer.",
+            "Because it automatically converts a linear thermoplastic into a vulcanized elastomer.",
+            "Because it completely removes atmospheric oxygen from the resin surface."
+          ],
+          ans: 1,
+          exp: "Termination stops chain growth: if triggered prematurely (e.g., by inhibitors), residual monomer rises, harming biocompatibility and strength."
+        }
+      },
+      {
+        it: {
+          q: "Quale combinazione di sostanze agisce tipicamente da INIBITORE della polimerizzazione radicalica in ambito dentale?",
+          opts: [
+            "Perossido di benzoile, ammina terziaria e luce visibile.",
+            "Idrochinone, eugenolo ed elevate concentrazioni di ossigeno.",
+            "Zolfo, ossidi metallici inorganici e agenti reticolanti.",
+            "Silicio, polietilene e gruppi cromofori organici."
+          ],
+          ans: 1,
+          exp: "Idrochinone, eugenolo e ossigeno reagiscono con i radicali liberi disattivandoli e riducendo il grado di polimerizzazione."
+        },
+        es: {
+          q: "¿Qué combinación de sustancias actúa típicamente como INHIBIDOR de la polimerización radicalaria en odontología?",
+          opts: [
+            "Peróxido de benzoilo, amina terciaria y luz visible.",
+            "Hidroquinona, eugenol y elevadas concentraciones de oxígeno.",
+            "Azufre, óxidos metálicos inorgánicos y agentes reticulantes.",
+            "Silicio, polietileno y grupos cromóforos orgánicos."
+          ],
+          ans: 1,
+          exp: "La hidroquinona, el eugenol y el oxígeno reaccionan con los radicales libres desactivándolos y reduciendo el grado de polimerización."
+        },
+        en: {
+          q: "Which combination of substances typically acts as an INHIBITOR of radical polymerization in dentistry?",
+          opts: [
+            "Benzoyl peroxide, tertiary amine, and visible light.",
+            "Hydroquinone, eugenol, and high concentrations of oxygen.",
+            "Sulfur, inorganic metal oxides, and cross-linking agents.",
+            "Silicon, polyethylene, and organic chromophore groups."
+          ],
+          ans: 1,
+          exp: "Hydroquinone, eugenol, and oxygen scavenge free radicals, lowering the final degree of polymerization."
+        }
+      },
+      {
+        it: {
+          q: "Come avviene l'attivazione chimica dell'iniziatore nelle resine dentali autopolimerizzanti?",
+          opts: [
+            "Per decomposizione termica del perossido di benzoile sopra i 100°C in muffola.",
+            "Per reazione chimica a temperatura ambiente tra l'iniziatore e un composto chimico detto attivatore.",
+            "Per irraggiamento con microonde ad alta frequenza in camera pressurizzata.",
+            "Per esposizione a radiazioni UV che scindono le catene polimeriche già formate."
+          ],
+          ans: 1,
+          exp: "Nell'attivazione chimica i radicali liberi si formano a temperatura ambiente grazie alla reazione tra iniziatore e attivatore chimico."
+        },
+        es: {
+          q: "¿Cómo ocurre la activación química del iniciador en las resinas dentales autopolimerizables?",
+          opts: [
+            "Por descomposición térmica del peróxido de benzoilo por encima de 100°C.",
+            "Por reacción química a temperatura ambiente entre el iniciador y un compuesto llamado activador.",
+            "Por irradiación con microondas de alta frecuencia en cámara presurizada.",
+            "Por exposición a radiación UV que escinde las cadenas poliméricas ya formadas."
+          ],
+          ans: 1,
+          exp: "En la activación química los radicales libres se generan a temperatura ambiente mediante reacción entre iniciador y activador químico."
+        },
+        en: {
+          q: "How does chemical activation of the initiator occur in self-curing dental resins?",
+          opts: [
+            "By thermal decomposition of benzoyl peroxide above 100°C in a flask.",
+            "By chemical reaction at room temperature between the initiator and a chemical activator.",
+            "By high-frequency microwave irradiation inside a pressurized chamber.",
+            "By UV radiation cleaving already-formed polymer chains."
+          ],
+          ans: 1,
+          exp: "Chemical activation produces free radicals at room temperature via reaction between the initiator and a chemical activator."
+        }
+      },
+      {
+        it: {
+          q: "Cosa accade a un materiale termoplastico amorfo quando la temperatura supera la sua Temperatura di Transizione Vetrosa (Tg)?",
+          opts: [
+            "Il modulo di Young aumenta bruscamente rendendo il materiale più fragile e vetroso.",
+            "Il volume specifico aumenta rapidamente, il modulo di Young cala e le catene diventano più mobili.",
+            "Si formano legami covalenti trasversali irreversibili che impediscono lo scorrimento.",
+            "Il polimero raggiunge un punto di fusione netto come un metallo puro."
+          ],
+          ans: 1,
+          exp: "Alla Tg il volume specifico aumenta rapidamente (la densità cala) e il modulo di Young diminuisce: il materiale passa da vetroso rigido a coriaceo/gommoso."
+        },
+        es: {
+          q: "¿Qué le sucede a un termoplástico amorfo cuando la temperatura supera su Temperatura de Transición Vítrea (Tg)?",
+          opts: [
+            "El módulo de Young aumenta bruscamente volviendo el material más frágil y vítreo.",
+            "El volumen específico aumenta rápidamente, el módulo de Young baja y las cadenas ganan movilidad.",
+            "Se forman enlaces covalentes transversales irreversibles que impiden el deslizamiento.",
+            "El polímero alcanza un punto de fusión neto como un metal puro."
+          ],
+          ans: 1,
+          exp: "En la Tg el volumen específico crece rápido (baja la densidad) y el módulo de Young disminuye: pasa de vítreo rígido a coriáceo/gomoso."
+        },
+        en: {
+          q: "What happens to an amorphous thermoplastic when temperature exceeds its Glass Transition Temperature (Tg)?",
+          opts: [
+            "Young's modulus rises sharply, making the material more brittle and glassy.",
+            "Specific volume rises rapidly, Young's modulus drops, and chains become more mobile.",
+            "Irreversible covalent cross-links form, preventing chain sliding.",
+            "The polymer exhibits a sharp melting point like a pure crystalline metal."
+          ],
+          ans: 1,
+          exp: "At Tg, specific volume increases rapidly (density drops) and Young's modulus decreases, shifting the polymer from glassy to leathery/rubbery."
+        }
+      },
+      {
+        it: {
+          q: "Un materiale viscoelastico sottoposto a deformazione, cosa mostra al cessare della sollecitazione esterna?",
+          opts: [
+            "Recupera istantaneamente il 100% della forma originaria senza deformazione residua.",
+            "La componente elastica scompare mentre permane una deformazione plastica residua.",
+            "Si frattura sempre in modo fragile senza alcuna deformazione plastica.",
+            "Aumenta la propria cristallinità fino al 100% bloccando le macromolecole."
+          ],
+          ans: 1,
+          exp: "I materiali viscoelastici combinano comportamento elastico e plastico: rimosso il carico, svanisce la deformazione elastica ma resta quella plastica."
+        },
+        es: {
+          q: "Un material viscoelástico sometido a deformación, ¿qué muestra al cesar la fuerza externa?",
+          opts: [
+            "Recupera instantáneamente el 100% de su forma original sin deformación residual.",
+            "La componente elástica desaparece mientras permanece una deformación plástica residual.",
+            "Se fractura siempre de forma frágil sin ninguna deformación plástica.",
+            "Aumenta su cristalinidad hasta el 100% bloqueando las macromoléculas."
+          ],
+          ans: 1,
+          exp: "Los materiales viscoelásticos combinan rasgos elásticos y plásticos: al retirar la carga desaparece la deformación elástica pero queda la plástica."
+        },
+        en: {
+          q: "When an external load is removed from a deformed viscoelastic material, what occurs?",
+          opts: [
+            "It instantaneously recovers 100% of its original shape with zero residual strain.",
+            "The elastic deformation recovers while the plastic deformation remains permanently.",
+            "It always undergoes brittle fracture with no plastic deformation.",
+            "Its crystallinity rises to 100%, locking all macromolecules."
+          ],
+          ans: 1,
+          exp: "Viscoelastic materials exhibit both elastic and plastic traits: upon unloading, elastic strain recovers while plastic strain persists."
+        }
+      },
+      {
+        it: {
+          q: "Quale caratteristica definisce correttamente i polimeri termoindurenti rispetto ai termoplastici?",
+          opts: [
+            "Sono formati da catene lineari tenute insieme solo da deboli legami secondari.",
+            "Sono altamente reticolati, rigidi/fragili come ceramiche e se riscaldati non fondono ma si decompongono.",
+            "Possono essere riscaldati e rimodellati più volte perché non subiscono reazioni chimiche.",
+            "Presentano sempre una Tg inferiore alla temperatura ambiente come gli elastomeri."
+          ],
+          ans: 1,
+          exp: "I termoindurenti hanno una fitta rete di legami covalenti trasversali: sono rigidi/fragili e un ulteriore riscaldamento provoca decomposizione, non fusione."
+        },
+        es: {
+          q: "¿Qué característica define correctamente a los polímeros termoestables frente a los termoplásticos?",
+          opts: [
+            "Están formados por cadenas lineales unidas solo por enlaces secundarios débiles.",
+            "Están altamente reticulados, son rígidos/frágiles como cerámicas y al calentarlos no funden sino que se descomponen.",
+            "Pueden calentarse y remoldearse varias veces porque no sufren reacciones químicas.",
+            "Presentan siempre una Tg inferior a la temperatura ambiente como los elastómeros."
+          ],
+          ans: 1,
+          exp: "Los termoestables poseen una densa red covalente: son rígidos/frágiles y el calentamiento posterior provoca descomposición en lugar de fusión."
+        },
+        en: {
+          q: "Which characteristic accurately defines thermosetting polymers compared to thermoplastics?",
+          opts: [
+            "They consist of linear chains held together solely by weak secondary bonds.",
+            "They are highly cross-linked, rigid/brittle like ceramics, and decompose rather than melt when heated.",
+            "They can be repeatedly reheated and reshaped because no chemical reaction occurs.",
+            "They always have a Tg below room temperature like elastomers."
+          ],
+          ans: 1,
+          exp: "Thermosets have dense covalent cross-links: they are rigid/brittle and decompose instead of melting upon reheating."
+        }
+      },
+      {
+        it: {
+          q: "Qual è l'effetto principale dell'aggiunta di un PLASTIFICANTE a un polimero?",
+          opts: [
+            "Crea ponti covalenti trasversali aumentando la durezza Vickers e la resistenza ai solventi.",
+            "Si interpone tra le catene riducendo le forze intermolecolari e abbassando la Tg.",
+            "Aumenta il grado di polimerizzazione n accelerando la fase di propagazione.",
+            "Impedisce la polimerizzazione prematura del monomero durante lo stoccaggio."
+          ],
+          ans: 1,
+          exp: "I plastificanti sono molecole a basso PM che si inseriscono tra le catene, riducono le forze intermolecolari, aumentano la plasticità e abbassano la Tg."
+        },
+        es: {
+          q: "¿Cuál es el efecto principal de añadir un PLASTIFICANTE a un polímero?",
+          opts: [
+            "Crea puentes covalentes transversales aumentando la dureza Vickers y la resistencia a solventes.",
+            "Se interpone entre las cadenas reduciendo las fuerzas intermoleculares y bajando la Tg.",
+            "Aumenta el grado de polimerización n acelerando la fase de propagación.",
+            "Impide la polimerización prematura del monómero durante el almacenamiento."
+          ],
+          ans: 1,
+          exp: "Los plastificantes son moléculas de bajo PM que se intercalan entre cadenas, reducen fuerzas intermoleculares, aumentan plasticidad y bajan la Tg."
+        },
+        en: {
+          q: "What is the primary effect of adding a PLASTICIZER to a polymer?",
+          opts: [
+            "It forms covalent cross-links, increasing Vickers hardness and solvent resistance.",
+            "It fits between chains, reducing intermolecular forces and lowering Tg.",
+            "It increases the degree of polymerization n by accelerating propagation.",
+            "It prevents premature monomer polymerization during storage."
+          ],
+          ans: 1,
+          exp: "Plasticizers are low-MW additives that separate chains, weakening intermolecular forces, increasing plasticity, and lowering Tg."
+        }
+      },
+      {
+        it: {
+          q: "Che cosa si ottiene sottoponendo il caucciù (cis-poliisoprene) a una vulcanizzazione spinta con zolfo?",
+          opts: [
+            "Un polimero amorfo trasparente usato per resine composite fotopolimerizzanti.",
+            "L'ebanite, un materiale duro e rigido storicamente impiegato in odontotecnica.",
+            "Un oligomero liquido con grado di polimerizzazione compreso tra 2 e 10.",
+            "Un copolimero a blocchi con modulo di Young prossimo allo zero."
+          ],
+          ans: 1,
+          exp: "La vulcanizzazione spinta del caucciù con zolfo genera un'elevata reticolazione, producendo l'ebanite, usata in odontotecnica prima delle resine acriliche."
+        },
+        es: {
+          q: "¿Qué se obtiene al someter el caucho (cis-poliisopreno) a una vulcanización extrema con azufre?",
+          opts: [
+            "Un polímero amorfo transparente usado en resinas compuestas fotopolimerizables.",
+            "La ebonita, un material duro y rígido empleado históricamente en prótesis dental.",
+            "Un oligómero líquido con grado de polimerización entre 2 y 10.",
+            "Un copolímero en bloques con módulo de Young cercano a cero."
+          ],
+          ans: 1,
+          exp: "La vulcanización extrema del caucho con azufre produce una fuerte reticulación dando ebonita, usada en odontotécnica antes de las resinas acrílicas."
+        },
+        en: {
+          q: "What is obtained by subjecting natural rubber (cis-polyisoprene) to extensive sulfur vulcanization?",
+          opts: [
+            "A transparent amorphous polymer used in light-cured dental composites.",
+            "Ebonite, a hard and rigid material historically used in dental prosthetics.",
+            "A liquid oligomer with a degree of polymerization between 2 and 10.",
+            "A block copolymer with a Young's modulus close to zero."
+          ],
+          ans: 1,
+          exp: "Extensive sulfur vulcanization heavily cross-links natural rubber into ebonite, historically used before acrylic resins."
+        }
+      },
+      {
+        it: {
+          q: "Un polimero con grado medio di polimerizzazione pari a 5 e un monomero di PM = 100 come viene classificato?",
+          opts: [
+            "Oligomero, con peso molecolare medio pari a 500.",
+            "Alto polimero, con peso molecolare medio pari a 500.",
+            "Polimero medio, con peso molecolare medio pari a 105.",
+            "Copolimero reticolato, con peso molecolare medio pari a 20."
+          ],
+          ans: 0,
+          exp: "Gli oligomeri hanno grado di polimerizzazione tra 2 e 10. Il PM medio è PM monomero × n = 100 × 5 = 500."
+        },
+        es: {
+          q: "¿Cómo se clasifica un polímero con grado medio de polimerización igual a 5 y monómero de PM = 100?",
+          opts: [
+            "Oligómero, con peso molecular medio igual a 500.",
+            "Alto polímero, con peso molecular medio igual a 500.",
+            "Polímero medio, con peso molecular medio igual a 105.",
+            "Copolímero reticulado, con peso molecular medio igual a 20."
+          ],
+          ans: 0,
+          exp: "Los oligómeros tienen grado de polimerización entre 2 y 10. El PM medio es PM monómero × n = 100 × 5 = 500."
+        },
+        en: {
+          q: "How is a polymer with an average degree of polymerization of 5 and monomer MW = 100 classified?",
+          opts: [
+            "Oligomer, with an average molecular weight of 500.",
+            "High polymer, with an average molecular weight of 500.",
+            "Medium polymer, with an average molecular weight of 105.",
+            "Cross-linked copolymer, with an average molecular weight of 20."
+          ],
+          ans: 0,
+          exp: "Oligomers have a degree of polymerization between 2 and 10. Average MW = 100 × 5 = 500."
+        }
+      },
+      {
+        it: {
+          q: "Durante l'invecchiamento di un elastomero, quale danno provoca specificamente l'OSSIDAZIONE?",
+          opts: [
+            "Aumenta la trasparenza ottica trasformando le zone cristalline in amorfe.",
+            "Genera ponti di ossigeno tra le macromolecole, riducendone le proprietà elastiche.",
+            "Abbassa la dilatazione termica rendendo il materiale conduttore elettrico.",
+            "Elimina il rigonfiamento impedendo l'ingresso di molecole d'acqua."
+          ],
+          ans: 1,
+          exp: "L'ossidazione forma ponti di ossigeno tra le catene polimeriche, irrigidendo gli elastomeri e riducendone l'elasticità."
+        },
+        es: {
+          q: "Durante el envejecimiento de un elastómero, ¿qué daño provoca específicamente la OXIDACIÓN?",
+          opts: [
+            "Aumenta la transparencia óptica transformando zonas cristalinas en amorfas.",
+            "Genera puentes de oxígeno entre las macromoléculas, reduciendo sus propiedades elásticas.",
+            "Reduce la dilatación térmica volviendo el material conductor eléctrico.",
+            "Elimina el hinchamiento impidiendo la entrada de moléculas de agua."
+          ],
+          ans: 1,
+          exp: "La oxidación crea puentes de oxígeno entre cadenas, endureciendo los elastómeros y reduciendo su elasticidad."
+        },
+        en: {
+          q: "During elastomer aging, what damage is specifically caused by OXIDATION?",
+          opts: [
+            "It increases optical transparency by turning crystalline zones amorphous.",
+            "It forms oxygen bridges between macromolecules, reducing elastic properties.",
+            "It lowers thermal expansion, turning the polymer electrically conductive.",
+            "It prevents swelling by blocking water molecules from entering."
+          ],
+          ans: 1,
+          exp: "Oxidation creates oxygen bridges between chains, stiffening elastomers and reducing their elasticity."
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 5. HANGMAN DATA (EXACTLY 20 PHRASES IN ITA, ESP, ENG)
+    // =========================================================================
+    const HANGMAN_DATA = [
+      { it: ["FASE DI CHIUSURA E MONOMERO RESIDUO", "Periodo finale della poliaddizione che determina quanto monomero resta libero."], es: ["FASE DE TERMINACION Y MONOMERO RESIDUAL", "Periodo final de la poliadición que determina cuánto monómero queda libre."], en: ["TERMINATION PHASE AND RESIDUAL MONOMER", "Final addition period governing how much unreacted monomer remains."] },
+      { it: ["TEMPERATURA DI TRANSIZIONE VETROSA", "Soglia termica (Tg) oltre la quale un polimero amorfo passa da vetroso a gommoso."], es: ["TEMPERATURA DE TRANSICION VITREA", "Umbral térmico (Tg) donde un polímero amorfo pasa de vítreo a gomoso."], en: ["GLASS TRANSITION TEMPERATURE", "Thermal threshold (Tg) where an amorphous polymer shifts from glassy to rubbery."] },
+      { it: ["ATTIVAZIONE TERMICA DELL INIZIATORE", "Decomposizione del perossido mediante riscaldamento tra 50 e 100 gradi."], es: ["ACTIVACION TERMICA DEL INICIADOR", "Descomposición del peróxido por calentamiento entre 50 y 100 grados."], en: ["THERMAL INITIATOR ACTIVATION", "Peroxide decomposition triggered by heating between 50 and 100 degrees."] },
+      { it: ["PEROSSIDO DI BENZOILE", "Celebre perossido organico usato come iniziatore nelle resine acriliche dentali."], es: ["PEROXIDO DE BENZOILO", "Célebre peróxido orgánico usado como iniciador en resinas acrílicas dentales."], en: ["BENZOYL PEROXIDE", "Well-known organic peroxide used as initiator in dental acrylic resins."] },
+      { it: ["MONOMERO BIFUNZIONALE LINEARE", "Unità con due soli punti di legame che genera catene simili a spaghetti."], es: ["MONOMERO BIFUNCIONAL LINEAL", "Unidad con solo dos puntos de enlace que genera cadenas tipo espagueti."], en: ["LINEAR BIFUNCTIONAL MONOMER", "Unit with only two bonding sites yielding spaghetti-like chains."] },
+      { it: ["LEGAMI COVALENTI TRASVERSALI", "Ponti forti che uniscono le catene in un unico reticolo termoindurente."], es: ["ENLACES COVALENTES TRANSVERSALES", "Puentes fuertes que unen las cadenas en una única red termoestable."], en: ["COVALENT CROSSLINKING BRIDGES", "Strong bridges joining chains into a single thermoset network."] },
+      { it: ["POLIMERIZZAZIONE PER ADDIZIONE", "Meccanismo a catena su monomeri insaturi senza espulsione di molecole piccole."], es: ["POLIMERIZACION POR ADICION", "Mecanismo en cadena sobre monómeros insaturados sin expulsar moléculas pequeñas."], en: ["ADDITION POLYMERIZATION", "Chain mechanism on unsaturated monomers with no small-molecule byproduct."] },
+      { it: ["IDROCHINONE ED EUGENOLO INIBITORI", "Sostanze che catturano i radicali liberi ostacolando la polimerizzazione."], es: ["HIDROQUINONA Y EUGENOL INHIBIDORES", "Sustancias que atrapan radicales libres obstaculizando la polimerización."], en: ["HYDROQUINONE AND EUGENOL INHIBITORS", "Substances that scavenge free radicals hindering polymerization."] },
+      { it: ["COMPORTAMENTO VISCOELASTICO", "Proprietà intermedia tra elastico e viscoso tipica sopra la Tg."], es: ["COMPORTAMIENTO VISCOELASTICO", "Propiedad intermedia entre elástico y viscoso típica sobre la Tg."], en: ["VISCOELASTIC BEHAVIOR", "Intermediate elastic-viscous behavior typical above Tg."] },
+      { it: ["VULCANIZZAZIONE DEL CAUCCIU", "Riscaldamento della gomma naturale con zolfo per creare reticolazione."], es: ["VULCANIZACION DEL CAUCHO", "Calentamiento de la goma natural con azufre para crear reticulación."], en: ["VULCANIZATION OF NATURAL RUBBER", "Heating natural rubber with sulfur to create cross-links."] },
+      { it: ["RADICALE LIBERO CON ELETTRONE SPAIATO", "Specie chimica molto reattiva che attacca il doppio legame C=C."], es: ["RADICAL LIBRE CON ELECTRON DESAPAREADO", "Especie química muy reactiva que ataca el doble enlace C=C."], en: ["FREE RADICAL WITH UNPAIRED ELECTRON", "Highly reactive species attacking the C=C double bond."] },
+      { it: ["ATTIVAZIONE FOTOCHIMICA CON LUCE VISIBILE", "Generazione di radicali a temperatura ambiente tipica delle resine composite."], es: ["ACTIVACION FOTOQUIMICA CON LUZ VISIBLE", "Generación de radicales a temperatura ambiente típica de composites."], en: ["PHOTOCHEMICAL VISIBLE LIGHT ACTIVATION", "Room-temperature radical generation typical of dental composites."] },
+      { it: ["GRADO MEDIO DI POLIMERIZZAZIONE", "Numero medio di unità strutturali concatenate in una macromolecola."], es: ["GRADO MEDIO DE POLIMERIZACION", "Número medio de unidades estructurales enlazadas en una macromolécula."], en: ["AVERAGE DEGREE OF POLYMERIZATION", "Average number of structural units linked in a macromolecule."] },
+      { it: ["POLIMERI RETICOLATI INTERPENETRATI", "Noti come IPN: catene termoplastiche intrecciate in un reticolo termoindurente."], es: ["POLIMEROS RETICULADOS INTERPENETRADOS", "Conocidos como IPN: cadenas termoplásticas entrelazadas en una red termoestable."], en: ["INTERPENETRATING POLYMER NETWORKS", "Known as IPN: thermoplastic chains interwoven in a thermoset network."] },
+      { it: ["PLASTIFICANTI ABBASSANO LA TG", "Additivi a basso PM che riducono le forze intermolecolari tra le catene."], es: ["PLASTIFICANTES REDUCEN LA TG", "Aditivos de bajo PM que disminuyen las fuerzas intermoleculares entre cadenas."], en: ["PLASTICIZERS LOWER THE TG", "Low-MW additives reducing intermolecular forces between chains."] },
+      { it: ["EBANITE GOMMA DURA VULCANIZZATA", "Materiale rigido usato in odontotecnica prima delle resine acriliche."], es: ["EBONITA GOMA DURA VULCANIZADA", "Material rígido usado en prótesis dental antes de las resinas acrílicas."], en: ["EBONITE HARD VULCANIZED RUBBER", "Rigid material used in dental prosthetics before acrylic resins."] },
+      { it: ["POLICONDENSAZIONE LIBERA MOLECOLA SEMPLICE", "Reazione tra gruppi funzionali che espelle acqua o alcol."], es: ["POLICONDENSACION LIBERA MOLECULA SIMPLE", "Reacción entre grupos funcionales que expulsa agua o alcohol."], en: ["POLYCONDENSATION RELEASES SMALL MOLECULE", "Functional-group reaction expelling water or alcohol."] },
+      { it: ["ATTIVAZIONE TRAMITE MICROONDE", "Metodo che usa onde elettromagnetiche di frequenza opportuna per attivare l'iniziatore."], es: ["ACTIVACION MEDIANTE MICROONDAS", "Método que usa ondas electromagnéticas de frecuencia adecuada para activar el iniciador."], en: ["MICROWAVE INITIATOR ACTIVATION", "Method using electromagnetic waves of proper frequency to activate the initiator."] },
+      { it: ["RIGONFIAMENTO DA ACQUA E SOLVENTI", "Penetrazione di piccole molecole che rompono i legami secondari del polimero."], es: ["HINCHAMIENTO POR AGUA Y SOLVENTES", "Penetración de pequeñas moléculas que rompen los enlaces secundarios."], en: ["SWELLING BY WATER AND SOLVENTS", "Penetration of small molecules breaking secondary polymer bonds."] },
+      { it: ["SILICONI CATENA DI SILICIO E OSSIGENO", "Elastomeri con scheletro inorganico Si–O anziché di solo carbonio."], es: ["SILICONAS CADENA DE SILICIO Y OXIGENO", "Elastómeros con esqueleto inorgánico Si–O en lugar de solo carbono."], en: ["SILICONES SILICON AND OXYGEN BACKBONE", "Elastomers with an inorganic Si–O backbone instead of pure carbon."] }
+    ];
+
+    // =========================================================================
+    // 6. TEACHER GUIDE CONTENT (TRI-LINGUAL)
+    // =========================================================================
+    const TEACHER_CARDS = {
+      it: [
+        {
+          title: "🗺️ Mappa Didattica Modulo 2 (3°–5° Odontotecnico)",
+          body: "• 3° Anno: Monomeri, polimeri, omopolimeri/copolimeri, strutture 3D (lineare, ramificata, reticolata) e differenza termoplastico/termoindurente.\n• 4° Anno: Poliaddizione vs policondensazione, attivazioni dell'iniziatore (termica, chimica, fotochimica, microonde), Tg e viscoelasticità.\n• 5° Anno: Controllo del monomero residuo in protesi mobile, inibitori (O₂, eugenolo, idrochinone), elastomeri da impronta e additivi (IPN, reticolanti)."
+        },
+        {
+          title: "🧪 Guida ai Laboratori Virtuali (Focus Chiusura)",
+          body: "• Lab 1: Far eseguire il 'Ciclo Termico' prima a 0% reticolazione (reversibile) poi a 85% (irreversibile) per fissare il concetto di trasformazione chimica.\n• Lab 2: Insistere sulla Fase 3 (Chiusura). Far attivare le caselle Ossigeno/Eugenolo/Idrochinone per mostrare visivamente l'impennata del monomero residuo e collegarla a irritazione mucosa, porosità e fratture protesiche."
+        },
+        {
+          title: "♿ Strategie Inclusive per Studenti con DSA / Dislessia",
+          body: "• Attivare il pulsante 'Modalità DSA' nell'header (font Atkinson Hyperlegible, interlinea 1.8, sfondo crema anti-abbagliamento).\n• Usare il Visualizzatore 3D e le animazioni dei laboratori prima della teoria scritta (approccio visivo-cinestetico).\n• Proporre le Flashcards a blocchi di 4 carte e usare il Glossario come mappa compensativa durante le verifiche."
+        },
+        {
+          title: "🎯 Valutazione Formativa (Quiz & Impiccato)",
+          body: "• Il Quiz utilizza distrattori basati sugli errori tipici d'esame (es. confondere Tg con punto di fusione, o plastificante con reticolante).\n• Il Gioco dell'Impiccato (20 frasi) è ideale come warm-up di 10 minuti o ripasso a squadre sulla LIM, anche in ottica CLIL (ESP/ENG)."
+        }
+      ],
+      es: [
+        {
+          title: "🗺️ Mapa Didáctico Módulo 2 (3.º–5.º Prótesis Dental)",
+          body: "• 3.º Curso: Monómeros, polímeros, homopolímeros/copolímeros, estructuras 3D (lineal, ramificada, reticulada) y termoplástico vs termoestable.\n• 4.º Curso: Poliadición vs policondensación, 4 activaciones del iniciador, Tg y viscoelasticidad.\n• 5.º Curso: Control del monómero residual en prótesis, inhibidores (O₂, eugenol, hidroquinona), elastómeros de impresión y aditivos (IPN, reticulantes)."
+        },
+        {
+          title: "🧪 Guía de los Laboratorios Virtuales (Enfoque Terminación)",
+          body: "• Lab 1: Ejecutar el 'Ciclo Térmico' primero al 0% de reticulación (reversible) y luego al 85% (irreversible) para fijar la transformación química.\n• Lab 2: Enfatizar la Fase 3 (Terminación). Activar Oxígeno/Eugenol/Hidroquinona para visualizar el aumento de monómero residual y su impacto clínico (citotoxicidad, porosidad, fracturas)."
+        },
+        {
+          title: "♿ Estrategias Inclusivas para Dislexia / NEAE",
+          body: "• Activar el botón 'Modo Dislexia' en la cabecera (fuente Atkinson Hyperlegible, interlineado 1.8, fondo crema suave).\n• Emplear el Visor 3D y las simulaciones antes de la teoría escrita (enfoque visual).\n• Trabajar las Tarjetas en bloques de 4 y permitir el Glosario como herramienta compensatoria."
+        },
+        {
+          title: "🎯 Evaluación Formativa (Test y Ahorcado)",
+          body: "• El Test emplea distractores basados en errores conceptuales reales (confundir Tg con fusión, o plastificante con reticulante).\n• El Ahorcado (20 frases) funciona muy bien como dinámica rápida de 10 minutos o repaso en equipo, también en formato CLIL (ITA/ENG)."
+        }
+      ],
+      en: [
+        {
+          title: "🗺️ Didactic Map Module 2 (Years 3–5 Dental Tech)",
+          body: "• Year 3: Monomers, polymers, homo/copolymers, 3D architectures (linear, branched, cross-linked), and thermoplastic vs thermoset.\n• Year 4: Addition vs condensation, 4 initiator activations, Tg, and viscoelasticity.\n• Year 5: Residual monomer control in dentures, inhibitors (O₂, eugenol, hydroquinone), impression elastomers, and additives (IPN, cross-linkers)."
+        },
+        {
+          title: "🧪 Virtual Labs Classroom Guide (Termination Focus)",
+          body: "• Lab 1: Run the 'Thermal Cycle' at 0% cross-linking (reversible) then at 85% (irreversible) to anchor the concept of chemical curing.\n• Lab 2: Emphasize Phase 3 (Termination). Toggle Oxygen/Eugenol/Hydroquinone to visually demonstrate residual monomer spikes and link them to mucosal irritation, porosity, and lower strength."
+        },
+        {
+          title: "♿ Inclusive Strategies for Dyslexia / SEN",
+          body: "• Enable 'Dyslexia Mode' in the header (Atkinson Hyperlegible font, 1.8 line-height, soft cream background).\n• Introduce the 3D Viewer and lab animations before written notes (visual-kinesthetic scaffolding).\n• Use Flashcards in sets of 4 and allow the Glossary as a compensatory tool."
+        },
+        {
+          title: "🎯 Formative Assessment (Quiz & Hangman)",
+          body: "• The Quiz uses distractors based on realistic student misconceptions (confusing Tg with melting point, or plasticizers with cross-linkers).\n• Hangman (20 phrases) works great as a 10-minute warm-up or CLIL team review across ITA/ESP/ENG."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 7. LANGUAGE, DSA & NAVIGATION MANAGEMENT
+    // =========================================================================
+    function setLang(lang) {
+      currentLang = lang;
+      ['it', 'es', 'en'].forEach(l => {
+        const b = document.getElementById('btn-lang-' + l);
+        if (l === lang) {
+          b.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition bg-cyan-500 text-slate-950 shadow';
+        } else {
+          b.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition text-slate-300 hover:text-white';
+        }
+      });
+      renderAllUI();
+    }
+
+    function toggleDSA() {
+      document.body.classList.toggle('dsa-mode');
+      const btn = document.getElementById('btn-dsa');
+      if (document.body.classList.contains('dsa-mode')) {
+        btn.classList.add('bg-amber-400', 'text-slate-950');
+        btn.classList.remove('bg-slate-800', 'text-amber-300');
+      } else {
+        btn.classList.remove('bg-amber-400', 'text-slate-950');
+        btn.classList.add('bg-slate-800', 'text-amber-300');
+      }
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+      renderNav();
+
+      // Resize canvases when their tab becomes visible
+      if (tabId === '3d') resize3D();
+      if (tabId === 'lab1') { resizeLab1Canvases(); drawLab1Graph(); }
+      if (tabId === 'lab2') { resizeLab2Canvases(); }
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('main-nav');
+      const t = UI[currentLang];
+      nav.innerHTML = t.tabs.map(tab => {
+        const active = tab.id === currentTab;
+        const icon = (tab.id === 'teacher' && isTeacherUnlocked) ? '🔓' : tab.icon;
+        return `<button onclick="switchTab('${tab.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap ${
+          active ? 'bg-cyan-500 text-slate-950 shadow' : 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
+        }"><span>${icon}</span><span>${tab.label}</span></button>`;
+      }).join('');
+    }
+
+    function renderAllUI() {
+      const t = UI[currentLang];
+      document.getElementById('hdr-subtitle').textContent = t.subtitle;
+      document.getElementById('lbl-dsa').textContent = t.dsa;
+      document.getElementById('footer-text').textContent = t.footer;
+      renderNav();
+
+      // 3D texts
+      document.getElementById('t3d-badge').textContent = t.t3dBadge;
+      document.getElementById('t3d-title').textContent = t.t3dTitle;
+      document.getElementById('t3d-desc').textContent = t.t3dDesc;
+      document.getElementById('t3d-hint').textContent = t.t3dHint;
+      document.getElementById('btn-3d-reset').textContent = t.t3dReset;
+      document.getElementById('btn-3d-linear').textContent = t.btnLinear;
+      document.getElementById('btn-3d-branched').textContent = t.btnBranched;
+      document.getElementById('btn-3d-crosslinked').textContent = t.btnCross;
+      document.getElementById('leg-mono').textContent = t.legMono;
+      document.getElementById('leg-cov').textContent = t.legCov;
+      document.getElementById('leg-cross').textContent = t.legCross;
+      document.getElementById('leg-sec').textContent = t.legSec;
+      document.getElementById('lbl-prop-func').textContent = t.lblFunc;
+      document.getElementById('lbl-prop-tg').textContent = t.lblTg;
+      document.getElementById('lbl-prop-rig').textContent = t.lblRig;
+      document.getElementById('lbl-prop-therm').textContent = t.lblTherm;
+      updatePoly3DInfo();
+
+      // Lab 1 texts
+      document.getElementById('l1-badge').textContent = t.l1Badge;
+      document.getElementById('l1-title').textContent = t.l1Title;
+      document.getElementById('l1-desc').textContent = t.l1Desc;
+      document.getElementById('l1-lbl-temp').textContent = t.l1LblTemp;
+      document.getElementById('l1-lbl-cross').textContent = t.l1LblCross;
+      document.getElementById('l1-cross-low').textContent = t.l1CrossLow;
+      document.getElementById('l1-cross-high').textContent = t.l1CrossHigh;
+      document.getElementById('btn-thermal-cycle').textContent = t.l1CycleBtn;
+      document.getElementById('btn-l1-reset').textContent = t.l1ResetBtn;
+      document.getElementById('l1-state-lbl').textContent = t.l1StateLbl;
+      document.getElementById('l1-canvas-title').textContent = t.l1CanvasTitle;
+      document.getElementById('l1-graph-title').textContent = t.l1GraphTitle;
+      document.getElementById('l1-graph-sub').textContent = t.l1GraphSub;
+      document.getElementById('l1-dental-title').textContent = t.l1DentalTitle;
+      document.getElementById('l1-dental-text').textContent = t.l1DentalText;
+      updateLab1Status();
+
+      // Lab 2 texts
+      document.getElementById('l2a-badge').textContent = t.l2aBadge;
+      document.getElementById('l2a-title').textContent = t.l2aTitle;
+      document.getElementById('l2a-desc').textContent = t.l2aDesc;
+      document.getElementById('l2a-rad-title').textContent = t.l2aRadTitle;
+      document.getElementById('l2a-rad-text').textContent = t.l2aRadText;
+      renderLab2AButtons();
+
+      document.getElementById('l2b-badge').textContent = t.l2bBadge;
+      document.getElementById('l2b-title').textContent = t.l2bTitle;
+      document.getElementById('l2b-desc').textContent = t.l2bDesc;
+      document.getElementById('btn-l2b-auto').textContent = t.l2bAutoBtn;
+      document.getElementById('btn-l2b-reset').textContent = t.l2bResetBtn;
+      document.getElementById('leg2b-rad').textContent = t.leg2bRad;
+      document.getElementById('leg2b-chain').textContent = t.leg2bChain;
+      document.getElementById('leg2b-closed').textContent = t.leg2bClosed;
+      document.getElementById('leg2b-inhib').textContent = t.leg2bInhib;
+      document.getElementById('leg2b-res').textContent = t.leg2bRes;
+      document.getElementById('l2b-lbl-active').textContent = t.l2bLblActive;
+      document.getElementById('l2b-lbl-closed').textContent = t.l2bLblClosed;
+      document.getElementById('l2b-lbl-conv').textContent = t.l2bLblConv;
+      document.getElementById('l2b-lbl-res').textContent = t.l2bLblRes;
+      document.getElementById('l2b-ctrl-title').textContent = t.l2bCtrlTitle;
+      document.getElementById('l2b-lbl-inhib').textContent = t.l2bLblInhib;
+      document.getElementById('lbl-chk-o2').textContent = t.chkO2;
+      document.getElementById('lbl-chk-hq').textContent = t.chkHq;
+      document.getElementById('lbl-chk-eug').textContent = t.chkEug;
+      renderLab2BButtons();
+      updateLab2BTelemetry();
+
+      // Glossary
+      document.getElementById('glo-title').textContent = t.gloTitle;
+      document.getElementById('glo-desc').textContent = t.gloDesc;
+      document.getElementById('glo-search').placeholder = t.gloPlaceholder;
+      renderGlossaryFilters();
+      renderGlossary();
+
+      // Flashcards
+      document.getElementById('fc-title').textContent = t.fcTitle;
+      document.getElementById('fc-desc').textContent = t.fcDesc;
+      document.getElementById('btn-fc-shuffle').textContent = t.fcShuffle;
+      document.getElementById('fc-front-lbl').textContent = t.fcFrontLbl;
+      document.getElementById('fc-back-lbl').textContent = t.fcBackLbl;
+      document.getElementById('fc-tap-hint').textContent = t.fcTapHint;
+      document.getElementById('btn-fc-prev').textContent = t.fcPrev;
+      document.getElementById('btn-fc-next').textContent = t.fcNext;
+      document.getElementById('btn-fc-review').textContent = t.fcReview;
+      document.getElementById('btn-fc-known').textContent = t.fcKnown;
+      renderFlashcard();
+
+      // Quiz
+      document.getElementById('qz-title').textContent = t.qzTitle;
+      document.getElementById('qz-desc').textContent = t.qzDesc;
+      renderQuiz();
+
+      // Hangman
+      document.getElementById('hm-title').textContent = t.hmTitle;
+      document.getElementById('hm-desc').textContent = t.hmDesc;
+      document.getElementById('hm-hint-lbl').textContent = t.hmHintLbl;
+      document.getElementById('btn-hm-retry').textContent = t.hmRetry;
+      document.getElementById('btn-hm-next').textContent = t.hmNext;
+      renderHangmanSelect();
+      renderHangmanUI();
+
+      // Teacher
+      document.getElementById('tg-login-title').textContent = t.tgLoginTitle;
+      document.getElementById('tg-login-desc').textContent = t.tgLoginDesc;
+      document.getElementById('teacher-pwd').placeholder = t.tgPwdPlaceholder;
+      document.getElementById('btn-tg-unlock').textContent = t.tgUnlock;
+      document.getElementById('teacher-pwd-err').textContent = t.tgErr;
+      document.getElementById('tg-panel-title').textContent = t.tgPanelTitle;
+      document.getElementById('tg-panel-sub').textContent = t.tgPanelSub;
+      document.getElementById('btn-tg-logout').textContent = t.tgLogout;
+      document.getElementById('tg-quiz-keys-title').textContent = t.tgQuizKeysTitle;
+      document.getElementById('tg-hm-list-title').textContent = t.tgHmListTitle;
+      if (isTeacherUnlocked) renderTeacherContent();
+    }
+
+    // =========================================================================
+    // 8. 3D POLYMER VIEWER (THREE.JS)
+    // =========================================================================
+    let scene3D, camera3D, renderer3D, polymerGroup;
+    let isDragging3D = false, prevX3D = 0, prevY3D = 0;
+    let targetRotX = 0.25, targetRotY = 0.4;
+
+    function init3D() {
+      const container = document.getElementById('three-container');
+      if (!container || typeof THREE === 'undefined') return;
+      const w = container.clientWidth || 640;
+      const h = container.clientHeight || 400;
+
+      scene3D = new THREE.Scene();
+      camera3D = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+      camera3D.position.set(0, 0.5, 11.5);
+
+      renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer3D.setSize(w, h);
+      renderer3D.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.insertBefore(renderer3D.domElement, container.firstChild);
+
+      const amb = new THREE.AmbientLight(0xffffff, 0.65);
+      scene3D.add(amb);
+      const dir1 = new THREE.DirectionalLight(0x38bdf8, 0.85);
+      dir1.position.set(6, 8, 10);
+      scene3D.add(dir1);
+      const dir2 = new THREE.DirectionalLight(0xf59e0b, 0.45);
+      dir2.position.set(-8, -5, -6);
+      scene3D.add(dir2);
+
+      polymerGroup = new THREE.Group();
+      scene3D.add(polymerGroup);
+
+      // Mouse & Touch Orbit Controls
+      const dom = renderer3D.domElement;
+      dom.addEventListener('mousedown', e => {
+        isDragging3D = true;
+        prevX3D = e.clientX;
+        prevY3D = e.clientY;
+      });
+      window.addEventListener('mouseup', () => { isDragging3D = false; });
+      window.addEventListener('mousemove', e => {
+        if (!isDragging3D) return;
+        targetRotY += (e.clientX - prevX3D) * 0.008;
+        targetRotX += (e.clientY - prevY3D) * 0.008;
+        prevX3D = e.clientX;
+        prevY3D = e.clientY;
+      });
+      dom.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) {
+          isDragging3D = true;
+          prevX3D = e.touches[0].clientX;
+          prevY3D = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      dom.addEventListener('touchend', () => { isDragging3D = false; });
+      dom.addEventListener('touchmove', e => {
+        if (!isDragging3D || e.touches.length !== 1) return;
+        targetRotY += (e.touches[0].clientX - prevX3D) * 0.009;
+        targetRotX += (e.touches[0].clientY - prevY3D) * 0.009;
+        prevX3D = e.touches[0].clientX;
+        prevY3D = e.touches[0].clientY;
+      }, { passive: true });
+      dom.addEventListener('wheel', e => {
+        e.preventDefault();
+        zoom3D(e.deltaY > 0 ? 0.8 : -0.8);
+      }, { passive: false });
+
+      buildPolymer3D('linear');
+    }
+
+    function createCylinderBetween(p1, p2, radius, colorHex) {
+      const dir = new THREE.Vector3().subVectors(p2, p1);
+      const len = dir.length();
+      const geo = new THREE.CylinderGeometry(radius, radius, len, 10);
+      const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.2 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(p1).add(p2).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+      return mesh;
+    }
+
+    function buildPolymer3D(type) {
+      if (!polymerGroup) return;
+      while (polymerGroup.children.length > 0) {
+        polymerGroup.remove(polymerGroup.children[0]);
+      }
+
+      const sphereGeo = new THREE.SphereGeometry(0.24, 16, 16);
+      const monoMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.25, metalness: 0.2 });
+      const branchMat = new THREE.MeshStandardMaterial({ color: 0x818cf8, roughness: 0.3, metalness: 0.2 });
+
+      const chains = [];
+      const chainCount = 4;
+      const nodesPerChain = 10;
+
+      for (let c = 0; c < chainCount; c++) {
+        const pts = [];
+        const yBase = (c - 1.5) * 1.6;
+        const zBase = (c % 2 === 0 ? 0.8 : -0.8);
+        for (let i = 0; i < nodesPerChain; i++) {
+          const x = (i - (nodesPerChain - 1) / 2) * 0.95;
+          const y = yBase + Math.sin(i * 0.85 + c) * 0.45;
+          const z = zBase + Math.cos(i * 0.7 + c * 1.3) * 0.55;
+          const v = new THREE.Vector3(x, y, z);
+          pts.push(v);
+
+          const sp = new THREE.Mesh(sphereGeo, monoMat);
+          sp.position.copy(v);
+          polymerGroup.add(sp);
+
+          if (i > 0) {
+            polymerGroup.add(createCylinderBetween(pts[i - 1], v, 0.08, 0x94a3b8));
+          }
+        }
+        chains.push(pts);
+      }
+
+      if (type === 'linear') {
+        // Weak dashed secondary bonds between chains
+        const lineMat = new THREE.LineDashedMaterial({ color: 0x34d399, dashSize: 0.2, gapSize: 0.15 });
+        for (let c = 0; c < chainCount - 1; c++) {
+          for (let i = 2; i < nodesPerChain; i += 3) {
+            const g = new THREE.BufferGeometry().setFromPoints([chains[c][i], chains[c + 1][i]]);
+            const line = new THREE.Line(g, lineMat);
+            line.computeLineDistances();
+            polymerGroup.add(line);
+          }
+        }
+      } else if (type === 'branched') {
+        // Side branches extending out from chains
+        for (let c = 0; c < chainCount; c++) {
+          [2, 5, 7].forEach((idx, k) => {
+            let prev = chains[c][idx];
+            const dirY = (k % 2 === 0 ? 1 : -1) * 0.65;
+            const dirZ = (c % 2 === 0 ? 1 : -1) * 0.45;
+            for (let b = 1; b <= 3; b++) {
+              const next = new THREE.Vector3(prev.x + 0.35, prev.y + dirY, prev.z + dirZ);
+              const sp = new THREE.Mesh(sphereGeo, branchMat);
+              sp.scale.setScalar(0.82);
+              sp.position.copy(next);
+              polymerGroup.add(sp);
+              polymerGroup.add(createCylinderBetween(prev, next, 0.065, 0xa5b4fc));
+              prev = next;
+            }
+          });
+        }
+      } else if (type === 'crosslinked') {
+        // Strong amber covalent cross-links between adjacent chains
+        for (let c = 0; c < chainCount - 1; c++) {
+          for (let i = 1; i < nodesPerChain; i += 2) {
+            const p1 = chains[c][i];
+            const p2 = chains[c + 1][i];
+            polymerGroup.add(createCylinderBetween(p1, p2, 0.1, 0xf59e0b));
+            // Midpoint cross-link node
+            const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+            const node = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3 }));
+            node.scale.setScalar(0.75);
+            node.position.copy(mid);
+            polymerGroup.add(node);
+          }
+        }
+      }
+    }
+
+    function setPolymer3D(type) {
+      currentPoly3D = type;
+      buildPolymer3D(type);
+      updatePoly3DInfo();
+    }
+
+    function updatePoly3DInfo() {
+      const t = UI[currentLang];
+      const info = t.poly3DInfo[currentPoly3D];
+      document.getElementById('t3d-info-title').textContent = info.title;
+      document.getElementById('t3d-info-text').textContent = info.text;
+      document.getElementById('val-prop-func').textContent = info.func;
+      document.getElementById('val-prop-tg').textContent = info.tg;
+      document.getElementById('val-prop-rig').textContent = info.rig;
+      document.getElementById('val-prop-therm').textContent = info.therm;
+
+      ['linear', 'branched', 'crosslinked'].forEach(k => {
+        const btn = document.getElementById('btn-3d-' + k);
+        if (k === currentPoly3D) {
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold transition shadow bg-slate-900 text-cyan-400 border-2 border-cyan-500';
+        } else {
+          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-transparent';
+        }
+      });
+    }
+
+    function zoom3D(delta) {
+      if (!camera3D) return;
+      camera3D.position.z = Math.max(5.5, Math.min(18, camera3D.position.z + delta));
+    }
+    function reset3DCamera() {
+      targetRotX = 0.25; targetRotY = 0.4;
+      if (camera3D) camera3D.position.set(0, 0.5, 11.5);
+    }
+    function resize3D() {
+      const container = document.getElementById('three-container');
+      if (!renderer3D || !camera3D || !container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        camera3D.aspect = w / h;
+        camera3D.updateProjectionMatrix();
+        renderer3D.setSize(w, h);
+      }
+    }
+
+    // =========================================================================
+    // 9. LAB 1: THERMOPLASTIC TO THERMOSET SIMULATOR
+    // =========================================================================
+    let lab1Temp = 25, lab1Cross = 0, lab1Cured = false;
+    let lab1CycleRunning = false, lab1CycleStep = 0;
+    let lab1PhaseTime = 0;
+
+    function onLab1Input() {
+      lab1Temp = parseInt(document.getElementById('slider-temp').value, 10);
+      lab1Cross = parseInt(document.getElementById('slider-cross').value, 10);
+      if (lab1Cross >= 50 && lab1Temp >= 120) lab1Cured = true;
+      if (lab1Cross < 30) lab1Cured = false;
+      updateLab1Status();
+      drawLab1Graph();
+    }
+
+    function resetLab1() {
+      lab1CycleRunning = false;
+      lab1Cured = false;
+      lab1Temp = 25;
+      lab1Cross = 0;
+      document.getElementById('slider-temp').value = 25;
+      document.getElementById('slider-cross').value = 0;
+      document.getElementById('l1-cycle-badge').textContent = '';
+      updateLab1Status();
+      drawLab1Graph();
+    }
+
+    function startThermalCycle() {
+      if (lab1CycleRunning) return;
+      lab1CycleRunning = true;
+      lab1CycleStep = 0;
+      const targets = [210, 30, 230];
+      const labels = {
+        it: ["1/3 Riscaldamento...", "2/3 Raffreddamento...", "3/3 Secondo Riscaldamento!"],
+        es: ["1/3 Calentamiento...", "2/3 Enfriamiento...", "3/3 ¡Segundo Calentamiento!"],
+        en: ["1/3 Heating...", "2/3 Cooling...", "3/3 Second Heating!"]
+      };
+      const stepFn = () => {
+        if (!lab1CycleRunning) return;
+        const target = targets[lab1CycleStep];
+        document.getElementById('l1-cycle-badge').textContent = labels[currentLang][lab1CycleStep];
+        if (Math.abs(lab1Temp - target) <= 4) {
+          lab1Temp = target;
+          document.getElementById('slider-temp').value = lab1Temp;
+          onLab1Input();
+          lab1CycleStep++;
+          if (lab1CycleStep >= targets.length) {
+            lab1CycleRunning = false;
+            return;
+          }
+          setTimeout(stepFn, 700);
+        } else {
+          lab1Temp += (target > lab1Temp ? 4 : -4);
+          document.getElementById('slider-temp').value = lab1Temp;
+          onLab1Input();
+          requestAnimationFrame(stepFn);
+        }
+      };
+      stepFn();
+    }
+
+    function updateLab1Status() {
+      document.getElementById('l1-val-temp').textContent = lab1Temp + " °C";
+      document.getElementById('l1-val-cross').textContent = lab1Cross + " %";
+
+      const box = document.getElementById('l1-status-box');
+      const titleEl = document.getElementById('l1-state-title');
+      const descEl = document.getElementById('l1-state-desc');
+
+      const states = {
+        it: {
+          glassy: ["Stato Vetroso (Termoplastico < Tg)", "Catene bloccate da legami secondari. Modulo di Young elevato: materiale rigido e fragile."],
+          rubbery: ["Stato Coriaceo / Gommoso Viscoelastico (> Tg)", "Le catene scorrono parzialmente. Il materiale è deformabile e rammollisce in modo REVERSIBILE."],
+          viscous: ["Liquido Viscoso (Termoplastico fuso)", "Elevata mobilità molecolare. Raffreddando tornerà solido senza trasformazione chimica."],
+          cured: ["Termoindurente Reticolato (Irreversibile)", "I ponti covalenti trasversali bloccano le catene: anche riscaldando di nuovo NON fonde e NON scorre."],
+          decomp: ["⚠️ Decomposizione / Degradazione Termica!", "Un polimero termoindurente non può fondere: ad alta temperatura i legami covalenti si rompono degradando il materiale."]
+        },
+        es: {
+          glassy: ["Estado Vítreo (Termoplástico < Tg)", "Cadenas bloqueadas por enlaces secundarios. Módulo de Young elevado: rígido y frágil."],
+          rubbery: ["Estado Coriáceo / Gomoso Viscoelástico (> Tg)", "Las cadenas deslizan parcialmente. Se ablanda de forma REVERSIBLE."],
+          viscous: ["Líquido Viscoso (Termoplástico fundido)", "Alta movilidad molecular. Al enfriar vuelve a endurecer sin reacción química."],
+          cured: ["Termoestable Reticulado (Irreversible)", "Los puentes covalentes bloquean las cadenas: al volver a calentar NO funde ni fluye."],
+          decomp: ["⚠️ ¡Descomposición / Degradación Térmica!", "Un termoestable no funde: a alta temperatura se rompen los enlaces covalentes degradando el material."]
+        },
+        en: {
+          glassy: ["Glassy State (Thermoplastic < Tg)", "Chains locked by secondary bonds. High Young's modulus: rigid and brittle."],
+          rubbery: ["Leathery / Rubbery Viscoelastic (> Tg)", "Chains slide partially. Material softens REVERSIBLY."],
+          viscous: ["Viscous Liquid (Molten Thermoplastic)", "High chain mobility. Cooling hardens it again without chemical change."],
+          cured: ["Cross-linked Thermoset (Irreversible)", "Covalent cross-links lock chains: reheating does NOT melt or allow flow."],
+          decomp: ["⚠️ Thermal Decomposition / Degradation!", "A thermoset cannot melt: at high temperature covalent bonds break and the material degrades."]
+        }
+      };
+
+      const s = states[currentLang];
+      if (lab1Cross >= 50) {
+        if (lab1Temp >= 245) {
+          box.className = "p-4 rounded-2xl border-2 bg-rose-50 border-rose-400 text-rose-950";
+          titleEl.textContent = s.decomp[0]; descEl.textContent = s.decomp[1];
+        } else {
+          box.className = "p-4 rounded-2xl border-2 bg-amber-50 border-amber-400 text-amber-950";
+          titleEl.textContent = s.cured[0]; descEl.textContent = s.cured[1];
+        }
+      } else {
+        if (lab1Temp < 105) {
+          box.className = "p-4 rounded-2xl border-2 bg-slate-100 border-slate-300 text-slate-900";
+          titleEl.textContent = s.glassy[0]; descEl.textContent = s.glassy[1];
+        } else if (lab1Temp < 210) {
+          box.className = "p-4 rounded-2xl border-2 bg-cyan-50 border-cyan-400 text-cyan-950";
+          titleEl.textContent = s.rubbery[0]; descEl.textContent = s.rubbery[1];
+        } else {
+          box.className = "p-4 rounded-2xl border-2 bg-orange-50 border-orange-400 text-orange-950";
+          titleEl.textContent = s.viscous[0]; descEl.textContent = s.viscous[1];
+        }
+      }
+    }
+
+    function resizeLab1Canvases() {
+      ['canvas-lab1', 'canvas-lab1-graph'].forEach(id => {
+        const c = document.getElementById(id);
+        if (c && c.clientWidth > 0) {
+          c.width = c.clientWidth;
+          c.height = c.clientHeight;
+        }
+      });
+    }
+
+    function drawLab1Chains() {
+      const canvas = document.getElementById('canvas-lab1');
+      if (!canvas || canvas.width === 0) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const isThermoset = lab1Cross >= 50;
+      const isDecomp = isThermoset && lab1Temp >= 245;
+      const mobility = isThermoset ? (isDecomp ? 0.4 : 0.08) : (lab1Temp < 105 ? 0.12 : (lab1Temp - 80) / 70);
+      lab1PhaseTime += 0.03 * Math.max(0.2, mobility);
+
+      const rows = 4;
+      const cols = 10;
+      const pts = [];
+
+      for (let r = 0; r < rows; r++) {
+        const rowPts = [];
+        const baseY = (h / (rows + 1)) * (r + 1);
+        const slideX = (!isThermoset && lab1Temp > 105) ? Math.sin(lab1PhaseTime + r * 1.5) * (mobility * 18) : 0;
+        for (let i = 0; i < cols; i++) {
+          const x = 35 + ((w - 70) / (cols - 1)) * i + slideX;
+          const vib = Math.sin(lab1PhaseTime * 2 + i + r) * (isThermoset ? 2.5 : mobility * 8);
+          rowPts.push({ x, y: baseY + vib });
+        }
+        pts.push(rowPts);
+      }
+
+      // Draw cross-links if cross > 15%
+      const bridgeStep = lab1Cross > 75 ? 1 : (lab1Cross > 45 ? 2 : 3);
+      if (lab1Cross >= 20) {
+        ctx.strokeStyle = isDecomp ? '#ef4444' : '#f59e0b';
+        ctx.lineWidth = 3;
+        for (let r = 0; r < rows - 1; r++) {
+          for (let i = 1; i < cols - 1; i += bridgeStep) {
+            if (isDecomp && (i + r) % 2 === 0) continue; // broken bonds
+            ctx.beginPath();
+            ctx.moveTo(pts[r][i].x, pts[r][i].y);
+            ctx.lineTo(pts[r + 1][i].x, pts[r + 1][i].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw main chains
+      for (let r = 0; r < rows; r++) {
+        ctx.strokeStyle = isDecomp ? '#f87171' : '#38bdf8';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let i = 0; i < cols; i++) {
+          if (i === 0) ctx.moveTo(pts[r][i].x, pts[r][i].y);
+          else ctx.lineTo(pts[r][i].x, pts[r][i].y);
+        }
+        ctx.stroke();
+
+        // Monomer spheres
+        for (let i = 0; i < cols; i++) {
+          ctx.fillStyle = isDecomp ? '#ef4444' : '#22d3ee';
+          ctx.beginPath();
+          ctx.arc(pts[r][i].x, pts[r][i].y, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawLab1Graph() {
+      const canvas = document.getElementById('canvas-lab1-graph');
+      if (!canvas || canvas.width === 0) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 38, padR = 16, padT = 16, padB = 28;
+      const gw = w - padL - padR, gh = h - padT - padB;
+
+      // Axes
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh);
+      ctx.stroke();
+
+      // Tg vertical dashed line (105°C)
+      const tgX = padL + ((105 - 20) / 280) * gw;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.beginPath(); ctx.moveTo(tgX, padT); ctx.lineTo(tgX, padT + gh); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#d97706';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('Tg', tgX - 7, padT + 11);
+
+      // Curve
+      ctx.strokeStyle = lab1Cross >= 50 ? '#d97706' : '#0284c7';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let t = 20; t <= 300; t += 4) {
+        const x = padL + ((t - 20) / 280) * gw;
+        let mod = 0.9;
+        if (lab1Cross >= 50) {
+          mod = t < 245 ? 0.88 - (t - 20) * 0.0006 : Math.max(0.15, 0.74 - (t - 245) * 0.012);
+        } else {
+          if (t < 95) mod = 0.9 - (t - 20) * 0.001;
+          else if (t < 130) mod = 0.82 - (t - 95) * 0.015;
+          else if (t < 210) mod = 0.30 - (t - 130) * 0.0012;
+          else mod = Math.max(0.05, 0.20 - (t - 210) * 0.002);
+        }
+        const y = padT + gh * (1 - mod);
+        if (t === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Current T marker
+      const curX = padL + ((lab1Temp - 20) / 280) * gw;
+      ctx.fillStyle = '#e11d48';
+      ctx.beginPath(); ctx.arc(curX, padT + gh - 6, 5, 0, Math.PI * 2); ctx.fill();
+
+      // Axis labels
+      ctx.fillStyle = '#475569';
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillText('E', 12, padT + 14);
+      ctx.fillText('20°C', padL, h - 8);
+      ctx.fillText('300°C', padL + gw - 34, h - 8);
+    }
+
+    // =========================================================================
+    // 10. LAB 2: ACTIVATIONS & 3 PHASES + 12-CHAIN RESIDUAL MONOMER SIMULATOR
+    // =========================================================================
+    let currentActMethod = 'thermal';
+    let currentPolyPhase = 1;
+    let lab2AnimT = 0;
+    let lab2BAutoTimers = [];
+
+    // Real-time 12-chain + 76-monomer simulation state
+    const sim2B = {
+      initialized: false,
+      w: 600,
+      h: 360,
+      monomers: [],
+      initiators: [],
+      chains: [],
+      inhibitors: [],
+      flashes: [],
+      closedCount: 0,
+      initSplitProgress: 0
+    };
+
+    const CHAIN_COLORS = [
+      '#22d3ee', '#38bdf8', '#60a5fa', '#818cf8',
+      '#2dd4bf', '#34d399', '#a78bfa', '#06b6d4',
+      '#0ea5e9', '#67e8f9', '#5eead4', '#93c5fd'
+    ];
+
+    function setActivationMethod(m) {
+      currentActMethod = m;
+      lab2AnimT = 0;
+      renderLab2AButtons();
+    }
+
+    function renderLab2AButtons() {
+      const t = UI[currentLang].actMethods;
+      ['thermal', 'chemical', 'photo', 'microwave'].forEach(k => {
+        const b = document.getElementById('btn-act-' + k);
+        const active = k === currentActMethod;
+        b.className = `p-3 rounded-xl text-left border-2 transition ${
+          active ? 'bg-indigo-50 border-indigo-500 text-indigo-950 shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
+        }`;
+        b.innerHTML = `<div class="text-sm font-extrabold">${t[k].short}</div><div class="text-xs opacity-75">${t[k].sub}</div>`;
+      });
+      const det = t[currentActMethod];
+      document.getElementById('l2a-detail-title').textContent = det.title;
+      document.getElementById('l2a-detail-eq').textContent = det.eq;
+      document.getElementById('l2a-detail-text').textContent = det.text;
+    }
+
+    function clearLab2BAutoTimers() {
+      lab2BAutoTimers.forEach(id => clearTimeout(id));
+      lab2BAutoTimers = [];
+    }
+
+    function startLab2BAutoCycle() {
+      clearLab2BAutoTimers();
+      resetLab2BSim(1);
+      lab2BAutoTimers.push(setTimeout(() => { setPolyPhase(2); }, 2400));
+      lab2BAutoTimers.push(setTimeout(() => { setPolyPhase(3); }, 7200));
+    }
+
+    function resetLab2BSim(phase = 1) {
+      clearLab2BAutoTimers();
+      currentPolyPhase = phase;
+      const canvas = document.getElementById('canvas-lab2b');
+      const w = (canvas && canvas.width > 100) ? canvas.width : 600;
+      const h = (canvas && canvas.height > 100) ? canvas.height : 360;
+      sim2B.w = w;
+      sim2B.h = h;
+      sim2B.monomers = [];
+      sim2B.initiators = [];
+      sim2B.chains = [];
+      sim2B.flashes = [];
+      sim2B.closedCount = 0;
+      sim2B.initSplitProgress = 0;
+
+      // Spawn 76 free monomer molecules (C=C) across the reaction chamber
+      for (let i = 0; i < 76; i++) {
+        sim2B.monomers.push({
+          x: 24 + Math.random() * (w - 48),
+          y: 24 + Math.random() * (h - 48),
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9,
+          free: true
+        });
+      }
+
+      // Spawn 6 initiator molecules (I-I) that split into 12 active radicals (I•)
+      const cols = 3, rows = 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const ix = (w / (cols + 1)) * (c + 1) + (Math.random() - 0.5) * 40;
+          const iy = (h / (rows + 1)) * (r + 1) + (Math.random() - 0.5) * 35;
+          sim2B.initiators.push({ x: ix, y: iy, split: false });
+        }
+      }
+
+      // Create 12 distinct nascent chains (2 per initiator)
+      sim2B.initiators.forEach((init, idx) => {
+        [-1, 1].forEach((dir, sub) => {
+          const cIdx = idx * 2 + sub;
+          const angle = Math.random() * Math.PI * 2;
+          sim2B.chains.push({
+            id: cIdx,
+            color: CHAIN_COLORS[cIdx % CHAIN_COLORS.length],
+            nodes: [{ x: init.x + dir * 10, y: init.y }],
+            vx: Math.cos(angle) * 1.45,
+            vy: Math.sin(angle) * 1.45,
+            active: true,
+            closedBy: null,
+            coupledPoint: null
+          });
+        });
+      });
+
+      sim2B.initialized = true;
+      syncLab2BInhibitors();
+      renderLab2BButtons();
+      updateLab2BTelemetry();
+    }
+
+    function syncLab2BInhibitors() {
+      const sliderVal = parseInt(document.getElementById('slider-inhib').value, 10);
+      document.getElementById('l2b-val-inhib').textContent = sliderVal + '%';
+
+      const types = [];
+      if (document.getElementById('chk-o2').checked) types.push('O₂');
+      if (document.getElementById('chk-hq').checked) types.push('HQ');
+      if (document.getElementById('chk-eug').checked) types.push('EUG');
+
+      const targetCount = Math.round((sliderVal / 100) * 12) + types.length * 3;
+      const w = sim2B.w || 600, h = sim2B.h || 360;
+
+      while (sim2B.inhibitors.length < targetCount) {
+        const label = types.length > 0 ? types[sim2B.inhibitors.length % types.length] : 'IN';
+        sim2B.inhibitors.push({
+          x: 22 + Math.random() * (w - 44),
+          y: 22 + Math.random() * (h - 44),
+          vx: (Math.random() - 0.5) * 1.3,
+          vy: (Math.random() - 0.5) * 1.3,
+          label,
+          active: true
+        });
+      }
+      if (sim2B.inhibitors.length > targetCount) {
+        sim2B.inhibitors.length = targetCount;
+      }
+      updateLab2BTelemetry();
+    }
+
+    function setPolyPhase(p) {
+      if (!sim2B.initialized) resetLab2BSim(p);
+      if (p === 1) {
+        resetLab2BSim(1);
+        return;
+      }
+      currentPolyPhase = p;
+      renderLab2BButtons();
+      updateLab2BTelemetry();
+    }
+
+    function renderLab2BButtons() {
+      const ph = UI[currentLang].phases;
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById('btn-phase-' + n);
+        const active = n === currentPolyPhase;
+        b.className = `p-3.5 rounded-xl border-2 text-left transition ${
+          active ? (n === 3 ? 'bg-rose-50 border-rose-500 text-rose-950 shadow-sm' : 'bg-cyan-50 border-cyan-500 text-cyan-950 shadow-sm')
+                 : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
+        }`;
+        b.innerHTML = `<div class="text-sm font-extrabold">${ph[n].short}</div><div class="text-xs opacity-80 mt-0.5">${ph[n].sub}</div>`;
+      });
+      const cur = ph[currentPolyPhase];
+      document.getElementById('l2b-phase-title').textContent = cur.title;
+      document.getElementById('l2b-phase-eq').textContent = cur.eq;
+      document.getElementById('l2b-phase-text').textContent = cur.text;
+    }
+
+    function updateLab2BTelemetry() {
+      const totalM = sim2B.monomers.length || 76;
+      const freeM = sim2B.monomers.filter(m => m.free).length;
+      const polyPct = Math.round(((totalM - freeM) / totalM) * 100);
+      const resPct = 100 - polyPct;
+      const activeChains = sim2B.chains.filter(c => c.active).length;
+
+      document.getElementById('l2b-val-active').textContent = activeChains;
+      document.getElementById('l2b-val-closed').textContent = sim2B.closedCount;
+      document.getElementById('l2b-val-conv').textContent = polyPct + ' %';
+      document.getElementById('l2b-val-res').textContent = resPct + ' %';
+
+      const card = document.getElementById('l2b-res-card');
+      const warn = document.getElementById('l2b-clinical-warn');
+      const msgs = {
+        it: {
+          running: "🔬 Reazione in corso: osserva le 12 catene crescere catturando i monomeri liberi. Passa alla Fase 3 (Chiusura) per vedere l'arresto irreversibile.",
+          low: "✅ Chiusura completata con basso monomero residuo! Buona biocompatibilità, durezza e stabilità meccanica.",
+          mid: "⚠️ Chiusura completata (0 catene attive): resta monomero residuo intrappolato. Rischio di porosità e lieve calo meccanico.",
+          high: "🚨 ALLERTA CLINICA (0 catene attive): elevato monomero residuo libero intrappolato! Causa citotossicità/irritazione mucosa, porosità e crollo meccanico."
+        },
+        es: {
+          running: "🔬 Reacción en curso: observa las 12 cadenas crecer capturando monómeros libres. Pasa a Fase 3 (Terminación) para ver el cierre irreversible.",
+          low: "✅ ¡Terminación completada con bajo monómero residual! Buena biocompatibilidad, dureza y estabilidad mecánica.",
+          mid: "⚠️ Terminación completada (0 cadenas activas): queda monómero residual atrapado. Riesgo de porosidad y pérdida mecánica.",
+          high: "🚨 ALERTA CLÍNICA (0 cadenas activas): ¡elevado monómero residual atrapado! Provoca citotoxicidad/irritación mucosa, porosidad y caída mecánica."
+        },
+        en: {
+          running: "🔬 Reaction active: watch all 12 chains elongate by capturing free monomers. Switch to Phase 3 (Termination) to observe irreversible closure.",
+          low: "✅ Termination complete with low residual monomer! Good biocompatibility, hardness, and mechanical stability.",
+          mid: "⚠️ Termination complete (0 active chains): trapped residual monomer remains. Risk of porosity and slight strength drop.",
+          high: "🚨 CLINICAL ALERT (0 active chains): high trapped residual monomer! Causes mucosal cytotoxicity/irritation, porosity, and strength loss."
+        }
+      };
+
+      if (activeChains > 0 && currentPolyPhase < 3) {
+        card.className = "rounded-xl p-3 border-2 bg-slate-100 border-slate-300 text-slate-800";
+        warn.textContent = msgs[currentLang].running;
+      } else if (resPct <= 18) {
+        card.className = "rounded-xl p-3 border-2 bg-emerald-50 border-emerald-400 text-emerald-900";
+        warn.textContent = msgs[currentLang].low;
+      } else if (resPct <= 40) {
+        card.className = "rounded-xl p-3 border-2 bg-amber-50 border-amber-400 text-amber-900";
+        warn.textContent = msgs[currentLang].mid;
+      } else {
+        card.className = "rounded-xl p-3 border-2 bg-rose-100 border-rose-500 text-rose-950";
+        warn.textContent = msgs[currentLang].high;
+      }
+    }
+
+    function resizeLab2Canvases() {
+      ['canvas-lab2a', 'canvas-lab2b'].forEach(id => {
+        const c = document.getElementById(id);
+        if (c && c.clientWidth > 0) {
+          c.width = c.clientWidth;
+          c.height = c.clientHeight;
+        }
+      });
+      if (!sim2B.initialized) resetLab2BSim(currentPolyPhase);
+    }
+
+    function drawLab2A() {
+      const canvas = document.getElementById('canvas-lab2a');
+      if (!canvas || canvas.width === 0) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      lab2AnimT = (lab2AnimT + 0.015) % 2;
+      const split = Math.max(0, Math.min(1, (lab2AnimT - 0.5) * 1.4));
+      const cx = w / 2, cy = h / 2 + 12;
+
+      // Energy source visual at top
+      ctx.font = 'bold 13px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      if (currentActMethod === 'thermal') {
+        ctx.fillStyle = '#f97316';
+        ctx.fillText('🔥 50–100°C', cx, 32);
+      } else if (currentActMethod === 'chemical') {
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('🧪 + Activator (Room T°)', cx, 32);
+      } else if (currentActMethod === 'photo') {
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('💡 Visible Light (hν)', cx, 32);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(cx, 40); ctx.lineTo(cx, cy); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#a855f7';
+        ctx.fillText('📡 Microwaves (λ, f)', cx, 32);
+      }
+
+      const sep = 26 + split * 68;
+      // Bond before split
+      if (split < 0.25) {
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(cx - sep, cy); ctx.lineTo(cx + sep, cy); ctx.stroke();
+      }
+
+      // Two initiator halves -> Free Radicals
+      [-1, 1].forEach(dir => {
+        const x = cx + dir * sep;
+        ctx.fillStyle = split > 0.25 ? '#f59e0b' : '#22d3ee';
+        ctx.beginPath(); ctx.arc(x, cy, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText(split > 0.25 ? 'I•' : 'I', x, cy + 6);
+
+        // Unpaired electron glow
+        if (split > 0.25) {
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(x - dir * 28, cy - 12, 5, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+    }
+
+    function drawLab2B() {
+      const canvas = document.getElementById('canvas-lab2b');
+      if (!canvas || canvas.width === 0) return;
+      if (!sim2B.initialized) resetLab2BSim(currentPolyPhase);
+
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      sim2B.w = w; sim2B.h = h;
+      ctx.clearRect(0, 0, w, h);
+
+      const now = performance.now();
+      const totalM = sim2B.monomers.length;
+      const freeM = sim2B.monomers.filter(m => m.free).length;
+      const conversion = (totalM - freeM) / totalM;
+      // Viscosity increases as conversion rises -> slower diffusion
+      const viscosityFactor = Math.max(0.32, 1 - conversion * 0.62);
+      const activeChains = sim2B.chains.filter(c => c.active);
+      const allTerminated = activeChains.length === 0;
+
+      // 1. Update free monomers Brownian motion
+      sim2B.monomers.forEach(m => {
+        if (!m.free) return;
+        m.x += m.vx * viscosityFactor;
+        m.y += m.vy * viscosityFactor;
+        if (m.x < 14 || m.x > w - 14) m.vx *= -1;
+        if (m.y < 14 || m.y > h - 14) m.vy *= -1;
+      });
+
+      // 2. Update inhibitor particles
+      sim2B.inhibitors.forEach(inh => {
+        if (!inh.active) return;
+        inh.x += inh.vx * viscosityFactor;
+        inh.y += inh.vy * viscosityFactor;
+        if (inh.x < 14 || inh.x > w - 14) inh.vx *= -1;
+        if (inh.y < 14 || inh.y > h - 14) inh.vy *= -1;
+      });
+
+      // 3. Phase-specific chain physics
+      if (currentPolyPhase === 1) {
+        sim2B.initSplitProgress = Math.min(1, sim2B.initSplitProgress + 0.015);
+        sim2B.chains.forEach((ch, i) => {
+          const init = sim2B.initiators[Math.floor(i / 2)];
+          const dir = (i % 2 === 0 ? -1 : 1);
+          ch.nodes[0].x = init.x + dir * (8 + sim2B.initSplitProgress * 22);
+          ch.nodes[0].y = init.y + Math.sin(now * 0.005 + i) * 3;
+        });
+      } else if (currentPolyPhase === 2 || currentPolyPhase === 3) {
+        // Move active tips
+        activeChains.forEach(ch => {
+          const tip = ch.nodes[ch.nodes.length - 1];
+
+          // In Phase 3, steer active tips toward nearest other active tip to demonstrate coupling
+          if (currentPolyPhase === 3) {
+            let nearest = null, bestD = 9999;
+            activeChains.forEach(other => {
+              if (other === ch || !other.active) return;
+              const ot = other.nodes[other.nodes.length - 1];
+              const d = Math.hypot(ot.x - tip.x, ot.y - tip.y);
+              if (d < bestD) { bestD = d; nearest = ot; }
+            });
+            if (nearest) {
+              const dx = nearest.x - tip.x, dy = nearest.y - tip.y;
+              const dist = Math.max(1, Math.hypot(dx, dy));
+              ch.vx += (dx / dist) * 0.16;
+              ch.vy += (dy / dist) * 0.16;
+            } else {
+              // Last lone radical: quench by initiator/wall collision
+              ch.active = false;
+              ch.closedBy = 'init';
+              sim2B.closedCount++;
+              sim2B.flashes.push({ x: tip.x, y: tip.y, r: 6, alpha: 1, color: '#94a3b8' });
+            }
+          } else {
+            // Slight random weave during propagation
+            ch.vx += (Math.random() - 0.5) * 0.14;
+            ch.vy += (Math.random() - 0.5) * 0.14;
+          }
+
+          // Clamp speed
+          const spd = Math.hypot(ch.vx, ch.vy);
+          const maxSpd = (currentPolyPhase === 3 ? 2.1 : 1.75) * viscosityFactor;
+          if (spd > maxSpd) { ch.vx = (ch.vx / spd) * maxSpd; ch.vy = (ch.vy / spd) * maxSpd; }
+
+          const nx = tip.x + ch.vx;
+          const ny = tip.y + ch.vy;
+          if (nx < 16 || nx > w - 16) ch.vx *= -1;
+          if (ny < 16 || ny > h - 16) ch.vy *= -1;
+
+          // Update tip position smoothly
+          tip.x = Math.max(14, Math.min(w - 14, tip.x + ch.vx));
+          tip.y = Math.max(14, Math.min(h - 14, tip.y + ch.vy));
+
+          // Check collision with inhibitors (premature termination!)
+          for (let k = 0; k < sim2B.inhibitors.length; k++) {
+            const inh = sim2B.inhibitors[k];
+            if (!inh.active) continue;
+            if (Math.hypot(inh.x - tip.x, inh.y - tip.y) < 16) {
+              inh.active = false;
+              ch.active = false;
+              ch.closedBy = 'inhib';
+              sim2B.closedCount++;
+              sim2B.flashes.push({ x: tip.x, y: tip.y, r: 8, alpha: 1, color: '#c084fc' });
+              updateLab2BTelemetry();
+              return;
+            }
+          }
+
+          // Capture nearby free monomers during Phase 2 (and briefly in Phase 3 before coupling)
+          if (currentPolyPhase === 2) {
+            for (let mIdx = 0; mIdx < sim2B.monomers.length; mIdx++) {
+              const m = sim2B.monomers[mIdx];
+              if (!m.free) continue;
+              if (Math.hypot(m.x - tip.x, m.y - tip.y) < 18) {
+                m.free = false;
+                ch.nodes.push({ x: m.x, y: m.y });
+                updateLab2BTelemetry();
+                break;
+              }
+            }
+          }
+        });
+
+        // Direct Radical Coupling (R_n• + R_m• -> R_n–R_m) in Phase 3
+        if (currentPolyPhase === 3) {
+          for (let i = 0; i < sim2B.chains.length; i++) {
+            const c1 = sim2B.chains[i];
+            if (!c1.active) continue;
+            const t1 = c1.nodes[c1.nodes.length - 1];
+            for (let j = i + 1; j < sim2B.chains.length; j++) {
+              const c2 = sim2B.chains[j];
+              if (!c2.active) continue;
+              const t2 = c2.nodes[c2.nodes.length - 1];
+              if (Math.hypot(t1.x - t2.x, t1.y - t2.y) < 20) {
+                // Fuse c2 onto c1 into one longer dead chain!
+                c1.nodes = c1.nodes.concat([...c2.nodes].reverse());
+                c1.active = false;
+                c1.closedBy = 'coupled';
+                c1.coupledPoint = { x: (t1.x + t2.x) / 2, y: (t1.y + t2.y) / 2 };
+                c2.active = false;
+                c2.nodes = []; // absorbed into c1
+                sim2B.closedCount++;
+                sim2B.flashes.push({ x: c1.coupledPoint.x, y: c1.coupledPoint.y, r: 10, alpha: 1, color: '#10b981' });
+                updateLab2BTelemetry();
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      // 4. Draw free monomers (with pulsing crimson warning rings if all terminated!)
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.008);
+      sim2B.monomers.forEach(m => {
+        if (!m.free) return;
+        if (allTerminated && currentPolyPhase === 3) {
+          ctx.strokeStyle = `rgba(244, 63, 94, ${0.45 + pulse * 0.55})`;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 9 + pulse * 3, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = '#e11d48';
+        } else {
+          ctx.fillStyle = '#475569';
+        }
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 5. Draw active inhibitors
+      sim2B.inhibitors.forEach(inh => {
+        if (!inh.active) return;
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath();
+        ctx.arc(inh.x, inh.y, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 8px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(inh.label, inh.x, inh.y + 3);
+      });
+
+      // 6. Draw all 12 polymer chains
+      sim2B.chains.forEach(ch => {
+        if (ch.nodes.length === 0) return;
+
+        // Covalent backbone
+        if (ch.nodes.length > 1) {
+          ctx.strokeStyle = ch.active ? ch.color : (ch.closedBy === 'coupled' ? '#10b981' : '#94a3b8');
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ch.nodes.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          });
+          ctx.stroke();
+        }
+
+        // Monomer beads along chain
+        ch.nodes.forEach((pt, idx) => {
+          ctx.fillStyle = idx === 0 ? '#f59e0b' : (ch.active ? ch.color : '#cbd5e1');
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, idx === 0 ? 5.5 : 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Active glowing radical tip (R•)
+        const tip = ch.nodes[ch.nodes.length - 1];
+        if (ch.active) {
+          ctx.fillStyle = `rgba(245, 158, 11, ${0.28 + pulse * 0.35})`;
+          ctx.beginPath();
+          ctx.arc(tip.x, tip.y, 12 + pulse * 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(tip.x, tip.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (ch.coupledPoint) {
+          // Highlight closure coupling bond
+          ctx.fillStyle = '#10b981';
+          ctx.beginPath();
+          ctx.arc(ch.coupledPoint.x, ch.coupledPoint.y, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // 7. Draw closure flashes
+      for (let f = sim2B.flashes.length - 1; f >= 0; f--) {
+        const fl = sim2B.flashes[f];
+        fl.r += 1.4;
+        fl.alpha -= 0.035;
+        if (fl.alpha <= 0) { sim2B.flashes.splice(f, 1); continue; }
+        ctx.strokeStyle = fl.color;
+        ctx.globalAlpha = fl.alpha;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      // 8. Overlay banner when all chains have closed and residual monomer is trapped
+      if (allTerminated && currentPolyPhase === 3 && freeM > 0) {
+        const lbl = currentLang === 'it' ? `⚠️ MONOMERO RESIDUO INTRAPPOLATO: ${Math.round((freeM / totalM) * 100)}%`
+                  : currentLang === 'es' ? `⚠️ MONÓMERO RESIDUAL ATRAPADO: ${Math.round((freeM / totalM) * 100)}%`
+                  : `⚠️ TRAPPED RESIDUAL MONOMER: ${Math.round((freeM / totalM) * 100)}%`;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.fillRect(w / 2 - 175, 10, 350, 28);
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(w / 2 - 175, 10, 350, 28);
+        ctx.fillStyle = '#fda4af';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lbl, w / 2, 28);
+      }
+    }
+
+    // =========================================================================
+    // 11. GLOSSARY LOGIC
+    // =========================================================================
+    let currentGloCat = 'all';
+
+    function renderGlossaryFilters() {
+      const cats = UI[currentLang].gloCats;
+      const box = document.getElementById('glo-filters');
+      box.innerHTML = Object.keys(cats).map(k => {
+        const active = k === currentGloCat;
+        return `<button onclick="setGloCat('${k}')" class="px-3 py-2 rounded-xl text-xs font-bold transition ${
+          active ? 'bg-slate-900 text-cyan-400' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }">${cats[k]}</button>`;
+      }).join('');
+    }
+
+    function setGloCat(c) {
+      currentGloCat = c;
+      renderGlossaryFilters();
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      const q = (document.getElementById('glo-search').value || '').toLowerCase();
+      const grid = document.getElementById('glo-grid');
+      const items = GLOSSARY.filter(item => {
+        const matchCat = currentGloCat === 'all' || item.cat === currentGloCat;
+        const [term, def] = item[currentLang];
+        const matchText = term.toLowerCase().includes(q) || def.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      grid.innerHTML = items.map(item => {
+        const [term, def] = item[currentLang];
+        return `<div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 hover:border-cyan-400 transition">
+          <div class="text-xs font-bold uppercase text-cyan-700 mb-1">${UI[currentLang].gloCats[item.cat]}</div>
+          <h3 class="text-base font-extrabold text-slate-900 mb-1.5">${term}</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">${def}</p>
+        </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 12. FLASHCARDS LOGIC
+    // =========================================================================
+    let fcOrder = FLASHCARDS.map((_, i) => i);
+    let fcIndex = 0;
+    let fcKnown = new Set();
+    let fcFlipped = false;
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-inner').classList.toggle('flipped', fcFlipped);
+    }
+
+    function renderFlashcard() {
+      const card = FLASHCARDS[fcOrder[fcIndex]][currentLang];
+      document.getElementById('fc-front-text').textContent = card[0];
+      document.getElementById('fc-back-text').textContent = card[1];
+      document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcOrder.length}`;
+      document.getElementById('fc-known-count').textContent = `${UI[currentLang].fcKnownCount}: ${fcKnown.size}/${fcOrder.length}`;
+      document.getElementById('fc-progress').style.width = `${((fcIndex + 1) / fcOrder.length) * 100}%`;
+      fcFlipped = false;
+      document.getElementById('fc-inner').classList.remove('flipped');
+    }
+
+    function nextFlashcard() { fcIndex = (fcIndex + 1) % fcOrder.length; renderFlashcard(); }
+    function prevFlashcard() { fcIndex = (fcIndex - 1 + fcOrder.length) % fcOrder.length; renderFlashcard(); }
+    function markFlashcard(known) {
+      if (known) fcKnown.add(fcOrder[fcIndex]); else fcKnown.delete(fcOrder[fcIndex]);
+      nextFlashcard();
+    }
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // 13. QUIZ LOGIC (12 QUESTIONS)
+    // =========================================================================
+    let qzIdx = 0, qzScore = 0, qzAnswered = false, qzFinished = false;
+
+    function renderQuiz() {
+      const t = UI[currentLang];
+      document.getElementById('qz-score-badge').textContent = `${t.qzScore}: ${qzScore} / ${QUIZ_DATA.length}`;
+      const body = document.getElementById('qz-body');
+
+      if (qzFinished) {
+        const pct = Math.round((qzScore / QUIZ_DATA.length) * 100);
+        body.innerHTML = `<div class="text-center py-8 space-y-4">
+          <div class="text-5xl font-extrabold text-cyan-600">${pct}%</div>
+          <p class="text-lg font-bold text-slate-800">${t.qzScore}: ${qzScore} / ${QUIZ_DATA.length}</p>
+          <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow transition">${t.qzRestart}</button>
+        </div>`;
+        return;
+      }
+
+      const item = QUIZ_DATA[qzIdx][currentLang];
+      body.innerHTML = `
+        <div class="mb-3 text-xs font-bold text-slate-500 uppercase">Q ${qzIdx + 1} / ${QUIZ_DATA.length}</div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4 leading-snug">${item.q}</h3>
+        <div class="space-y-2.5" id="qz-opts">
+          ${item.opts.map((opt, i) => `
+            <button onclick="answerQuiz(${i})" id="qz-opt-${i}" class="w-full text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-cyan-500 hover:bg-cyan-50/40 text-sm font-semibold text-slate-800 transition">
+              <span class="inline-block w-6 font-extrabold text-cyan-700">${String.fromCharCode(65 + i)}.</span> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="qz-feedback" class="hidden mt-4 p-4 rounded-xl text-sm font-medium"></div>
+        <div class="mt-4 flex justify-end">
+          <button onclick="nextQuiz()" id="btn-qz-next" class="hidden px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm shadow transition">
+            ${qzIdx === QUIZ_DATA.length - 1 ? t.qzFinish : t.qzNext}
+          </button>
+        </div>
+      `;
+      qzAnswered = false;
+    }
+
+    function answerQuiz(choice) {
+      if (qzAnswered) return;
+      qzAnswered = true;
+      const t = UI[currentLang];
+      const item = QUIZ_DATA[qzIdx][currentLang];
+      const isRight = choice === item.ans;
+      if (isRight) qzScore++;
+
+      document.getElementById('qz-score-badge').textContent = `${t.qzScore}: ${qzScore} / ${QUIZ_DATA.length}`;
+      item.opts.forEach((_, i) => {
+        const btn = document.getElementById('qz-opt-' + i);
+        btn.disabled = true;
+        if (i === item.ans) btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-bold text-emerald-950";
+        else if (i === choice && !isRight) btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm font-bold text-rose-950";
+        else btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-slate-100 bg-slate-50 text-sm text-slate-400";
+      });
+
+      const fb = document.getElementById('qz-feedback');
+      fb.classList.remove('hidden');
+      fb.className = `mt-4 p-4 rounded-xl text-sm border ${isRight ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'}`;
+      fb.innerHTML = `<div class="font-extrabold mb-1">${isRight ? '✅ ' + t.qzCorrect : '❌ ' + t.qzWrong}</div><div>${item.exp}</div>`;
+      document.getElementById('btn-qz-next').classList.remove('hidden');
+    }
+
+    function nextQuiz() {
+      if (qzIdx < QUIZ_DATA.length - 1) { qzIdx++; renderQuiz(); }
+      else { qzFinished = true; renderQuiz(); }
+    }
+    function restartQuiz() { qzIdx = 0; qzScore = 0; qzFinished = false; renderQuiz(); }
+
+    // =========================================================================
+    // 14. HANGMAN LOGIC (20 PHRASES)
+    // =========================================================================
+    let hmIndex = 0;
+    let hmGuessed = new Set();
+    let hmWrong = 0;
+    let hmSolvedSet = new Set();
+    const HM_MAX_WRONG = 6;
+
+    function renderHangmanSelect() {
+      const sel = document.getElementById('hm-select');
+      sel.innerHTML = HANGMAN_DATA.map((_, i) =>
+        `<option value="${i}" ${i === hmIndex ? 'selected' : ''}>#${i + 1} ${hmSolvedSet.has(i) ? '✓' : ''}</option>`
+      ).join('');
+    }
+
+    function selectHangmanPhrase(val) {
+      hmIndex = parseInt(val, 10);
+      hmGuessed.clear();
+      hmWrong = 0;
+      renderHangmanUI();
+    }
+
+    function resetCurrentHangman() {
+      hmGuessed.clear();
+      hmWrong = 0;
+      renderHangmanUI();
+    }
+
+    function nextHangmanPhrase() {
+      hmIndex = (hmIndex + 1) % HANGMAN_DATA.length;
+      hmGuessed.clear();
+      hmWrong = 0;
+      renderHangmanSelect();
+      renderHangmanUI();
+    }
+
+    function guessLetter(letter) {
+      const phrase = HANGMAN_DATA[hmIndex][currentLang][0].toUpperCase();
+      if (hmGuessed.has(letter) || hmWrong >= HM_MAX_WRONG) return;
+      // Check if already won
+      const allLetters = [...new Set(phrase.replace(/[^A-Z]/g, '').split(''))];
+      if (allLetters.every(ch => hmGuessed.has(ch))) return;
+
+      hmGuessed.add(letter);
+      if (!phrase.includes(letter)) hmWrong++;
+      renderHangmanUI();
+    }
+
+    function renderHangmanUI() {
+      const t = UI[currentLang];
+      const [rawPhrase, hint] = HANGMAN_DATA[hmIndex][currentLang];
+      const phrase = rawPhrase.toUpperCase();
+
+      document.getElementById('hm-hint-text').textContent = hint;
+      document.getElementById('hm-attempts').textContent = `${t.hmAttempts} ${HM_MAX_WRONG - hmWrong} / ${HM_MAX_WRONG}`;
+      document.getElementById('hm-solved-badge').textContent = `${t.hmSolved}: ${hmSolvedSet.size} / 20`;
+
+      // SVG parts
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('hm-p' + i).classList.toggle('hidden', i > hmWrong);
+      }
+
+      // Word display grouped by words
+      const words = phrase.split(' ');
+      const wordBox = document.getElementById('hm-word-display');
+      wordBox.innerHTML = words.map(w => `
+        <div class="flex gap-1">
+          ${w.split('').map(ch => {
+            const revealed = hmGuessed.has(ch) || hmWrong >= HM_MAX_WRONG;
+            return `<span class="w-7 h-9 sm:w-8 sm:h-10 flex items-center justify-center border-b-2 ${
+              revealed ? 'border-cyan-600 text-slate-900' : 'border-slate-400 text-transparent'
+            } font-mono font-extrabold text-base sm:text-lg bg-slate-50 rounded-t-md">${revealed ? ch : '_'}</span>`;
+          }).join('')}
+        </div>
+      `).join('');
+
+      // Check win / lose
+      const uniqueLetters = [...new Set(phrase.replace(/[^A-Z]/g, '').split(''))];
+      const won = uniqueLetters.every(ch => hmGuessed.has(ch));
+      const lost = hmWrong >= HM_MAX_WRONG;
+      const statusEl = document.getElementById('hm-status');
+
+      if (won) {
+        hmSolvedSet.add(hmIndex);
+        renderHangmanSelect();
+        document.getElementById('hm-solved-badge').textContent = `${t.hmSolved}: ${hmSolvedSet.size} / 20`;
+        statusEl.className = "p-3.5 rounded-xl text-center font-bold text-sm bg-emerald-100 text-emerald-900 border border-emerald-300";
+        statusEl.textContent = t.hmWin;
+      } else if (lost) {
+        statusEl.className = "p-3.5 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-900 border border-rose-300";
+        statusEl.textContent = `${t.hmLose} ${phrase}`;
+      } else {
+        statusEl.className = "hidden";
+      }
+
+      // Keyboard A-Z
+      const kb = document.getElementById('hm-keyboard');
+      const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
+      kb.innerHTML = alpha.map(ch => {
+        const used = hmGuessed.has(ch);
+        const good = used && phrase.includes(ch);
+        const bad = used && !phrase.includes(ch);
+        return `<button onclick="guessLetter('${ch}')" ${used || won || lost ? 'disabled' : ''} class="w-9 h-10 sm:w-10 sm:h-11 rounded-lg font-mono font-bold text-sm transition ${
+          good ? 'bg-emerald-500 text-white' :
+          bad ? 'bg-rose-200 text-rose-700 opacity-60' :
+          'bg-slate-100 hover:bg-cyan-500 hover:text-white text-slate-800 border border-slate-300'
+        }">${ch}</button>`;
+      }).join('');
+    }
+
+    // Physical keyboard support for Hangman
+    window.addEventListener('keydown', e => {
+      if (currentTab !== 'hangman') return;
+      const k = e.key.toUpperCase();
+      if (/^[A-Z]$/.test(k)) guessLetter(k);
+    });
+
+    // =========================================================================
+    // 15. TEACHER GUIDE (PASSWORD: brina1234567)
+    // =========================================================================
+    function unlockTeacher() {
+      const val = document.getElementById('teacher-pwd').value;
+      const err = document.getElementById('teacher-pwd-err');
+      if (val === 'brina1234567') {
+        isTeacherUnlocked = true;
+        err.classList.add('hidden');
+        document.getElementById('teacher-pwd').value = '';
+        document.getElementById('teacher-login').classList.add('hidden');
+        document.getElementById('teacher-content').classList.remove('hidden');
+        renderNav();
+        renderTeacherContent();
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function logoutTeacher() {
+      isTeacherUnlocked = false;
+      document.getElementById('teacher-content').classList.add('hidden');
+      document.getElementById('teacher-login').classList.remove('hidden');
+      renderNav();
+    }
+
+    function renderTeacherContent() {
+      const cards = TEACHER_CARDS[currentLang];
+      document.getElementById('teacher-cards').innerHTML = cards.map(c => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <h3 class="text-base font-extrabold text-slate-900 mb-2">${c.title}</h3>
+          <p class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">${c.body}</p>
+        </div>
+      `).join('');
+
+      // Quiz keys
+      document.getElementById('tg-quiz-keys-list').innerHTML = QUIZ_DATA.map((item, idx) => {
+        const q = item[currentLang];
+        return `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+          <div class="font-extrabold text-slate-900">${idx + 1}. ${q.q}</div>
+          <div class="text-emerald-700 font-bold mt-1">✓ ${String.fromCharCode(65 + q.ans)}: ${q.opts[q.ans]}</div>
+          <div class="text-xs text-slate-600 mt-1">${q.exp}</div>
+        </div>`;
+      }).join('');
+
+      // 20 Hangman phrases
+      document.getElementById('tg-hm-list').innerHTML = HANGMAN_DATA.map(item =>
+        `<li class="bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 font-mono text-xs font-bold text-slate-800">${item[currentLang][0]}</li>`
+      ).join('');
+    }
+
+    // =========================================================================
+    // 16. MAIN ANIMATION LOOP & INITIALIZATION
+    // =========================================================================
+    function animateAll() {
+      requestAnimationFrame(animateAll);
+      if (currentTab === '3d' && renderer3D && scene3D && camera3D && polymerGroup) {
+        if (!isDragging3D) targetRotY += 0.003;
+        polymerGroup.rotation.x += (targetRotX - polymerGroup.rotation.x) * 0.08;
+        polymerGroup.rotation.y += (targetRotY - polymerGroup.rotation.y) * 0.08;
+        renderer3D.render(scene3D, camera3D);
+      }
+      if (currentTab === 'lab1') {
+        drawLab1Chains();
+      }
+      if (currentTab === 'lab2') {
+        drawLab2A();
+        drawLab2B();
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resize3D();
+      resizeLab1Canvases();
+      drawLab1Graph();
+      resizeLab2Canvases();
+    });
+
+    window.onload = function () {
+      init3D();
+      setLang('it');
+      switchTab('3d');
+      animateAll();
+    };
+  </script>
+</body>
+</html>
