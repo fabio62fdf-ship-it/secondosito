@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Domina el Imperativo! — Guía ELE para Estudiantes Italianos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FAF6F0',
+            papel: '#FFFDF9',
+            terracota: '#C84B31',
+            terracotaDark: '#A33821',
+            marino: '#1B365D',
+            marinoLight: '#2B4C7E',
+            azafran: '#E59838',
+            oliva: '#4A7C59',
+            olivaLight: '#E8F3EC',
+            rojoSoft: '#FDECEC',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            manga: ['"Bangers"', 'cursive'],
+            comic: ['"Comic Neue"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Resaltado cromático de imperativos */
+    .imp-aff {
+      background-color: #DCFCE7;
+      color: #166534;
+      border-bottom: 2px solid #22C55E;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .imp-neg {
+      background-color: #FEE2E2;
+      color: #991B1B;
+      border-bottom: 2px solid #EF4444;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .no-highlight .imp-aff,
+    .no-highlight .imp-neg {
+      background-color: transparent;
+      color: inherit;
+      border-bottom: none;
+      padding: 0;
+      font-weight: inherit;
+    }
+
+    /* Estilos específicos Manga */
+    .manga-panel {
+      background: #FFFFFF;
+      border: 4px solid #111827;
+      box-shadow: 6px 6px 0px #111827;
+      position: relative;
+      overflow: hidden;
+    }
+    .manga-screentone {
+      background-image: radial-gradient(#111827 1.15px, transparent 1.15px);
+      background-size: 7px 7px;
+    }
+
+    /* Crucigrama */
+    .cw-cell {
+      width: 36px;
+      height: 36px;
+      text-align: center;
+      text-transform: uppercase;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 1.5px solid #94A3B8;
+      background: #FFFFFF;
+      color: #1B365D;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+    @media (max-width: 640px) {
+      .cw-cell {
+        width: 26px;
+        height: 26px;
+        font-size: 0.78rem;
+      }
+    }
+    .cw-cell.word-active {
+      background-color: #FFFBEB;
+      border-color: #E59838;
+    }
+    .cw-cell:focus {
+      outline: none;
+      border-color: #C84B31;
+      background-color: #FEF3C7;
+      box-shadow: 0 0 0 2px rgba(200, 75, 49, 0.25);
+    }
+    .cw-cell.correct {
+      background-color: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #14532D !important;
+    }
+    .cw-cell.incorrect {
+      background-color: #FEE2E2 !important;
+      border-color: #DC2626 !important;
+      color: #7F1D1D !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Aviso visible solo si el archivo se abre en un visor que bloquea JavaScript -->
+  <div id="js-warning-banner" class="bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-3 text-center">
+    ⚠️ Estás viendo una vista previa sin JavaScript activo. Para que funcionen los crucigramas, audios y botones, abre este archivo directamente en <strong>Google Chrome, Safari, Edge o Firefox</strong>.
+  </div>
+
+  <!-- Notificación flotante -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div id="toast-content" class="bg-marino text-white px-5 py-3 rounded-2xl shadow-xl border border-white/20 flex items-center gap-3 text-sm font-semibold">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- HEADER SUPERIOR -->
+  <header class="bg-marino text-white shadow-lg sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-terracota flex items-center justify-center text-white font-extrabold text-xl shadow-md border-2 border-azafran">
+          ¡!
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
+            ¡Domina el Imperativo!
+          </h1>
+          <p class="text-xs text-amber-200 font-medium">
+            Guía ELE para Estudiantes Italianos • <span class="italic">Guida per Italofoni</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Controles de Idioma de Apoyo y Progreso -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+        <div class="bg-marinoLight/90 p-1 rounded-xl border border-white/15 flex items-center text-xs font-bold" role="group" aria-label="Idioma de explicación">
+          <button type="button" onclick="setLangMode('BOTH')" id="btn-lang-BOTH" class="px-2.5 py-1.5 rounded-lg transition bg-azafran text-marino shadow">
+            🇮🇹+🇪🇸 Bilingüe
+          </button>
+          <button type="button" onclick="setLangMode('IT')" id="btn-lang-IT" class="px-2.5 py-1.5 rounded-lg transition text-white/80 hover:text-white">
+            🇮🇹 Italiano
+          </button>
+          <button type="button" onclick="setLangMode('ES')" id="btn-lang-ES" class="px-2.5 py-1.5 rounded-lg transition text-white/80 hover:text-white">
+            🇪🇸 Español
+          </button>
+        </div>
+
+        <div class="bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 flex items-center gap-2.5">
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider text-amber-200 font-bold">Tu Progreso</div>
+            <div id="progress-text" class="text-xs font-extrabold">0% completado</div>
+          </div>
+          <div class="w-16 sm:w-24 h-2.5 bg-black/30 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-azafran to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN POR 7 MÓDULOS -->
+    <nav class="bg-papel text-marino border-b border-stone-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar py-2 gap-1.5 sm:gap-2">
+        <button type="button" onclick="switchTab('reglas')" id="tab-reglas" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-terracota text-white shadow">
+          <span>📘</span> 1. Reglas (ES+IT)
+        </button>
+        <button type="button" onclick="switchTab('glosario')" id="tab-glosario" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition hover:bg-stone-200/70 text-marino">
+          <span>🗂️</span> 2. Glosario ES-IT
+        </button>
+        <button type="button" onclick="switchTab('dialogos')" id="tab-dialogos" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition hover:bg-stone-200/70 text-marino">
+          <span>💬</span> 3. Diálogos A2–C2
+        </button>
+        <button type="button" onclick="switchTab('crucigramas')" id="tab-crucigramas" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition hover:bg-stone-200/70 text-marino">
+          <span>🧩</span> 4. 5 Crucigramas
+        </button>
+        <button type="button" onclick="switchTab('recetas')" id="tab-recetas" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition hover:bg-stone-200/70 text-marino">
+          <span>🥘</span> 5. 5 Recetas España
+        </button>
+        <button type="button" onclick="switchTab('manga')" id="tab-manga" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition hover:bg-stone-200/70 text-marino">
+          <span>🎌</span> 6. Cómic Manga
+        </button>
+        <button type="button" onclick="switchTab('profesor')" id="tab-profesor" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition hover:bg-amber-100 text-marino border border-amber-300/80 ml-auto">
+          <span>🔐</span> 7. Guía Profesor
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 1: REGLAS GRAMATICALES (ES+IT) + ENTRENADOR INTERACTIVO      -->
+    <!-- =================================================================== -->
+    <section id="section-reglas" class="module-section space-y-8">
+      <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-terracota/10 text-terracota text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+              Módulo 1 • Gramática Contrastiva Español–Italiano
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-marino mt-2">
+              El Modo Imperativo: Afirmativo y Negativo
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="imp-aff">Afirmativo</span>
+            <span class="imp-neg">Negativo</span>
+          </div>
+        </div>
+
+        <p class="lang-es text-sm sm:text-base text-slate-700 leading-relaxed">
+          El modo imperativo sirve para dar instrucciones, consejos, órdenes, permisos o invitaciones. Para un estudiante italiano, dominar el imperativo español es muy sencillo si se evita una trampa fundamental: <strong>en español el imperativo negativo nunca usa el infinitivo</strong>, sino siempre el <strong>presente de subjuntivo</strong>.
+        </p>
+        <p class="lang-it text-sm sm:text-base text-slate-700 bg-amber-50/90 p-4 rounded-2xl border border-amber-200/80 leading-relaxed">
+          🇮🇹 <strong>Guida per studenti italiani:</strong> Il modo imperativo si usa per dare istruzioni, consigli, ordini o inviti. Per chi parla italiano c'è una regola d'oro fondamentale: <strong>in spagnolo l'imperativo negativo per <em>tú</em> NON usa mai l'infinito</strong> (mai <s><em>no hablar</em></s> come l'italiano <em>"non parlare"</em>!), ma utilizza sempre il <strong>congiuntivo presente</strong> (<em>¡no hables!</em>).
+        </p>
+      </div>
+
+      <!-- Tarjetas de Reglas Clave -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-papel rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold text-marino flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-marino text-white flex items-center justify-center text-sm">1</span>
+            Formación Regular (Afirmativo vs. Negativo)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse rounded-2xl overflow-hidden">
+              <thead>
+                <tr class="bg-marino text-white">
+                  <th class="p-3">Persona</th>
+                  <th class="p-3">-AR (Hablar)</th>
+                  <th class="p-3">-ER (Comer)</th>
+                  <th class="p-3">-IR (Escribir)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white">
+                <tr>
+                  <td class="p-3 font-bold text-marino">Tú (Afirm.)</td>
+                  <td class="p-3"><span class="imp-aff">habla</span></td>
+                  <td class="p-3"><span class="imp-aff">come</span></td>
+                  <td class="p-3"><span class="imp-aff">escribe</span></td>
+                </tr>
+                <tr class="bg-red-50/40">
+                  <td class="p-3 font-bold text-red-800">Tú (Neg.)</td>
+                  <td class="p-3"><span class="imp-neg">no hables</span></td>
+                  <td class="p-3"><span class="imp-neg">no comas</span></td>
+                  <td class="p-3"><span class="imp-neg">no escribas</span></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-marino">Usted (Af. / Neg.)</td>
+                  <td class="p-3"><span class="imp-aff">hable</span> / <span class="imp-neg">no hable</span></td>
+                  <td class="p-3"><span class="imp-aff">coma</span> / <span class="imp-neg">no coma</span></td>
+                  <td class="p-3"><span class="imp-aff">escriba</span> / <span class="imp-neg">no escriba</span></td>
+                </tr>
+                <tr class="bg-stone-50">
+                  <td class="p-3 font-bold text-marino">Vosotros (Afirm.)</td>
+                  <td class="p-3"><span class="imp-aff">hablad</span> (-r → -d)</td>
+                  <td class="p-3"><span class="imp-aff">comed</span> (-r → -d)</td>
+                  <td class="p-3"><span class="imp-aff">escribid</span> (-r → -d)</td>
+                </tr>
+                <tr class="bg-red-50/40">
+                  <td class="p-3 font-bold text-red-800">Vosotros (Neg.)</td>
+                  <td class="p-3"><span class="imp-neg">no habléis</span></td>
+                  <td class="p-3"><span class="imp-neg">no comáis</span></td>
+                  <td class="p-3"><span class="imp-neg">no escribáis</span></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-marino">Ustedes (Af. / Neg.)</td>
+                  <td class="p-3"><span class="imp-aff">hablen</span> / <span class="imp-neg">no hablen</span></td>
+                  <td class="p-3"><span class="imp-aff">coman</span> / <span class="imp-neg">no coman</span></td>
+                  <td class="p-3"><span class="imp-aff">escriban</span> / <span class="imp-neg">no escriban</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lang-it text-xs text-slate-600 bg-stone-100 p-3 rounded-xl">
+            🇮🇹 <strong>Nota per <em>vosotros</em>:</strong> L'imperativo affermativo di <em>vosotros</em> è <strong>sempre regolare</strong> (anche per i verbi irregolari!): basta sostituire la <strong>-r</strong> finale dell'infinito con una <strong>-d</strong> (<em>venir → venid</em>, <em>hacer → haced</em>).
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <div class="bg-papel rounded-3xl p-6 border border-stone-200 shadow-sm space-y-3">
+            <h3 class="text-lg font-extrabold text-marino flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-terracota text-white flex items-center justify-center text-sm">2</span>
+              Los 8 Irregulares de «Tú» (Regla mnemotécnica)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 font-semibold">
+              Frase truco: <span class="text-terracota font-extrabold">«Ven Di Sal Haz Ten Ve Pon Sé»</span> (<em>Vin Diesel has ten weapons</em>):
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="p-2.5 bg-white rounded-xl border border-stone-200">
+                <div class="text-slate-400">Venir</div>
+                <div><span class="imp-aff">ven</span> / <span class="imp-neg">no vengas</span></div>
+              </div>
+              <div class="p-2.5 bg-white rounded-xl border border-stone-200">
+                <div class="text-slate-400">Decir</div>
+                <div><span class="imp-aff">di</span> / <span class="imp-neg">no digas</span></div>
+              </div>
+              <div class="p-2.5 bg-white rounded-xl border border-stone-200">
+                <div class="text-slate-400">Salir</div>
+                <div><span class="imp-aff">sal</span> / <span class="imp-neg">no salgas</span></div>
+              </div>
+              <div class="p-2.5 bg-white rounded-xl border border-stone-200">
+                <div class="text-slate-400">Hacer</div>
+                <div><span class="imp-aff">haz</span> / <span class="imp-neg">no hagas</span></div>
+              </div>
+              <div class="p-2.5 bg-white rounded-xl border border-stone-200">
+                <div class="text-slate-400">Tener</div>
+                <div><span class="imp-aff">ten</span> / <span class="imp-neg">no tengas</span></div>
+              </div>
+              <div class="p-2.5 bg-white rounded-xl border border-stone-200">
+                <div class="text-slate-400">Ir</div>
+                <div><span class="imp-aff">ve</span> / <span class="imp-neg">no vayas</span></div>
+              </div>
+              <div class="p-2.5 bg-white rounded-xl border border-stone-200">
+                <div class="text-slate-400">Poner</div>
+                <div><span class="imp-aff">pon</span> / <span class="imp-neg">no pongas</span></div>
+              </div>
+              <div class="p-2.5 bg-white rounded-xl border border-stone-200">
+                <div class="text-slate-400">Ser</div>
+                <div><span class="imp-aff">sé</span> / <span class="imp-neg">no seas</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-papel rounded-3xl p-6 border border-stone-200 shadow-sm space-y-3">
+            <h3 class="text-lg font-extrabold text-marino flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-oliva text-white flex items-center justify-center text-sm">3</span>
+              Posición de los Pronombres (Enclíticos vs. Proclíticos)
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 bg-olivaLight/60 rounded-2xl border border-emerald-200">
+                <div class="font-extrabold text-emerald-900 mb-1">✅ Afirmativo → Detrás y unidos</div>
+                <p>¡<span class="imp-aff">Dímelo</span> ahora! • ¡<span class="imp-aff">Córtalas</span> finas! • ¡<span class="imp-aff">Siéntese</span>!</p>
+                <p class="lang-it text-xs text-emerald-800 mt-1">🇮🇹 Si attaccano alla fine del verbo e spesso richiedono l'accento grafico (<em>tilde</em>).</p>
+              </div>
+              <div class="p-3.5 bg-rojoSoft/70 rounded-2xl border border-red-200">
+                <div class="font-extrabold text-red-900 mb-1">⛔ Negativo → Delante y separados</div>
+                <p>¡<span class="imp-neg">No me lo digas</span>! • ¡<span class="imp-neg">No las cortes</span>! • ¡<span class="imp-neg">No se siente</span>!</p>
+                <p class="lang-it text-xs text-red-800 mt-1">🇮🇹 In spagnolo vanno <strong>sempre prima del verbo</strong> (mai <s><em>no dígamelo</em></s>).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entrenador Interactivo de Transformación (10 Ítems) -->
+      <div class="bg-papel rounded-3xl p-6 sm:p-8 border-2 border-marino/15 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-azafran/20 text-marino text-xs font-extrabold px-3 py-1 rounded-full uppercase">Práctica Guiada</span>
+            <h3 class="text-xl font-extrabold text-marino mt-1">Entrenador de Imperativo (10 Retos para Italófonos)</h3>
+            <p class="lang-it text-xs text-slate-600">🇮🇹 Trasforma o completa le frasi evitando i calchi dall'italiano. Usa la tastiera rapida per gli accenti!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 bg-stone-100 p-2 rounded-2xl border border-stone-200">
+            <span class="text-[11px] font-bold text-slate-500 px-1.5">Tildes:</span>
+            <button type="button" onclick="insertAccent('á')" class="w-7 h-7 bg-white rounded-lg border border-stone-300 font-bold text-xs hover:bg-amber-100">á</button>
+            <button type="button" onclick="insertAccent('é')" class="w-7 h-7 bg-white rounded-lg border border-stone-300 font-bold text-xs hover:bg-amber-100">é</button>
+            <button type="button" onclick="insertAccent('í')" class="w-7 h-7 bg-white rounded-lg border border-stone-300 font-bold text-xs hover:bg-amber-100">í</button>
+            <button type="button" onclick="insertAccent('ó')" class="w-7 h-7 bg-white rounded-lg border border-stone-300 font-bold text-xs hover:bg-amber-100">ó</button>
+            <button type="button" onclick="insertAccent('ú')" class="w-7 h-7 bg-white rounded-lg border border-stone-300 font-bold text-xs hover:bg-amber-100">ú</button>
+            <button type="button" onclick="insertAccent('ñ')" class="w-7 h-7 bg-white rounded-lg border border-stone-300 font-bold text-xs hover:bg-amber-100">ñ</button>
+            <button type="button" onclick="insertAccent('¡')" class="w-7 h-7 bg-white rounded-lg border border-stone-300 font-bold text-xs hover:bg-amber-100">¡</button>
+          </div>
+        </div>
+
+        <div id="trainer-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 2: GLOSARIO BILINGÜE ES-IT                                   -->
+    <!-- =================================================================== -->
+    <section id="section-glosario" class="module-section hidden space-y-6">
+      <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="bg-oliva/15 text-oliva text-xs font-extrabold px-3 py-1 rounded-full uppercase">Módulo 2 • Léxico Esencial</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-marino mt-1">Glosario Contrastivo Español – Italiano</h2>
+            <p class="text-sm text-slate-600 mt-1">32 verbos clave, marcadores pragmáticos y expresiones idiomáticas en imperativo con pronunciación y notas para italófonos.</p>
+          </div>
+          <div class="w-full sm:w-72">
+            <input type="text" id="glossary-search" oninput="renderGlossary()" placeholder="🔍 Buscar verbo o traducción..." class="w-full px-4 py-2.5 rounded-2xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-terracota" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="glossary-filters">
+          <button type="button" onclick="setGlossaryCat('ALL')" data-cat="ALL" class="glos-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-marino text-white">Todos (32)</button>
+          <button type="button" onclick="setGlossaryCat('Irregulares')" data-cat="Irregulares" class="glos-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-200/70 text-marino hover:bg-stone-300">⚡ Irregulares</button>
+          <button type="button" onclick="setGlossaryCat('Cocina')" data-cat="Cocina" class="glos-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-200/70 text-marino hover:bg-stone-300">🍳 Cocina y Recetas</button>
+          <button type="button" onclick="setGlossaryCat('Cortesía')" data-cat="Cortesía" class="glos-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-200/70 text-marino hover:bg-stone-300">🤝 Cortesía y Trato</button>
+          <button type="button" onclick="setGlossaryCat('Modismos')" data-cat="Modismos" class="glos-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-200/70 text-marino hover:bg-stone-300">🔥 Modismos Orales</button>
+        </div>
+      </div>
+
+      <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 3: DIÁLOGOS GRADUADOS POR NIVELES MCER (A2, B1, B2, C1, C2)  -->
+    <!-- =================================================================== -->
+    <section id="section-dialogos" class="module-section hidden space-y-6">
+      <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="bg-marino/10 text-marino text-xs font-extrabold px-3 py-1 rounded-full uppercase">Módulo 3 • Inmersión Comunicativa</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-marino mt-1">Diálogos Situacionales (Niveles A2 – C2)</h2>
+            <p class="text-sm text-slate-600 mt-1">Escucha conversaciones reales graduadas según el Marco Común Europeo de Referencia (MCER).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 bg-stone-100 p-1.5 rounded-2xl border border-stone-200">
+            <button type="button" onclick="selectDialogue('A2')" id="btn-diag-A2" class="diag-lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-terracota text-white shadow">A2</button>
+            <button type="button" onclick="selectDialogue('B1')" id="btn-diag-B1" class="diag-lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-marino hover:bg-white">B1</button>
+            <button type="button" onclick="selectDialogue('B2')" id="btn-diag-B2" class="diag-lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-marino hover:bg-white">B2</button>
+            <button type="button" onclick="selectDialogue('C1')" id="btn-diag-C1" class="diag-lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-marino hover:bg-white">C1</button>
+            <button type="button" onclick="selectDialogue('C2')" id="btn-diag-C2" class="diag-lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-marino hover:bg-white">C2</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="dialogue-viewer" class="space-y-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 4: 5 CRUCIGRAMAS INTERACTIVOS                                -->
+    <!-- =================================================================== -->
+    <section id="section-crucigramas" class="module-section hidden space-y-6">
+      <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="bg-azafran/20 text-marino text-xs font-extrabold px-3 py-1 rounded-full uppercase">Módulo 4 • Léxico y Morfología</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-marino mt-1">5 Crucigramas del Imperativo</h2>
+            <p class="text-sm text-slate-600 mt-1">Escribe una letra en cada casilla (con o sin tilde) y verifica tus respuestas al instante.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="selectCrossword(0)" id="btn-cw-0" class="cw-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-marino text-white">Crucigrama 1</button>
+            <button type="button" onclick="selectCrossword(1)" id="btn-cw-1" class="cw-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino">Crucigrama 2</button>
+            <button type="button" onclick="selectCrossword(2)" id="btn-cw-2" class="cw-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino">Crucigrama 3</button>
+            <button type="button" onclick="selectCrossword(3)" id="btn-cw-3" class="cw-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino">Crucigrama 4</button>
+            <button type="button" onclick="selectCrossword(4)" id="btn-cw-4" class="cw-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino">Crucigrama 5</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="crossword-viewer"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 5: 5 RECETAS TRADICIONALES DE ESPAÑA                         -->
+    <!-- =================================================================== -->
+    <section id="section-recetas" class="module-section hidden space-y-6">
+      <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="bg-terracota/10 text-terracota text-xs font-extrabold px-3 py-1 rounded-full uppercase">Módulo 5 • Cultura y Gastronomía</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-marino mt-1">5 Recetas de España en Imperativo</h2>
+            <p class="text-sm text-slate-600 mt-1">Aprende a cocinar 5 platos emblemáticos españoles practicando instrucciones afirmativas y advertencias negativas.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="selectRecipe(0)" id="btn-rec-0" class="rec-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-terracota text-white">1. Tortilla</button>
+            <button type="button" onclick="selectRecipe(1)" id="btn-rec-1" class="rec-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino">2. Paella</button>
+            <button type="button" onclick="selectRecipe(2)" id="btn-rec-2" class="rec-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino">3. Gazpacho</button>
+            <button type="button" onclick="selectRecipe(3)" id="btn-rec-3" class="rec-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino">4. Pulpo á Feira</button>
+            <button type="button" onclick="selectRecipe(4)" id="btn-rec-4" class="rec-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino">5. Crema Catalana</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="recipe-viewer"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 6: CÓMIC ESTILO MANGA (GUION GRÁFICO + GALERÍA DE VIÑETAS)   -->
+    <!-- =================================================================== -->
+    <section id="section-manga" class="module-section hidden space-y-6">
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border-4 border-black shadow-xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="bg-azafran text-black font-black text-xs px-3 py-1 rounded-full uppercase tracking-widest">
+              Módulo 6 • Cómic Manga ELE (8 Viñetas • Carmen y Luca en Madrid)
+            </span>
+            <h2 class="font-manga text-3xl sm:text-5xl tracking-wider text-white mt-2 drop-shadow">
+              ¡CARMEN Y LUCA EN MADRID! — EL RETO DEL IMPERATIVO
+            </h2>
+            <p class="text-sm text-amber-200 max-w-3xl">
+              <strong>Sinopsis:</strong> Carmen (chef madrileña) enseña a Luca (estudiante italiano de intercambio) a cocinar tortilla de patatas y atender a los clientes usando el imperativo afirmativo y negativo en todas sus personas (<em>tú, usted, vosotros</em>).
+            </p>
+            <p class="lang-it text-xs text-slate-300">
+              🇮🇹 <strong>Istruzioni:</strong> Puoi caricare le immagini delle vignette generate con Nano Banana direttamente in ogni riquadro (o tutte insieme) e ascoltare i dialoghi con pronuncia spagnola.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <label class="cursor-pointer bg-azafran hover:bg-amber-400 text-black font-extrabold px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 text-xs sm:text-sm transition">
+              <span>🖼️ Cargar imágenes (1–8)</span>
+              <input type="file" accept="image/*" multiple onchange="handleBulkMangaUpload(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="downloadStandaloneHtmlWithManga()" class="bg-oliva hover:bg-emerald-700 text-white font-extrabold px-4 py-3 rounded-2xl shadow-lg border border-white/20 flex items-center gap-2 text-xs sm:text-sm transition" title="Descargar archivo HTML con las viñetas guardadas dentro">
+              💾 Guardar HTML con cómic
+            </button>
+            <button type="button" onclick="clearMangaImages()" class="bg-white/10 hover:bg-white/20 text-white font-bold px-3.5 py-3 rounded-2xl border border-white/20 text-xs transition" title="Limpiar imágenes cargadas">
+              🗑️ Limpiar
+            </button>
+            <button type="button" onclick="playFullManga()" class="bg-terracota hover:bg-terracotaDark text-white font-extrabold px-5 py-3 rounded-2xl shadow-lg border-2 border-white/20 flex items-center gap-2 text-xs sm:text-sm transition">
+              🔊 Escuchar Historia
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="manga-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 7: GUÍA DEL PROFESOR (PROTEGIDA CON CONTRASEÑA brina123)     -->
+    <!-- =================================================================== -->
+    <section id="section-profesor" class="module-section hidden space-y-6">
+      <div id="teacher-lock-screen" class="max-w-md mx-auto bg-papel rounded-3xl p-8 border-2 border-marino/20 shadow-lg text-center space-y-5 my-8">
+        <div class="w-16 h-16 rounded-2xl bg-marino text-azafran flex items-center justify-center text-3xl mx-auto shadow-md">
+          🔐
+        </div>
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-terracota">Área Restringida Docente</span>
+          <h2 class="text-2xl font-extrabold text-marino mt-1">Guía del Profesor ELE</h2>
+          <p class="text-sm text-slate-600 mt-2">
+            Introduce la contraseña docente para acceder a la programación didáctica, análisis contrastivo IT-ES, rúbricas y solucionario completo.
+          </p>
+        </div>
+
+        <form onsubmit="unlockTeacherGuide(event)" class="space-y-4 text-left">
+          <div>
+            <label for="teacher-pass" class="block text-xs font-bold text-marino mb-1">Contraseña de acceso:</label>
+            <div class="relative">
+              <input type="password" id="teacher-pass" placeholder="Escribe la contraseña..." class="w-full px-4 py-3 rounded-2xl border border-stone-300 bg-white text-sm font-bold focus:outline-none focus:border-marino pr-12" required />
+              <button type="button" onclick="togglePassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-marino">
+                👁️
+              </button>
+            </div>
+            <p id="teacher-error" class="text-xs text-red-600 font-bold mt-1.5 hidden">
+              ❌ Contraseña incorrecta. Inténtalo de nuevo.
+            </p>
+          </div>
+          <button type="submit" class="w-full bg-marino hover:bg-marinoLight text-white font-extrabold py-3 rounded-2xl shadow-md transition">
+            Desbloquear Guía Docente
+          </button>
+        </form>
+      </div>
+
+      <div id="teacher-unlocked-content" class="hidden space-y-8">
+        <div class="bg-marino text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="bg-azafran text-marino text-xs font-extrabold px-3 py-1 rounded-full uppercase">Acceso Docente Verificado</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Guía Didáctica del Profesor ELE (Alumnado Italófono)</h2>
+            <p class="text-sm text-slate-200 mt-1">Secuenciación A2–C2, didáctica contrastiva IT→ES, explotación digital y solucionario integral.</p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button type="button" onclick="window.print()" class="bg-white text-marino hover:bg-amber-50 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+              🖨️ Imprimir / PDF
+            </button>
+            <button type="button" onclick="lockTeacherGuide()" class="bg-terracota hover:bg-terracotaDark text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+              🔒 Bloquear
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Secuencia Didáctica (6 Sesiones) -->
+        <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+          <h3 class="text-xl font-extrabold text-marino">1. Secuencia Didáctica Recomendada (6 Sesiones de 60 min)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-1.5">
+              <div class="font-extrabold text-terracota">Sesión 1 (A2): Morfología y los 8 Irregulares</div>
+              <p class="text-xs text-slate-600"><strong>Objetivo:</strong> Formar el imperativo afirmativo regular (<em>tú/vosotros</em>) y memorizar <em>Ven Di Sal Haz Ten Ve Pon Sé</em>.</p>
+              <p class="text-xs text-slate-700"><strong>Actividad:</strong> Módulo 1 (tablas) + Diálogo A2 + Crucigrama 1 en parejas.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-1.5">
+              <div class="font-extrabold text-terracota">Sesión 2 (A2–B1): El Choque del Imperativo Negativo</div>
+              <p class="text-xs text-slate-600"><strong>Objetivo:</strong> Erradicar el calco italiano <em>*no + infinitivo</em> mediante el presente de subjuntivo.</p>
+              <p class="text-xs text-slate-700"><strong>Actividad:</strong> Cómic Manga de Carmen y Luca (viñetas 1–8) + Crucigrama 2 + Juego de prohibiciones absurdas.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-1.5">
+              <div class="font-extrabold text-terracota">Sesión 3 (B1): Pronombres Enclíticos y Proclíticos</div>
+              <p class="text-xs text-slate-600"><strong>Objetivo:</strong> Contrastar posición pronominal (<em>dímelo</em> vs. <em>no me lo digas</em>) y acentuación gráfica.</p>
+              <p class="text-xs text-slate-700"><strong>Actividad:</strong> Entrenador de transformación (10 ítems) + Diálogo B1 + Crucigrama 3.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-1.5">
+              <div class="font-extrabold text-terracota">Sesión 4 (B1–B2): Taller Gastronómico Español</div>
+              <p class="text-xs text-slate-600"><strong>Objetivo:</strong> Producir textos instructivos reales combinando órdenes y advertencias culinarias.</p>
+              <p class="text-xs text-slate-700"><strong>Actividad:</strong> Módulo 5 (5 Recetas) + Crucigrama 4 + Redacción de una receta italiana en español.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-1.5">
+              <div class="font-extrabold text-terracota">Sesión 5 (B2–C1): Cortesía, Registro y Modismos</div>
+              <p class="text-xs text-slate-600"><strong>Objetivo:</strong> Manejar <em>usted/ustedes</em> en entornos laborales y marcadores conversacionales (<em>¡venga!, ¡ni se te ocurra!</em>).</p>
+              <p class="text-xs text-slate-700"><strong>Actividad:</strong> Diálogos B2 y C1 + Role-play de crisis en agencia creativa.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-1.5">
+              <div class="font-extrabold text-terracota">Sesión 6 (C1–C2): Matices Pragmáticos y Evaluación</div>
+              <p class="text-xs text-slate-600"><strong>Objetivo:</strong> Dominar el imperativo concesivo y expresivo (<em>dígase lo que se diga, llámalo X</em>).</p>
+              <p class="text-xs text-slate-700"><strong>Actividad:</strong> Diálogo C2 + Crucigrama 5 + Producción oral evaluada con rúbrica.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Análisis Contrastivo y Explotación Google -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-papel rounded-3xl p-6 border border-stone-200 shadow-sm space-y-3">
+            <h3 class="text-lg font-extrabold text-marino">2. Interferencias IT → ES y Estrategias de Aula</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2.5">
+              <li class="p-3 bg-white rounded-xl border border-stone-200">
+                <strong>1. Fosilización de <em>*No + infinitivo</em>:</strong> El alumno italiano transfiere <em>"Non toccare"</em> como <em>*"No tocar"</em>. <br/><span class="text-oliva font-semibold">Técnica:</span> Tarjeta roja visual cada vez que aparezca un infinitivo tras <em>no</em> y reformulación inmediata en cadena.
+              </li>
+              <li class="p-3 bg-white rounded-xl border border-stone-200">
+                <strong>2. Enclisis en negativo (<em>*No dígaselo</em>):</strong> En italiano son válidas ambas opciones (<em>non glielo dire / non dirglielo</em>). <br/><span class="text-oliva font-semibold">Técnica:</span> Regla del "imán": el adverbio <em>NO</em> atrae como un imán a los pronombres hacia delante.
+              </li>
+              <li class="p-3 bg-white rounded-xl border border-stone-200">
+                <strong>3. Confusión <em>Voi → Vosotros</em>:</strong> El italiano usa <em>-ate/-ete/-ite</em>. En español siempre es <strong>-ad/-ed/-id</strong> (y nunca <em>-ar/-er/-ir</em>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-papel rounded-3xl p-6 border border-stone-200 shadow-sm space-y-3">
+            <h3 class="text-lg font-extrabold text-marino">3. Integración con Google Workspace y TIC</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2.5">
+              <li class="p-3 bg-white rounded-xl border border-stone-200">
+                <strong>Google Classroom:</strong> Compartir el enlace de esta aplicación como tarea interactiva y pedir captura de la barra de progreso al 100%.
+              </li>
+              <li class="p-3 bg-white rounded-xl border border-stone-200">
+                <strong>Google Docs Colaborativo ("Recetario Ítalo-Español"):</strong> En grupos de 3, los alumnos redactan una receta tradicional de su región italiana (ej. <em>Pesto alla Genovese</em> o <em>Carbonara</em>) usando al menos 8 imperativos afirmativos y 4 negativos con pronombres.
+              </li>
+              <li class="p-3 bg-white rounded-xl border border-stone-200">
+                <strong>Doblaje del Manga:</strong> Grabar con el móvil las 8 viñetas del cómic interpretando las voces de Carmen, Luca y los clientes en Madrid.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Rúbrica de Evaluación -->
+        <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+          <h3 class="text-xl font-extrabold text-marino">4. Rúbrica de Evaluación (Producción Oral y Escrita)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse rounded-2xl overflow-hidden">
+              <thead>
+                <tr class="bg-marino text-white">
+                  <th class="p-3">Criterio</th>
+                  <th class="p-3">4 – Excelente</th>
+                  <th class="p-3">3 – Notable</th>
+                  <th class="p-3">2 – Suficiente</th>
+                  <th class="p-3">1 – En proceso</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white">
+                <tr>
+                  <td class="p-3 font-bold text-marino">Imperativo Afirmativo</td>
+                  <td class="p-3">Domina formas regulares, diptongaciones y los 8 irregulares sin interferencia del italiano.</td>
+                  <td class="p-3">Usa bien la mayoría de formas; algún desliz puntual en irregulares de <em>tú</em> o <em>vosotros</em>.</td>
+                  <td class="p-3">Forma bien los regulares, pero confunde irregulares o calca terminaciones italianas.</td>
+                  <td class="p-3">Errores sistemáticos en la morfología verbal.</td>
+                </tr>
+                <tr class="bg-stone-50">
+                  <td class="p-3 font-bold text-marino">Imperativo Negativo</td>
+                  <td class="p-3">Usa siempre el presente de subjuntivo correctamente tras <em>no</em>.</td>
+                  <td class="p-3">Usa subjuntivo casi siempre; algún error aislado en vocal temática.</td>
+                  <td class="p-3">Recurrencia ocasional al calco italiano <em>*no + infinitivo</em>.</td>
+                  <td class="p-3">Usa sistemáticamente el infinitivo en órdenes negativas.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-marino">Colocación Pronominal</td>
+                  <td class="p-3">Enclisis correcta con tilde en afirmativo (<em>dímelo</em>) y proclisis en negativo (<em>no me lo digas</em>).</td>
+                  <td class="p-3">Coloca bien los pronombres, con leves omisiones de tilde gráfica.</td>
+                  <td class="p-3">Duda en la posición de pronombres dobles o mantiene enclisis en negativo.</td>
+                  <td class="p-3">No integra pronombres o los coloca incorrectamente.</td>
+                </tr>
+                <tr class="bg-stone-50">
+                  <td class="p-3 font-bold text-marino">Adecuación Pragmática</td>
+                  <td class="p-3">Distingue perfectamente registro formal/informal y emplea marcadores naturales (<em>venga, ojo</em>).</td>
+                  <td class="p-3">Registro adecuado al contexto con buena fluidez comunicativa.</td>
+                  <td class="p-3">Mezcla ocasionalmente <em>tú</em> y <em>usted</em> en una misma interacción.</td>
+                  <td class="p-3">Inadecuación de registro que dificulta la cortesía.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Solucionario Integral -->
+        <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+          <h3 class="text-xl font-extrabold text-marino">5. Solucionario Completo de Todas las Actividades</h3>
+          <div id="teacher-answer-key" class="space-y-4 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-marino text-white/80 py-6 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div>
+        <strong class="text-white">¡Domina el Imperativo!</strong> • Material Didáctico ELE para Estudiantes Italófonos (Niveles A2–C2).
+      </div>
+      <div>
+        Incluye síntesis de voz <span class="text-amber-300 font-bold">es-ES</span> • Progreso guardado localmente en tu navegador.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE DATOS E INTERACTIVIDAD JAVASCRIPT                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 0. ESTADO GLOBAL, UTILIDADES, AUDIO Y PROGRESO
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = 'ele_imperativo_state_v3';
+
+    let appState = {
+      langMode: 'BOTH',
+      completedTasks: {},
+      cwAnswers: {},
+      teacherUnlocked: false,
+      currentTab: 'reglas',
+      currentDiag: 'A2',
+      currentCw: 0,
+      currentRecipe: 0,
+      glossaryCat: 'ALL',
+      highlightImp: true,
+      showDiagIt: true
+    };
+
+    let lastFocusedInput = null;
+    document.addEventListener('focusin', (e) => {
+      if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text') {
+        lastFocusedInput = e.target;
+      }
+    });
+
+    function insertAccent(char) {
+      if (!lastFocusedInput) {
+        showToast('Haz clic primero dentro de una casilla de respuesta.', 'ℹ️');
+        return;
+      }
+      const start = lastFocusedInput.selectionStart ?? lastFocusedInput.value.length;
+      const end = lastFocusedInput.selectionEnd ?? lastFocusedInput.value.length;
+      const val = lastFocusedInput.value;
+      lastFocusedInput.value = val.slice(0, start) + char + val.slice(end);
+      lastFocusedInput.focus();
+      lastFocusedInput.setSelectionRange(start + 1, start + 1);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+          if (!appState.cwAnswers || typeof appState.cwAnswers !== 'object') {
+            appState.cwAnswers = {};
+          }
+          if (!appState.completedTasks || typeof appState.completedTasks !== 'object') {
+            appState.completedTasks = {};
+          }
+        }
+      } catch (e) {
+        console.warn('Error cargando estado local:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Error guardando estado local:', e);
+      }
+      updateProgressUI();
+    }
+
+    function markTaskComplete(taskId) {
+      if (!appState.completedTasks[taskId]) {
+        appState.completedTasks[taskId] = true;
+        saveState();
+      }
+    }
+
+    function updateProgressUI() {
+      const totalItems = 25;
+      const doneCount = Object.keys(appState.completedTasks).length;
+      const pct = Math.min(100, Math.round((doneCount / totalItems) * 100));
+      const bar = document.getElementById('progress-bar');
+      const txt = document.getElementById('progress-text');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${pct}% completado (${doneCount}/${totalItems})`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-msg');
+      const iconEl = document.getElementById('toast-icon');
+      if (!box || !msgEl || !iconEl) return;
+      msgEl.textContent = msg;
+      iconEl.textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta síntesis de voz.', '🔇');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const clean = String(text).replace(/[«»]/g, '').trim();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'es-ES';
+        utter.rate = 0.96;
+        const voices = window.speechSynthesis.getVoices();
+        const esVoice = voices.find(v => v.lang === 'es-ES') || voices.find(v => v.lang.startsWith('es'));
+        if (esVoice) utter.voice = esVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn('Error TTS:', e);
+      }
+    }
+
+    function setLangMode(mode) {
+      appState.langMode = mode;
+      ['BOTH', 'IT', 'ES'].forEach(m => {
+        const btn = document.getElementById(`btn-lang-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'px-2.5 py-1.5 rounded-lg transition bg-azafran text-marino shadow';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-lg transition text-white/80 hover:text-white';
+        }
+      });
+
+      document.querySelectorAll('.lang-it').forEach(el => {
+        el.style.display = (mode === 'ES') ? 'none' : '';
+      });
+      document.querySelectorAll('.lang-es').forEach(el => {
+        el.style.display = (mode === 'IT') ? 'none' : '';
+      });
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      appState.currentTab = tabId;
+      document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`section-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.id === 'tab-profesor') {
+          btn.className = 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition hover:bg-amber-100 text-marino border border-amber-300/80 ml-auto';
+        } else {
+          btn.className = 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition hover:bg-stone-200/70 text-marino';
+        }
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabId}`);
+      if (activeBtn) {
+        activeBtn.className = `nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-terracota text-white shadow ${tabId === 'profesor' ? 'ml-auto' : ''}`;
+      }
+      saveState();
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 1: ENTRENADOR DE TRANSFORMACIÓN (10 ÍTEMS)
+    // -------------------------------------------------------------------------
+    const trainerItems = [
+      {
+        id: 1,
+        prompt: 'Imperativo afirmativo (tú) de HACER: «¡____ la cama antes de salir!»',
+        hintIt: '🇮🇹 Irregular monosillabico (fai il letto)',
+        answers: ['haz'],
+        displayAnswer: 'Haz',
+        explanation: 'Hacer → Haz (irregular en tú).'
+      },
+      {
+        id: 2,
+        prompt: 'Imperativo negativo (tú) de PONER: «¡____ los pies encima de la mesa!»',
+        hintIt: '🇮🇹 Attenzione! Mai "no poner". Usa "no + congiuntivo".',
+        answers: ['no pongas'],
+        displayAnswer: 'No pongas',
+        explanation: 'Negativo tú = No + presente de subjuntivo (no pongas).'
+      },
+      {
+        id: 3,
+        prompt: 'Imperativo afirmativo (tú) de VENIR: «¡____ aquí un momento, por favor!»',
+        hintIt: '🇮🇹 Irregular monosillabico (vieni qui)',
+        answers: ['ven'],
+        displayAnswer: 'Ven',
+        explanation: 'Venir → Ven (irregular en tú).'
+      },
+      {
+        id: 4,
+        prompt: 'Imperativo negativo (tú) de DECIR: «¡____ mentiras a tus amigos!»',
+        hintIt: '🇮🇹 Non dire bugie (no + congiuntivo di decir)',
+        answers: ['no digas'],
+        displayAnswer: 'No digas',
+        explanation: 'Decir → No digas (subjuntivo presente).'
+      },
+      {
+        id: 5,
+        prompt: 'Afirmativo con pronombre (tú): «Corta las patatas» → «¡________ finas!»',
+        hintIt: '🇮🇹 Pronome enclitico unito + accento grafico sulla terzultima sillaba.',
+        answers: ['córtalas'],
+        displayAnswer: 'Córtalas',
+        explanation: 'Corta + las = Córtalas (esdrújula, lleva tilde).'
+      },
+      {
+        id: 6,
+        prompt: 'Negativo con pronombre (tú): «No cortes las patatas» → «¡________ todavía!»',
+        hintIt: '🇮🇹 Nel negativo il pronome va PRIMA del verbo e separato!',
+        answers: ['no las cortes'],
+        displayAnswer: 'No las cortes',
+        explanation: 'Proclítico en negativo: No las cortes.'
+      },
+      {
+        id: 7,
+        prompt: 'Imperativo afirmativo (vosotros) de SALIR: «¡Chicos, ____ ya que llegáis tarde!»',
+        hintIt: '🇮🇹 Vosotros affermativo: sostituisci -r con -d (sempre regolare!).',
+        answers: ['salid'],
+        displayAnswer: 'salid',
+        explanation: 'Salir → salid (en vosotros nunca es irregular).'
+      },
+      {
+        id: 8,
+        prompt: 'Imperativo negativo (vosotros) de TOCAR: «¡____ ese plato, quema!»',
+        hintIt: '🇮🇹 Cambio ortografico c → qu davanti alla e.',
+        answers: ['no toquéis'],
+        displayAnswer: 'No toquéis',
+        explanation: 'Tocar → No toquéis (subjuntivo vosotros).'
+      },
+      {
+        id: 9,
+        prompt: 'Trato formal (usted) de SENTARSE: «¡____ aquí, señor García!»',
+        hintIt: '🇮🇹 Usted affermativo: congiuntivo + pronome "se" unito con tilde.',
+        answers: ['siéntese'],
+        displayAnswer: 'Siéntese',
+        explanation: 'Siente + se = Siéntese (esdrújula).'
+      },
+      {
+        id: 10,
+        prompt: 'Trato formal negativo (usted) de PREOCUPARSE: «¡____ por la cuenta!»',
+        hintIt: '🇮🇹 Usted negativo: no + se + congiuntivo.',
+        answers: ['no se preocupe'],
+        displayAnswer: 'No se preocupe',
+        explanation: 'Proclítico: No se preocupe.'
+      }
+    ];
+
+    function normalizeStr(s) {
+      return s.trim().toLowerCase().replace(/^[¡¿]+|[!?]+$/g, '').replace(/\s+/g, ' ');
+    }
+
+    function checkTrainerItem(id) {
+      const item = trainerItems.find(x => x.id === id);
+      const inp = document.getElementById(`tr-input-${id}`);
+      const fb = document.getElementById(`tr-fb-${id}`);
+      if (!item || !inp || !fb) return;
+
+      const userVal = normalizeStr(inp.value);
+      const isOk = item.answers.some(ans => normalizeStr(ans) === userVal);
+
+      fb.classList.remove('hidden');
+      if (isOk) {
+        inp.classList.remove('border-red-400', 'bg-red-50');
+        inp.classList.add('border-emerald-500', 'bg-emerald-50');
+        fb.className = 'text-xs font-bold text-emerald-700 mt-1.5';
+        fb.innerHTML = `✅ ¡Correcto! <strong>${item.displayAnswer}</strong> — ${item.explanation}`;
+        markTaskComplete(`tr_${id}`);
+        showToast(`¡Reto #${id} superado!`, '🎉');
+      } else {
+        inp.classList.remove('border-emerald-500', 'bg-emerald-50');
+        inp.classList.add('border-red-400', 'bg-red-50');
+        fb.className = 'text-xs font-bold text-red-700 mt-1.5';
+        fb.innerHTML = `❌ Revisa tildes o forma verbal. Solución: <strong>${item.displayAnswer}</strong> (${item.explanation})`;
+      }
+    }
+
+    function renderTrainer() {
+      const box = document.getElementById('trainer-container');
+      if (!box) return;
+      box.innerHTML = trainerItems.map(item => {
+        const isDone = !!appState.completedTasks[`tr_${item.id}`];
+        return `
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-xs font-extrabold text-terracota uppercase">Reto #${item.id}</span>
+              <button type="button" onclick="speakText('${item.displayAnswer.replace(/'/g, "\\'")}')" class="text-xs bg-stone-100 hover:bg-amber-100 px-2 py-1 rounded-lg font-bold text-marino" title="Escuchar solución">
+                🔊 Escuchar
+              </button>
+            </div>
+            <p class="text-sm font-bold text-slate-800">${item.prompt}</p>
+            <p class="lang-it text-xs text-slate-500">${item.hintIt}</p>
+            <div class="flex gap-2 pt-1">
+              <input type="text" id="tr-input-${item.id}" value="${isDone ? item.displayAnswer : ''}" placeholder="Tu respuesta..." onkeydown="if(event.key==='Enter') checkTrainerItem(${item.id})" class="flex-1 px-3 py-2 rounded-xl border ${isDone ? 'border-emerald-500 bg-emerald-50' : 'border-stone-300'} text-sm font-bold focus:outline-none focus:border-marino" />
+              <button type="button" onclick="checkTrainerItem(${item.id})" class="bg-marino hover:bg-marinoLight text-white px-4 py-2 rounded-xl text-xs font-extrabold transition">
+                Comprobar
+              </button>
+            </div>
+            <p id="tr-fb-${item.id}" class="${isDone ? 'text-xs font-bold text-emerald-700 mt-1.5' : 'hidden'}">
+              ${isDone ? `✅ ¡Completado! <strong>${item.displayAnswer}</strong> — ${item.explanation}` : ''}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 2: GLOSARIO BILINGÜE ES-IT (32 ENTRADAS)
+    // -------------------------------------------------------------------------
+    const glossaryData = [
+      { es: 'Venir', it: 'Venire', cat: 'Irregulares', aff: '¡Ven! / ¡Venga!', neg: '¡No vengas! / ¡No venga!', ex: '¡Ven aquí y ayúdame con las bolsas!', noteIt: 'In italiano: "Vieni!". In spagnolo è monosillabico: "Ven!".' },
+      { es: 'Decir', it: 'Dire', cat: 'Irregulares', aff: '¡Di! / ¡Diga!', neg: '¡No digas! / ¡No diga!', ex: '¡Dime la verdad, no me mientas!', noteIt: 'Con pronome: "Dime" (senza accento) vs. "Dímelo" (con accento).' },
+      { es: 'Salir', it: 'Uscire / Partire', cat: 'Irregulares', aff: '¡Sal! / ¡Salga!', neg: '¡No salgas! / ¡No salga!', ex: '¡Sal pronto de casa o perderás el tren!', noteIt: 'Falso amico: "salire" in italiano si dice "subir".' },
+      { es: 'Hacer', it: 'Fare', cat: 'Irregulares', aff: '¡Haz! / ¡Haga!', neg: '¡No hagas! / ¡No haga!', ex: '¡Haz los deberes y no hagas ruido!', noteIt: 'In italiano: "Fai!". In spagnolo: "Haz!" (con Z).' },
+      { es: 'Tener', it: 'Avere / Tenere', cat: 'Irregulares', aff: '¡Ten! / ¡Tenga!', neg: '¡No tengas! / ¡No tenga!', ex: '¡Ten cuidado con el aceite caliente!', noteIt: 'Espressione chiave: "¡Ten cuidado!" = "Fai attenzione!".' },
+      { es: 'Ir', it: 'Andare', cat: 'Irregulares', aff: '¡Ve! / ¡Vaya!', neg: '¡No vayas! / ¡No vaya!', ex: '¡Ve recto y no vayas por esa calle!', noteIt: 'Attenzione: "Ve" è sia "vai" (ir) sia "vedi" (ver).' },
+      { es: 'Poner', it: 'Mettere / Porre', cat: 'Irregulares', aff: '¡Pon! / ¡Ponga!', neg: '¡No pongas! / ¡No ponga!', ex: '¡Pon la mesa, por favor!', noteIt: 'Mai *"no poner"*! Si dice sempre "¡No pongas!".' },
+      { es: 'Ser', it: 'Essere', cat: 'Irregulares', aff: '¡Sé! / ¡Sea!', neg: '¡No seas! / ¡No sea!', ex: '¡Sé paciente y no seas impulsivo!', noteIt: 'Porta sempre l\'accento diacritico ("Sé") per distinguerlo dal pronome "se".' },
+      { es: 'Pelar', it: 'Sbucciare / Pelare', cat: 'Cocina', aff: '¡Pela! / ¡Pele!', neg: '¡No peles!', ex: '¡Pela las patatas antes de cortarlas!', noteIt: 'Regolare in -AR.' },
+      { es: 'Trocear / Cortar', it: 'Tagliare a pezzetti', cat: 'Cocina', aff: '¡Trocea! / ¡Corta!', neg: '¡No trocees! / ¡No cortes!', ex: '¡Córtalas en rodajas muy finas!', noteIt: 'Con pronome: "Córtalas" (sdrucciola con accento).' },
+      { es: 'Freír', it: 'Friggere', cat: 'Cocina', aff: '¡Fríe! / ¡Fría!', neg: '¡No frías!', ex: '¡Fríe el ajo a fuego lento y no lo quemes!', noteIt: 'Irregolare vocalico (e → i): fríe / no frías.' },
+      { es: 'Hervir', it: 'Bollire', cat: 'Cocina', aff: '¡Hierve! / ¡Hierva!', neg: '¡No hiervas!', ex: '¡Hierve el agua durante diez minutos!', noteIt: 'Dittongazione (e → ie): hierve / no hiervas.' },
+      { es: 'Remover', it: 'Mescolare', cat: 'Cocina', aff: '¡Remueve! / ¡Remueva!', neg: '¡No remuevas!', ex: '¡Remueve el arroz con cuidado!', noteIt: 'Dittongazione (o → ue): remueve / no remuevas.' },
+      { es: 'Batir', it: 'Sbattere', cat: 'Cocina', aff: '¡Bate! / ¡Bata!', neg: '¡No batas!', ex: '¡Bate cuatro huevos en un bol grande!', noteIt: 'Regolare in -IR.' },
+      { es: 'Añadir', it: 'Aggiungere', cat: 'Cocina', aff: '¡Añade! / ¡Añada!', neg: '¡No añadas!', ex: '¡Añade una pizca de sal al gusto!', noteIt: 'Sinonimo: "agregar".' },
+      { es: 'Probar', it: 'Assaggiare / Provare', cat: 'Cocina', aff: '¡Prueba! / ¡Pruebe!', neg: '¡No pruebes!', ex: '¡Pruébala ahora que está recién hecha!', noteIt: 'Dittongazione (o → ue): prueba / pruébala.' },
+      { es: 'Pasar', it: 'Passare / Entrare', cat: 'Cortesía', aff: '¡Pasa! / ¡Pase!', neg: '¡No pases! / ¡No pase!', ex: '¡Pase usted, adelante, está en su casa!', noteIt: 'Formula standard di accoglienza in Spagna.' },
+      { es: 'Sentarse', it: 'Sedersi', cat: 'Cortesía', aff: '¡Siéntate! / ¡Siéntese!', neg: '¡No te sientes! / ¡No se siente!', ex: '¡Siéntense ustedes aquí, por favor!', noteIt: 'In "vosotros": "¡Sentaos!" (cade la -d davanti a "os").' },
+      { es: 'Disculpar / Perdonar', it: 'Scusare / Perdonare', cat: 'Cortesía', aff: '¡Disculpa! / ¡Disculpe!', neg: '¡No disculpes!', ex: '¡Perdone, señora, tiene hora?', noteIt: 'Usato per attirare l\'attenzione con gentilezza.' },
+      { es: 'Esperar', it: 'Aspettare', cat: 'Cortesía', aff: '¡Espera! / ¡Espere!', neg: '¡No esperes! / ¡No espere!', ex: '¡Espere un segundo, ahora le atiendo!', noteIt: 'Falso amico: significa sia "aspettare" sia "sperare".' },
+      { es: 'Preocuparse', it: 'Preoccuparsi', cat: 'Cortesía', aff: '¡Preocúpate!', neg: '¡No te preocupes! / ¡No se preocupe!', ex: '¡No te preocupes, todo saldrá genial!', noteIt: 'Moltissimo usato in Spagna nella forma negativa.' },
+      { es: 'Callarse', it: 'Tacere / Stare zitto', cat: 'Cortesía', aff: '¡Cállate! / ¡Cállese!', neg: '¡No te calles!', ex: '¡Cállate un momento y escucha!', noteIt: 'Con "vosotros": "¡Callaos!" (cade la -d).' },
+      { es: '¡Venga!', it: 'Dai! / Forza! / Su!', cat: 'Modismos', aff: '¡Venga!', neg: '—', ex: '¡Venga, anímate y ven con nosotros!', noteIt: 'Uno dei segnali discorsivi più frequenti in Spagna.' },
+      { es: '¡Oye! / ¡Oiga!', it: 'Senti! / Senta!', cat: 'Modismos', aff: '¡Oye! / ¡Oiga!', neg: '—', ex: '¡Oye, qué buena idea has tenido!', noteIt: 'Imperativo del verbo "oír" usato per richiamare l\'attenzione.' },
+      { es: '¡Mira! / ¡Mire!', it: 'Guarda! / Guardi!', cat: 'Modismos', aff: '¡Mira! / ¡Mire!', neg: '¡No mires!', ex: '¡Mira qué vistas hay desde este balcón!', noteIt: 'Introduce una spiegazione o una sorpresa.' },
+      { es: '¡Dime! / ¡Dígame!', it: 'Dimmi! / Mi dica! / Pronto!', cat: 'Modismos', aff: '¡Dime! / ¡Dígame!', neg: '—', ex: '¿Sí? ¡Dígame! (al teléfono)', noteIt: 'Risposta tipica al telefono in Spagna ("¿Diga?" / "¿Dígame?").' },
+      { es: '¡Anda!', it: 'Ma dai! / Accidenti! / Cammina!', cat: 'Modismos', aff: '¡Anda!', neg: '—', ex: '¡Anda, no sabía que hablabas italiano!', noteIt: 'Esprime stupore o incoraggiamento.' },
+      { es: '¡Vaya!', it: 'Accidenti! / Caspita! / Che roba!', cat: 'Modismos', aff: '¡Vaya!', neg: '—', ex: '¡Vaya faena, se ha ido la luz!', noteIt: 'Congiuntivo di "ir" cristallizzato come interiezione.' },
+      { es: '¡Ni se te ocurra!', it: 'Non ci provare nemmeno!', cat: 'Modismos', aff: '—', neg: '¡Ni se te ocurra!', ex: '¡Ni se te ocurra echar agua al aceite!', noteIt: 'Proibizione enfatica molto colloquiale.' },
+      { es: '¡Fíjate! / ¡Fíjese!', it: 'Pensa un po\'! / Guarda un po\'!', cat: 'Modismos', aff: '¡Fíjate! / ¡Fíjese!', neg: '¡No te fijes!', ex: '¡Fíjate qué rápido ha aprendido Luca!', noteIt: 'Dal verbo "fijarse" (notare, fare caso).' },
+      { es: '¡Toma!', it: 'Tieni! / Prendi! / To\'!', cat: 'Modismos', aff: '¡Toma! / ¡Tome!', neg: '¡No tomes!', ex: '¡Toma, aquí tienes las llaves!', noteIt: 'Quando si porge un oggetto a qualcuno.' },
+      { es: '¡Cuidado! / ¡Ten ojo!', it: 'Attenzione! / Occhio!', cat: 'Modismos', aff: '¡Ten ojo!', neg: '¡No te despistes!', ex: '¡Ten ojo con las falsas amistades!', noteIt: 'Equivalente all\'italiano "Occhio a...!".' }
+    ];
+
+    function setGlossaryCat(cat) {
+      appState.glossaryCat = cat;
+      document.querySelectorAll('.glos-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'glos-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-marino text-white';
+        } else {
+          btn.className = 'glos-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-200/70 text-marino hover:bg-stone-300';
+        }
+      });
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById('glossary-grid');
+      const query = (document.getElementById('glossary-search')?.value || '').trim().toLowerCase();
+      if (!grid) return;
+
+      const filtered = glossaryData.filter(item => {
+        const matchCat = appState.glossaryCat === 'ALL' || item.cat === appState.glossaryCat;
+        const matchQ = !query ||
+          item.es.toLowerCase().includes(query) ||
+          item.it.toLowerCase().includes(query) ||
+          item.ex.toLowerCase().includes(query);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 font-bold">No se encontraron resultados para «${query}».</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-papel rounded-2xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between space-y-3 hover:border-terracota/40 transition">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-stone-200/80 text-marino">${item.cat}</span>
+                <h3 class="text-lg font-extrabold text-marino mt-1">${item.es}</h3>
+                <p class="text-xs font-bold text-terracota">🇮🇹 ${item.it}</p>
+              </div>
+              <button type="button" onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="bg-marino text-white hover:bg-terracota p-2 rounded-xl text-xs font-bold transition" title="Escuchar ejemplo">
+                🔊
+              </button>
+            </div>
+
+            <div class="mt-3 space-y-1 text-xs">
+              <div><span class="font-bold text-slate-500">Afirm.:</span> <span class="imp-aff">${item.aff}</span></div>
+              <div><span class="font-bold text-slate-500">Neg.:</span> <span class="imp-neg">${item.neg}</span></div>
+            </div>
+
+            <p class="mt-3 text-xs sm:text-sm text-slate-800 bg-white p-2.5 rounded-xl border border-stone-200 italic">
+              «${item.ex}»
+            </p>
+          </div>
+
+          <p class="lang-it text-[11px] text-slate-600 bg-amber-50/80 p-2.5 rounded-xl border border-amber-200/60">
+            ${item.noteIt}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 3: DIÁLOGOS GRADUADOS A2, B1, B2, C1, C2
+    // -------------------------------------------------------------------------
+    const dialoguesData = {
+      A2: {
+        level: 'A2',
+        title: 'En el Mercado de San Miguel (Madrid)',
+        context: 'Lucía y su amigo italiano Marco compran fruta fresca y piden indicaciones para llegar a la Plaza Mayor.',
+        focusIt: '🇮🇹 Focus A2: Imperativo affermativo regolare (<em>tú</em>), irregolari frequenti (<em>ven, pon, dime</em>) e prime proibizioni (<em>no compres</em>).',
+        lines: [
+          { spk: 'Lucía', es: '¡<span class="imp-aff">Ven</span> aquí, Marco! <span class="imp-aff">Mira</span> estas fresas de Aranjuez, tienen una pinta estupenda.', it: 'Vieni qui, Marco! Guarda queste fragole di Aranjuez, hanno un aspetto stupendo.' },
+          { spk: 'Marco', es: '¡Qué rojas! Señor, <span class="imp-aff">póngame</span> medio kilo, por favor.', it: 'Che rosse! Signore, me ne metta mezzo chilo, per favore.' },
+          { spk: 'Frutero', es: 'Aquí tienes, chaval. <span class="imp-aff">Prueba</span> una y <span class="imp-aff">dime</span> si está dulce.', it: 'Ecco a te, ragazzo. Assaggiane una e dimmi se è dolce.' },
+          { spk: 'Marco', es: '¡Mmm, riquísima! Lucía, ¿compramos también plátanos?', it: 'Mmm, buonissima! Lucía, compriamo anche delle banane?' },
+          { spk: 'Lucía', es: '<span class="imp-neg">No compres</span> plátanos aquí, son caros. <span class="imp-aff">Guarda</span> el cambio y <span class="imp-aff">sal</span> por aquella puerta.', it: 'Non comprare banane qui, sono care. Metti via il resto ed esci da quella porta.' },
+          { spk: 'Marco', es: 'Vale, <span class="imp-neg">no corras</span> tanto que llevo las bolsas.', it: 'Va bene, non correre così tanto che porto le borse.' }
+        ],
+        quiz: [
+          {
+            q: '¿Por qué dice Lucía «No compres plátanos aquí»?',
+            options: ['Porque están verdes', 'Porque son caros', 'Porque no le gustan'],
+            correct: 1
+          },
+          {
+            q: '¿Qué forma verbal usa el frutero para ofrecer una fresa a Marco?',
+            options: ['Pruébame', 'Prueba y dime', 'No pruebes'],
+            correct: 1
+          }
+        ]
+      },
+      B1: {
+        level: 'B1',
+        title: 'Preparando una Mudanza en Valencia',
+        context: 'Sofía ayuda a Lorenzo (Erasmus italiano) a organizar cajas y muebles en su nuevo piso compartido.',
+        focusIt: '🇮🇹 Focus B1: Pronomi enclitici con accento (<em>déjalas, ponlo, dímelo</em>) vs. proclitici nel negativo (<em>no las mezcles, no lo dejes</em>).',
+        lines: [
+          { spk: 'Sofía', es: 'Lorenzo, <span class="imp-aff">trae</span> las cajas pequeñas al salón y <span class="imp-aff">déjalas</span> junto a la estantería.', it: 'Lorenzo, porta le scatole piccole in salotto e lasciale vicino alla libreria.' },
+          { spk: 'Lorenzo', es: '¿Meto los libros y los platos juntos en esta caja grande?', it: 'Metto i libri e i piatti insieme in questa scatola grande?' },
+          { spk: 'Sofía', es: '¡<span class="imp-neg">No los mezcles</span>! Si pesa demasiado se romperá. <span class="imp-aff">Envuelve</span> los platos en papel y <span class="imp-aff">ponlos</span> aparte.', it: 'Non mescolarli! Se pesa troppo si romperà. Avvolgi i piatti nella carta e mettili a parte.' },
+          { spk: 'Lorenzo', es: 'Entendido. ¿Y qué hago con el espejo antiguo del pasillo?', it: 'Capito. E cosa faccio con lo specchio antico del corridoio?' },
+          { spk: 'Sofía', es: '<span class="imp-neg">No lo apoyes</span> en el suelo todavía; <span class="imp-aff">sujétalo</span> un segundo mientras abro el armario.', it: 'Non appoggiarlo a terra ancora; tienilo un secondo mentre apro l\'armadio.' },
+          { spk: 'Lorenzo', es: '¡Listo! <span class="imp-aff">Dime</span> si necesitas ayuda con el sofá.', it: 'Fatto! Dimmi se hai bisogno di aiuto con il divano.' }
+        ],
+        quiz: [
+          {
+            q: '¿Qué debe hacer Lorenzo con los platos?',
+            options: ['Mezclarlos con los libros', 'Envolverlos en papel y ponerlos aparte', 'Dejarlos en el pasillo'],
+            correct: 1
+          },
+          {
+            q: 'Identifica la construcción pronominal negativa correcta del diálogo:',
+            options: ['No mézclelos', 'No los mezcles', 'No mezclarlos'],
+            correct: 1
+          }
+        ]
+      },
+      B2: {
+        level: 'B2',
+        title: 'Reunión de Crisis en una Agencia de Diseño (Barcelona)',
+        context: 'La directora creativa coordina al equipo ante el lanzamiento urgente de una campaña internacional.',
+        focusIt: '🇮🇹 Focus B2: Uso di <em>vosotros</em> (<em>revisad, enviad, no perdáis</em>), registro formale <em>usted</em> e connettori.',
+        lines: [
+          { spk: 'Directora', es: 'Equipo, <span class="imp-aff">escuchad</span> con atención: el cliente ha adelantado la presentación a mañana a las nueve.', it: 'Squadra, ascoltate con attenzione: il cliente ha anticipato la presentazione a domani alle nove.' },
+          { spk: 'Javier', es: '¿En serio? Todavía nos falta pulir el eslogan en italiano.', it: 'Sul serio? Ci manca ancora rifinire lo slogan in italiano.' },
+          { spk: 'Directora', es: '<span class="imp-neg">No os agobiéis</span>. Chiara, <span class="imp-aff">revisa</span> los textos hoy mismo y <span class="imp-aff">mándamelos</span> antes de las seis.', it: 'Non agitatevi. Chiara, rivedi i testi oggi stesso e mandameli prima delle sei.' },
+          { spk: 'Chiara', es: 'Por supuesto. ¿Incluyo también la propuesta alternativa?', it: 'Certamente. Includo anche la proposta alternativa?' },
+          { spk: 'Directora', es: 'Sí, <span class="imp-aff">inclúyela</span>, pero <span class="imp-neg">no cambies</span> la paleta corporativa. Y vosotros, <span class="imp-aff">preparad</span> el prototipo y <span class="imp-neg">no dejéis</span> ningún cabo suelto.', it: 'Sì, includila, ma non cambiare la palette aziendale. E voi, preparate il prototipo e non lasciate nulla in sospeso.' }
+        ],
+        quiz: [
+          {
+            q: '¿Qué instrucción específica recibe Chiara sobre el diseño?',
+            options: ['Cambiar toda la paleta corporativa', 'Incluir la propuesta alternativa sin cambiar la paleta', 'Enviar los textos mañana a las nueve'],
+            correct: 1
+          },
+          {
+            q: '¿Cómo se forma el imperativo afirmativo de «no agobiarse» en vosotros?',
+            options: ['Agobiaros', 'Agobiaos (cae la -d final)', 'Agobiados'],
+            correct: 1
+          }
+        ]
+      },
+      C1: {
+        level: 'C1',
+        title: 'Debate sobre Arquitectura Sostenible en Sevilla',
+        context: 'Dos urbanistas debaten con pasión en un congreso profesional sobre rehabilitación energética y patrimonio histórico.',
+        focusIt: '🇮🇹 Focus C1: Imperativo retorico e argomentativo (<em>fíjese, piénsese, no se engañen</em>), sfumature di cortesia istituzionale.',
+        lines: [
+          { spk: 'Ponente 1', es: '<span class="imp-aff">Fíjese</span> usted en los datos del último decenio: rehabilitar edificios históricos reduce un cuarenta por ciento la huella térmica.', it: 'Faccia caso ai dati dell\'ultimo decennio: ristrutturare edifici storici riduce del quaranta per cento l\'impronta termica.' },
+          { spk: 'Ponente 2', es: 'De acuerdo, pero <span class="imp-neg">no pierda</span> de vista el sobrecoste para los vecinos del casco antiguo.', it: 'D\'accordo, ma non perda di vista il sovraccosto per i residenti del centro storico.' },
+          { spk: 'Ponente 1', es: '<span class="imp-aff">Considere</span> las subvenciones europeas vigentes. <span class="imp-neg">No se queden</span> ustedes en el diagnóstico y <span class="imp-aff">apuesten</span> por la innovación.', it: 'Consideri le sovvenzioni europee vigenti. Non fermatevi alla diagnosi e puntate sull\'innovazione.' },
+          { spk: 'Moderadora', es: '<span class="imp-aff">Permítanme</span> interrumpirles un instante para dar paso a las preguntas del público; <span class="imp-neg">no se extiendan</span> más de un minuto en la réplica.', it: 'Permettetemi di interrompervi un istante per dare spazio alle domande del pubblico; non dilungatevi più di un minuto nella replica.' }
+        ],
+        quiz: [
+          {
+            q: '¿Qué pide el Ponente 1 a los asistentes del congreso?',
+            options: ['Que abandonen el casco antiguo', 'Que no se queden en el diagnóstico y apuesten por la innovación', 'Que rechacen las subvenciones europeas'],
+            correct: 1
+          },
+          {
+            q: '¿Qué función pragmática cumple «Permítanme interrumpirles»?',
+            options: ['Orden autoritaria informal', 'Atenuador de cortesía formal en contexto institucional', 'Prohibición directa'],
+            correct: 1
+          }
+        ]
+      },
+      C2: {
+        level: 'C2',
+        title: 'Tertulia Literaria en el Café Gijón (Madrid)',
+        context: 'Dos críticos literarios comentan una novela experimental con usos idiomáticos, concesivos y cristalizados del imperativo.',
+        focusIt: '🇮🇹 Focus C2: Imperativo concessivo e fraseologico (<em>dígase lo que se diga, llámalo X, hazte cargo</em>).',
+        lines: [
+          { spk: 'Crítica', es: '<span class="imp-aff">Dígase</span> lo que se diga en la prensa, esa novela posee una arquitectura narrativa prodigiosa.', it: 'Si dica quel che si dica sulla stampa, quel romanzo possiede un\'architettura narrativa prodigiosa.' },
+          { spk: 'Editor', es: '<span class="imp-aff">Llámalo</span> prodigio o <span class="imp-aff">llámalo</span> artificio, pero <span class="imp-aff">reconoce</span> que el lector medio abandona en la página cincuenta.', it: 'Chiamalo prodigio o chiamalo artificio, ma riconosci che il lettore medio abbandona a pagina cinquanta.' },
+          { spk: 'Crítica', es: '<span class="imp-aff">Hazte</span> cargo de que la autora no busca complacencia comercial. <span class="imp-aff">Léela</span> sin prejuicios y <span class="imp-neg">no le pidas</span> peras al olmo.', it: 'Renditi conto che l\'autrice non cerca compiacenza commerciale. Leggila senza pregiudizi e non chiederle l\'impossibile.' },
+          { spk: 'Editor', es: '¡<span class="imp-aff">Vaya</span> por Dios! Me has convencido: <span class="imp-aff">apúntame</span> al club de lectura del jueves.', it: 'Santo cielo! Mi hai convinto: iscrivimi al club del libro di giovedì.' }
+        ],
+        quiz: [
+          {
+            q: '¿Qué significa la expresión idiomática «no le pidas peras al olmo»?',
+            options: ['No compres fruta fuera de temporada', 'No exijas a algo o alguien aquello que por naturaleza no puede dar', 'No critiques sin haber leído el final'],
+            correct: 1
+          },
+          {
+            q: '¿Qué valor tiene «Dígase lo que se diga»?',
+            options: ['Imperativo concesivo impersonal', 'Orden directa a un grupo de periodistas', 'Prohibición temporal'],
+            correct: 0
+          }
+        ]
+      }
+    };
+
+    function selectDialogue(lvl) {
+      appState.currentDiag = lvl;
+      ['A2', 'B1', 'B2', 'C1', 'C2'].forEach(l => {
+        const btn = document.getElementById(`btn-diag-${l}`);
+        if (!btn) return;
+        if (l === lvl) {
+          btn.className = 'diag-lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-terracota text-white shadow';
+        } else {
+          btn.className = 'diag-lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-marino hover:bg-white';
+        }
+      });
+      renderDialogue();
+    }
+
+    function toggleDiagHighlight() {
+      appState.highlightImp = !appState.highlightImp;
+      renderDialogue();
+    }
+
+    function checkDiagQuiz(lvl) {
+      const data = dialoguesData[lvl];
+      let correctCount = 0;
+      data.quiz.forEach((q, idx) => {
+        const chosen = document.querySelector(`input[name="diag-q-${lvl}-${idx}"]:checked`);
+        const fb = document.getElementById(`diag-q-fb-${lvl}-${idx}`);
+        if (!fb) return;
+        fb.classList.remove('hidden');
+        if (chosen && Number(chosen.value) === q.correct) {
+          correctCount++;
+          fb.className = 'text-xs font-bold text-emerald-700 mt-1';
+          fb.textContent = '✅ ¡Respuesta correcta!';
+        } else {
+          fb.className = 'text-xs font-bold text-red-700 mt-1';
+          fb.textContent = `❌ Incorrecto. Respuesta correcta: ${q.options[q.correct]}`;
+        }
+      });
+
+      if (correctCount === data.quiz.length) {
+        markTaskComplete(`diag_${lvl}`);
+        showToast(`¡Diálogo ${lvl} completado al 100%!`, '🎯');
+      }
+    }
+
+    function renderDialogue() {
+      const container = document.getElementById('dialogue-viewer');
+      const d = dialoguesData[appState.currentDiag];
+      if (!container || !d) return;
+
+      const fullPlainText = d.lines.map(l => `${l.spk}: ${l.es.replace(/<[^>]*>/g, '')}`).join(' ');
+
+      container.innerHTML = `
+        <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5 ${appState.highlightImp ? '' : 'no-highlight'}">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-stone-200 pb-4">
+            <div class="space-y-1">
+              <span class="bg-marino text-white text-xs font-extrabold px-3 py-1 rounded-full">Nivel MCER ${d.level}</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-marino mt-1">${d.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600">${d.context}</p>
+              <p class="lang-it text-xs text-amber-800 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200 mt-2 inline-block">${d.focusIt}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleDiagHighlight()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-300 bg-white hover:bg-stone-100 text-marino transition">
+                ${appState.highlightImp ? '👁️ Ocultar colores' : '🎨 Resaltar verbos'}
+              </button>
+              <button type="button" onclick="speakText('${fullPlainText.replace(/"/g, '').replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-terracota hover:bg-terracotaDark text-white shadow transition">
+                🔊 Escuchar Diálogo
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${d.lines.map(line => `
+              <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-terracota">${line.spk}</div>
+                  <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${line.es}</p>
+                  <p class="lang-it text-xs text-slate-500 italic">🇮🇹 ${line.it}</p>
+                </div>
+                <button type="button" onclick="speakText('${line.es.replace(/<[^>]*>/g, '').replace(/"/g, '').replace(/'/g, "\\'")}')" class="shrink-0 bg-stone-100 hover:bg-amber-100 text-marino px-2.5 py-1.5 rounded-xl text-xs font-bold transition" title="Escuchar intervención">
+                  🔊
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-stone-100/80 p-5 rounded-2xl border border-stone-200 space-y-4">
+            <h4 class="text-sm sm:text-base font-extrabold text-marino">📝 Comprobación de Comprensión (${d.level})</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${d.quiz.map((q, idx) => `
+                <div class="bg-white p-4 rounded-xl border border-stone-200 space-y-2">
+                  <p class="text-xs sm:text-sm font-bold text-slate-800">${idx + 1}. ${q.q}</p>
+                  <div class="space-y-1.5">
+                    ${q.options.map((opt, oIdx) => `
+                      <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input type="radio" name="diag-q-${d.level}-${idx}" value="${oIdx}" class="accent-terracota" />
+                        <span>${opt}</span>
+                      </label>
+                    `).join('')}
+                  </div>
+                  <p id="diag-q-fb-${d.level}-${idx}" class="hidden"></p>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" onclick="checkDiagQuiz('${d.level}')" class="bg-marino hover:bg-marinoLight text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+              Verificar Respuestas del Diálogo ${d.level}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 4: 5 CRUCIGRAMAS INTERACTIVOS (MATRICES 100% INTERCONECTADAS)
+    // -------------------------------------------------------------------------
+    const crosswordsData = [
+      {
+        title: 'Crucigrama 1 (A2): Imperativos Irregulares (Tú y Usted)',
+        descIt: '🇮🇹 Completa gli imperativi irregolari alla 2ª persona (tú) e alla forma di cortesia (usted).',
+        rows: 8,
+        cols: 7,
+        words: [
+          { num: 1, dir: 'V', row: 0, col: 6, word: 'PON', clue: 'Imperativo tú de PONER (metti!)' },
+          { num: 2, dir: 'V', row: 2, col: 4, word: 'VENGA', clue: 'Imperativo formal usted de VENIR (venga!)' },
+          { num: 3, dir: 'H', row: 2, col: 4, word: 'VEN', clue: 'Imperativo tú de VENIR (vieni!)' },
+          { num: 4, dir: 'V', row: 5, col: 1, word: 'HAZ', clue: 'Imperativo tú de HACER (fai!)' },
+          { num: 5, dir: 'H', row: 6, col: 0, word: 'SALGA', clue: 'Imperativo formal usted de SALIR (esca!)' }
+        ]
+      },
+      {
+        title: 'Crucigrama 2 (A2–B1): Imperativo Negativo (Subjuntivo)',
+        descIt: '🇮🇹 Forma l\'imperativo negativo per "tú" (senza il "no", solo il verbo al congiuntivo).',
+        rows: 9,
+        cols: 7,
+        words: [
+          { num: 1, dir: 'V', row: 0, col: 1, word: 'SALGAS', clue: 'No ______ sin abrigo (salir, tú)' },
+          { num: 2, dir: 'H', row: 1, col: 0, word: 'HABLES', clue: 'No ______ tan alto (hablar, tú)' },
+          { num: 3, dir: 'H', row: 3, col: 1, word: 'GIRES', clue: 'No ______ a la izquierda (girar, tú)' },
+          { num: 4, dir: 'V', row: 3, col: 3, word: 'ROMPAS', clue: 'No ______ ese vaso (romper, tú)' },
+          { num: 5, dir: 'H', row: 5, col: 1, word: 'SUMES', clue: 'No ______ mal los gastos (sumar, tú)' }
+        ]
+      },
+      {
+        title: 'Crucigrama 3 (B1): Verbos de Cocina en Imperativo',
+        descIt: '🇮🇹 Azioni fondamentali nelle ricette spagnole (tú affermativo).',
+        rows: 8,
+        cols: 4,
+        words: [
+          { num: 1, dir: 'V', row: 0, col: 3, word: 'LAVA', clue: 'Limpia con agua las verduras (lavar, tú)' },
+          { num: 2, dir: 'H', row: 1, col: 0, word: 'ECHA', clue: 'Pon una pizca de sal (echar, tú)' },
+          { num: 3, dir: 'H', row: 3, col: 0, word: 'PELA', clue: 'Quita la piel a las patatas (pelar, tú)' },
+          { num: 4, dir: 'V', row: 3, col: 1, word: 'EVITA', clue: 'No dejes que se queme (evitar, tú)' },
+          { num: 5, dir: 'H', row: 7, col: 0, word: 'BATE', clue: 'Mezcla con energía los huevos (batir, tú)' }
+        ]
+      },
+      {
+        title: 'Crucigrama 4 (B2): Cortesía y Trato de Usted',
+        descIt: '🇮🇹 Forme formali di cortesia per "usted".',
+        rows: 5,
+        cols: 11,
+        words: [
+          { num: 1, dir: 'V', row: 0, col: 6, word: 'LEA', clue: 'Revise usted el contrato (leer, usted)' },
+          { num: 2, dir: 'V', row: 1, col: 3, word: 'PASE', clue: 'Adelante, usted (pasar, usted)' },
+          { num: 3, dir: 'H', row: 1, col: 6, word: 'ENTRE', clue: 'Pase usted dentro (entrar, usted)' },
+          { num: 4, dir: 'H', row: 2, col: 3, word: 'ABRA', clue: 'Descorra la cortina (abrir, usted)' },
+          { num: 5, dir: 'H', row: 3, col: 2, word: 'USE', clue: 'Utilice esta puerta (usar, usted)' }
+        ]
+      },
+      {
+        title: 'Crucigrama 5 (B2–C1): Pronombres Enclíticos Unidos',
+        descIt: '🇮🇹 Imperativo affermativo (tú) + pronome "lo" (puoi scrivere con o senza accento).',
+        rows: 9,
+        cols: 6,
+        words: [
+          { num: 1, dir: 'H', row: 0, col: 0, word: 'TRAELO', clue: 'Trae + lo aquí (portalo qui!)' },
+          { num: 2, dir: 'V', row: 0, col: 3, word: 'EMPIEZA', clue: 'Comienza ya (empezar, tú)' },
+          { num: 3, dir: 'V', row: 3, col: 1, word: 'PIDELO', clue: 'Pide + lo en el bar (chiedilo!)' },
+          { num: 4, dir: 'H', row: 4, col: 0, word: 'DIMELO', clue: 'Di + me + lo (dimmelo!)' },
+          { num: 5, dir: 'H', row: 6, col: 0, word: 'DEJALO', clue: 'Deja + lo sobre la mesa (lascialo!)' }
+        ]
+      }
+    ];
+
+    let cwDirection = 'H';
+    let lastClickedCwCell = null;
+
+    function normalizeCwChar(raw) {
+      if (!raw) return '';
+      const cleaned = String(raw)
+        .replace(/ñ/g, '__ENIE_LOW__')
+        .replace(/Ñ/g, '__ENIE_UP__')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/__ENIE_LOW__/g, 'ñ')
+        .replace(/__ENIE_UP__/g, 'Ñ')
+        .replace(/[^a-zA-ZñÑ]/g, '');
+      return cleaned ? cleaned.slice(-1).toUpperCase() : '';
+    }
+
+    function selectCrossword(idx) {
+      appState.currentCw = idx;
+      cwDirection = 'H';
+      lastClickedCwCell = null;
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`btn-cw-${i}`);
+        if (!btn) continue;
+        btn.className = (i === idx)
+          ? 'cw-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-marino text-white'
+          : 'cw-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino';
+      }
+      renderCrossword();
+    }
+
+    function buildCwGridMap(cw) {
+      const map = {};
+      cw.words.forEach(w => {
+        for (let i = 0; i < w.word.length; i++) {
+          const r = w.dir === 'H' ? w.row : w.row + i;
+          const c = w.dir === 'H' ? w.col + i : w.col;
+          const key = `${r}_${c}`;
+          if (!map[key]) {
+            map[key] = { letter: w.word[i], nums: [], words: [] };
+          }
+          if (i === 0 && !map[key].nums.includes(w.num)) {
+            map[key].nums.push(w.num);
+          }
+          map[key].words.push(w);
+        }
+      });
+      return map;
+    }
+
+    function highlightActiveCwWord(r, c) {
+      document.querySelectorAll('.cw-cell').forEach(el => el.classList.remove('word-active'));
+      const cw = crosswordsData[appState.currentCw];
+      const map = buildCwGridMap(cw);
+      const cellInfo = map[`${r}_${c}`];
+      if (!cellInfo) return;
+
+      const activeWord = cellInfo.words.find(w => w.dir === cwDirection) || cellInfo.words[0];
+      if (!activeWord) return;
+      cwDirection = activeWord.dir;
+
+      for (let i = 0; i < activeWord.word.length; i++) {
+        const wr = activeWord.dir === 'H' ? activeWord.row : activeWord.row + i;
+        const wc = activeWord.dir === 'H' ? activeWord.col + i : activeWord.col;
+        document.getElementById(`cw-cell-${wr}-${wc}`)?.classList.add('word-active');
+      }
+
+      const badge = document.getElementById('cw-dir-badge');
+      if (badge) {
+        badge.textContent = cwDirection === 'H' ? '➡️ Horizontal' : '⬇️ Vertical';
+      }
+    }
+
+    function handleCwCellClick(r, c) {
+      const cw = crosswordsData[appState.currentCw];
+      const map = buildCwGridMap(cw);
+      const cellInfo = map[`${r}_${c}`];
+      if (!cellInfo) return;
+
+      const hasH = cellInfo.words.some(w => w.dir === 'H');
+      const hasV = cellInfo.words.some(w => w.dir === 'V');
+      const cellKey = `${r}_${c}`;
+
+      if (hasH && hasV) {
+        if (lastClickedCwCell === cellKey) {
+          cwDirection = cwDirection === 'H' ? 'V' : 'H';
+        }
+      } else if (hasH) {
+        cwDirection = 'H';
+      } else if (hasV) {
+        cwDirection = 'V';
+      }
+
+      lastClickedCwCell = cellKey;
+      highlightActiveCwWord(r, c);
+    }
+
+    function focusCwClue(dir, row, col) {
+      cwDirection = dir;
+      lastClickedCwCell = `${row}_${col}`;
+      const cell = document.getElementById(`cw-cell-${row}-${col}`);
+      if (cell) {
+        cell.focus();
+        highlightActiveCwWord(row, col);
+      }
+    }
+
+    function saveCwCellValue(r, c, val) {
+      const idx = appState.currentCw;
+      if (!appState.cwAnswers[idx]) appState.cwAnswers[idx] = {};
+      if (val) {
+        appState.cwAnswers[idx][`${r}_${c}`] = val;
+      } else {
+        delete appState.cwAnswers[idx][`${r}_${c}`];
+      }
+      saveState();
+    }
+
+    function handleCwInput(e, r, c) {
+      const inp = e.target;
+      const cleanChar = normalizeCwChar(inp.value);
+      inp.value = cleanChar;
+      inp.classList.remove('correct', 'incorrect');
+      saveCwCellValue(r, c, cleanChar);
+
+      if (cleanChar) {
+        const nextR = cwDirection === 'V' ? r + 1 : r;
+        const nextC = cwDirection === 'H' ? c + 1 : c;
+        const nextCell = document.getElementById(`cw-cell-${nextR}-${nextC}`);
+        if (nextCell) {
+          lastClickedCwCell = `${nextR}_${nextC}`;
+          nextCell.focus();
+          highlightActiveCwWord(nextR, nextC);
+        }
+      }
+    }
+
+    function handleCwKeydown(e, r, c) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        cwDirection = 'H';
+        const target = document.getElementById(`cw-cell-${r}-${c + 1}`);
+        if (target) { target.focus(); highlightActiveCwWord(r, c + 1); }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        cwDirection = 'H';
+        const target = document.getElementById(`cw-cell-${r}-${c - 1}`);
+        if (target) { target.focus(); highlightActiveCwWord(r, c - 1); }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cwDirection = 'V';
+        const target = document.getElementById(`cw-cell-${r + 1}-${c}`);
+        if (target) { target.focus(); highlightActiveCwWord(r + 1, c); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cwDirection = 'V';
+        const target = document.getElementById(`cw-cell-${r - 1}-${c}`);
+        if (target) { target.focus(); highlightActiveCwWord(r - 1, c); }
+      } else if (e.key === 'Backspace') {
+        const inp = e.target;
+        inp.classList.remove('correct', 'incorrect');
+        if (!inp.value) {
+          e.preventDefault();
+          const prevR = cwDirection === 'V' ? r - 1 : r;
+          const prevC = cwDirection === 'H' ? c - 1 : c;
+          const prevCell = document.getElementById(`cw-cell-${prevR}-${prevC}`);
+          if (prevCell) {
+            prevCell.value = '';
+            prevCell.classList.remove('correct', 'incorrect');
+            saveCwCellValue(prevR, prevC, '');
+            lastClickedCwCell = `${prevR}_${prevC}`;
+            prevCell.focus();
+            highlightActiveCwWord(prevR, prevC);
+          }
+        } else {
+          saveCwCellValue(r, c, '');
+        }
+      }
+    }
+
+    function resetCurrentCrossword() {
+      const idx = appState.currentCw;
+      appState.cwAnswers[idx] = {};
+      saveState();
+      renderCrossword();
+      showToast('Crucigrama reiniciado.', '🔄');
+    }
+
+    function checkCurrentCrossword() {
+      const idx = appState.currentCw;
+      const cw = crosswordsData[idx];
+      const map = buildCwGridMap(cw);
+      let allRight = true;
+      let totalCells = 0;
+      let okCells = 0;
+
+      Object.entries(map).forEach(([key, info]) => {
+        totalCells++;
+        const [r, c] = key.split('_');
+        const cell = document.getElementById(`cw-cell-${r}-${c}`);
+        if (!cell) return;
+        const val = normalizeCwChar(cell.value);
+        if (val === info.letter) {
+          okCells++;
+          cell.classList.remove('incorrect');
+          cell.classList.add('correct');
+        } else {
+          allRight = false;
+          cell.classList.remove('correct');
+          cell.classList.add('incorrect');
+        }
+      });
+
+      if (allRight) {
+        markTaskComplete(`cw_${idx}`);
+        showToast(`¡${cw.title} completado al 100%!`, '🧩');
+      } else {
+        showToast(`Llevas ${okCells} de ${totalCells} letras correctas.`, '🔎');
+      }
+    }
+
+    function revealCwHint() {
+      const idx = appState.currentCw;
+      const cw = crosswordsData[idx];
+      const map = buildCwGridMap(cw);
+      for (const [key, info] of Object.entries(map)) {
+        const [r, c] = key.split('_');
+        const cell = document.getElementById(`cw-cell-${r}-${c}`);
+        if (cell && normalizeCwChar(cell.value) !== info.letter) {
+          cell.value = info.letter;
+          cell.classList.remove('incorrect');
+          cell.classList.add('correct');
+          saveCwCellValue(Number(r), Number(c), info.letter);
+          showToast('Pista revelada en una casilla.', '💡');
+          return;
+        }
+      }
+      showToast('¡Todas las casillas ya están correctas!', '✨');
+    }
+
+    function renderCrossword() {
+      const viewer = document.getElementById('crossword-viewer');
+      const idx = appState.currentCw;
+      const cw = crosswordsData[idx];
+      if (!viewer || !cw) return;
+
+      const savedBoard = appState.cwAnswers[idx] || {};
+      const map = buildCwGridMap(cw);
+      let gridHtml = '';
+      for (let r = 0; r < cw.rows; r++) {
+        let rowHtml = '<div class="flex gap-1 justify-center">';
+        for (let c = 0; c < cw.cols; c++) {
+          const info = map[`${r}_${c}`];
+          if (info) {
+            const savedVal = savedBoard[`${r}_${c}`] || '';
+            const numBadge = info.nums.length > 0
+              ? `<span class="absolute top-0.5 left-1 text-[9px] font-black text-terracota leading-none pointer-events-none">${info.nums.join('/')}</span>`
+              : '';
+            rowHtml += `
+              <div class="relative">
+                ${numBadge}
+                <input type="text" maxlength="2" id="cw-cell-${r}-${c}"
+                  value="${savedVal}"
+                  onclick="handleCwCellClick(${r}, ${c})"
+                  onfocus="highlightActiveCwWord(${r}, ${c})"
+                  oninput="handleCwInput(event, ${r}, ${c})"
+                  onkeydown="handleCwKeydown(event, ${r}, ${c})"
+                  autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"
+                  class="cw-cell" aria-label="Fila ${r + 1} Columna ${c + 1}" />
+              </div>
+            `;
+          } else {
+            rowHtml += `<div class="w-[26px] h-[26px] sm:w-[36px] sm:h-[36px] rounded bg-marino/10"></div>`;
+          }
+        }
+        rowHtml += '</div>';
+        gridHtml += rowHtml;
+      }
+
+      const horiz = cw.words.filter(w => w.dir === 'H');
+      const vert = cw.words.filter(w => w.dir === 'V');
+
+      viewer.innerHTML = `
+        <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-xl font-extrabold text-marino">${cw.title}</h3>
+                <span id="cw-dir-badge" class="text-[11px] font-extrabold bg-marino/10 text-marino px-2.5 py-0.5 rounded-full">
+                  ${cwDirection === 'H' ? '➡️ Horizontal' : '⬇️ Vertical'}
+                </span>
+              </div>
+              <p class="lang-it text-xs text-slate-600 mt-0.5">${cw.descIt}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="resetCurrentCrossword()" class="px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 hover:bg-stone-300 text-marino transition">
+                🔄 Reiniciar
+              </button>
+              <button type="button" onclick="revealCwHint()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-marino transition">
+                💡 Pista (1 letra)
+              </button>
+              <button type="button" onclick="checkCurrentCrossword()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-oliva hover:bg-emerald-700 text-white shadow transition">
+                ✅ Comprobar Crucigrama
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-stone-200 space-y-1 overflow-x-auto">
+              ${gridHtml}
+              <p class="text-[11px] text-center text-slate-400 pt-2">
+                Consejo: Haz clic en una pista o pulsa dos veces en un cruce para cambiar entre Horizontal y Vertical.
+              </p>
+            </div>
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-2">
+                <h4 class="font-extrabold text-terracota uppercase text-xs">➡️ Horizontales</h4>
+                <ul class="space-y-2 text-slate-700">
+                  ${horiz.map(w => `
+                    <li onclick="focusCwClue('H', ${w.row}, ${w.col})" class="cursor-pointer hover:bg-amber-50 p-1.5 rounded-lg transition">
+                      <strong>${w.num}.</strong> ${w.clue} <span class="text-slate-400">(${w.word.length})</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-2">
+                <h4 class="font-extrabold text-marino uppercase text-xs">⬇️ Verticales</h4>
+                <ul class="space-y-2 text-slate-700">
+                  ${vert.map(w => `
+                    <li onclick="focusCwClue('V', ${w.row}, ${w.col})" class="cursor-pointer hover:bg-amber-50 p-1.5 rounded-lg transition">
+                      <strong>${w.num}.</strong> ${w.clue} <span class="text-slate-400">(${w.word.length})</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 5: 5 RECETAS TRADICIONALES DE ESPAÑA
+    // -------------------------------------------------------------------------
+    const recipesData = [
+      {
+        title: 'Tortilla Española de Patatas',
+        region: 'Madrid / Nacional',
+        time: '35 min',
+        difficulty: 'Media',
+        ingredients: ['5 patatas medianas (patate)', '6 huevos camperos (uova)', '1 cebolla dulce opcional (cipolla)', 'Aceite de oliva virgen extra (olio EVO)', 'Sal al gusto (sale)'],
+        vocabIt: '🇮🇹 <strong>Lessico culinario:</strong> <em>sartén</em> = padella • <em>dar la vuelta</em> = girare • <em>cuajar</em> = rapprendere.',
+        steps: [
+          '<span class="imp-aff">Pela</span> las patatas, <span class="imp-aff">lávalas</span> y <span class="imp-aff">córtalas</span> en láminas finas.',
+          '<span class="imp-aff">Calienta</span> abundante aceite en una sartén honda, pero <span class="imp-neg">no lo dejes</span> humear.',
+          '<span class="imp-aff">Fríe</span> las patatas a fuego medio-suave durante 20 minutos; <span class="imp-neg">no las dores</span> demasiado, deben quedar tiernas.',
+          '<span class="imp-aff">Bate</span> los huevos en un bol grande con una pizca de sal y <span class="imp-aff">añade</span> las patatas escurridas.',
+          '<span class="imp-aff">Cuaja</span> la mezcla en la sartén con unas gotas de aceite, <span class="imp-aff">dale</span> la vuelta con un plato llano y <span class="imp-neg">no la seques</span> por dentro.'
+        ],
+        challenge: {
+          q: '¿Qué advierte la receta sobre el aceite al principio?',
+          options: ['«¡No lo dejes humear!»', '«¡Ponle agua fría!»', '«¡Hiérvelo diez minutos!»'],
+          correct: 0
+        }
+      },
+      {
+        title: 'Paella Valenciana Tradicional',
+        region: 'Comunidad Valenciana',
+        time: '55 min',
+        difficulty: 'Alta',
+        ingredients: ['400 g de arroz bomba (riso)', 'Pollo y conejo troceados (pollo e coniglio)', 'Judía verde plana / bajoqueta (fagiolini)', 'Garrofón (fagioli bianchi grandi)', 'Tomate triturado, azafrán y aceite de oliva'],
+        vocabIt: '🇮🇹 <strong>Lessico culinario:</strong> <em>sofreír</em> = soffriggere • <em>caldo</em> = brodo • <em>remover</em> = mescolare.',
+        steps: [
+          '<span class="imp-aff">Sofríe</span> la carne en la paellera con aceite y sal hasta que esté bien dorada.',
+          '<span class="imp-aff">Incorpora</span> las verduras, <span class="imp-aff">rehógalas</span> unos minutos y <span class="imp-aff">añade</span> el tomate triturado.',
+          '<span class="imp-aff">Vierte</span> el agua o caldo caliente, <span class="imp-aff">agrega</span> el azafrán y <span class="imp-aff">deja</span> cocer 20 minutos.',
+          '<span class="imp-aff">Reparte</span> el arroz en cruz por toda la paellera y, a partir de este momento, ¡<span class="imp-neg">no lo remuevas</span> nunca!',
+          '<span class="imp-aff">Cocina</span> 18 minutos, <span class="imp-aff">apaga</span> el fuego y <span class="imp-neg">no la sirvas</span> sin dejarla reposar 5 minutos.'
+        ],
+        challenge: {
+          q: '¿Cuál es la regla sagrada de la paella tras echar el arroz?',
+          options: ['«¡Remuévelo sin parar!»', '«¡No lo remuevas nunca!»', '«¡Cúbrelo con queso!»'],
+          correct: 1
+        }
+      },
+      {
+        title: 'Gazpacho Andaluz Refrescante',
+        region: 'Andalucía',
+        time: '15 min',
+        difficulty: 'Fácil',
+        ingredients: ['1 kg de tomates maduros (pomodori maturi)', '1 pimiento verde italiano (peperone verde)', '1 pepino pequeño (cetriolo)', '1 diente de ajo (spicchio d\'aglio)', 'Aceite de oliva virgen extra, vinagre de Jerez y sal'],
+        vocabIt: '🇮🇹 <strong>Lessico culinario:</strong> <em>triturar</em> = frullare • <em>colar</em> = filtrare / colare • <em>pepino</em> = cetriolo.',
+        steps: [
+          '<span class="imp-aff">Lava</span> bien todas las hortalizas y <span class="imp-aff">trocea</span> los tomates, el pimiento y el pepino pelado.',
+          '<span class="imp-aff">Quita</span> el germen central del ajo para que <span class="imp-neg">no repita</span> después.',
+          '<span class="imp-aff">Pon</span> todos los ingredientes en la batidora y <span class="imp-aff">tritúralos</span> a máxima potencia.',
+          '<span class="imp-aff">Añade</span> el aceite de oliva poco a poco para emulsionar y <span class="imp-neg">no olvides</span> un chorrito de vinagre de Jerez.',
+          '<span class="imp-aff">Pásalo</span> por un colador fino y <span class="imp-aff">mételo</span> en la nevera: ¡<span class="imp-neg">no lo tomes</span> templado!'
+        ],
+        challenge: {
+          q: '¿Para qué se quita el germen central del diente de ajo?',
+          options: ['Para darle color verde', 'Para que no repita después', 'Para que espese más'],
+          correct: 1
+        }
+      },
+      {
+        title: 'Pulpo á Feira (Pulpo a la Gallega)',
+        region: 'Galicia',
+        time: '50 min',
+        difficulty: 'Media',
+        ingredients: ['1 pulpo de 1,5 kg (polpo)', '4 patatas gallegas / cachelos (patate)', 'Pimentón dulce y picante de la Vera (paprika)', 'Aceite de oliva virgen extra', 'Sal gruesa en escamas (sale grosso)'],
+        vocabIt: '🇮🇹 <strong>Lessico culinario:</strong> <em>asustar el pulpo</em> = immergere e sollevare il polpo 3 volte • <em>tijeras</em> = forbici.',
+        steps: [
+          '<span class="imp-aff">Pon</span> una olla grande con agua a hervir y, atención, ¡<span class="imp-neg">no eches</span> sal al agua de cocción!',
+          '<span class="imp-aff">Sujeta</span> el pulpo por la cabeza, <span class="imp-aff">mételo</span> y <span class="imp-aff">sácalo</span> tres veces del agua hirviendo («asústalo») para que <span class="imp-neg">no pierda</span> la piel.',
+          '<span class="imp-aff">Cuécelo</span> unos 35 minutos hasta que esté tierno al pincharlo.',
+          '<span class="imp-aff">Córtalo</span> con tijeras de cocina en rodajas de un centímetro sobre un plato de madera.',
+          '<span class="imp-aff">Espolvorea</span> sal gruesa y pimentón, y <span class="imp-aff">riégalo</span> con abundante aceite de oliva.'
+        ],
+        challenge: {
+          q: '¿Qué debes evitar hacer con el agua donde hierves el pulpo?',
+          options: ['«¡No eches sal al agua de cocción!»', '«¡No la calientes!»', '«¡No uses una olla grande!»'],
+          correct: 0
+        }
+      },
+      {
+        title: 'Crema Catalana Quemada',
+        region: 'Cataluña',
+        time: '30 min',
+        difficulty: 'Media',
+        ingredients: ['1 litro de leche entera (latte intero)', '6 yemas de huevo (tuorli d\'uovo)', '150 g de azúcar + azúcar para quemar', '1 rama de canela y piel de limón (cannella e scorza di limone)', '40 g de maicena (amido di mais)'],
+        vocabIt: '🇮🇹 <strong>Lessico culinario:</strong> <em>yema</em> = tuorlo • <em>cazuela</em> = pentolino • <em>soplete</em> = cannello da cucina.',
+        steps: [
+          '<span class="imp-aff">Infusiona</span> la leche con la rama de canela y la piel de limón, pero <span class="imp-neg">no incluyas</span> la parte blanca porque amarga.',
+          '<span class="imp-aff">Bate</span> las yemas con el azúcar y la maicena disuelta en un poco de leche fría.',
+          '<span class="imp-aff">Cuela</span> la leche templada sobre las yemas y <span class="imp-aff">pon</span> la mezcla a fuego suave.',
+          '<span class="imp-aff">Remueve</span> sin parar con varillas y <span class="imp-neg">no dejes</span> que hierva para que <span class="imp-neg">no se corte</span>.',
+          '<span class="imp-aff">Reparte</span> la crema en cazuelitas de barro, <span class="imp-aff">deja</span> enfriar y <span class="imp-aff">quema</span> el azúcar justo antes de servir.'
+        ],
+        challenge: {
+          q: '¿Por qué advierte la receta «no dejes que hierva»?',
+          options: ['Para que no se corte la crema', 'Para que sepa a limón', 'Para que quede líquida'],
+          correct: 0
+        }
+      }
+    ];
+
+    function selectRecipe(idx) {
+      appState.currentRecipe = idx;
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`btn-rec-${i}`);
+        if (!btn) continue;
+        btn.className = (i === idx)
+          ? 'rec-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-terracota text-white'
+          : 'rec-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-stone-200 text-marino';
+      }
+      renderRecipe();
+    }
+
+    function checkRecipeChallenge(idx) {
+      const rec = recipesData[idx];
+      const chosen = document.querySelector(`input[name="rec-chal-${idx}"]:checked`);
+      const fb = document.getElementById(`rec-chal-fb-${idx}`);
+      if (!fb) return;
+      fb.classList.remove('hidden');
+      if (chosen && Number(chosen.value) === rec.challenge.correct) {
+        fb.className = 'text-xs font-bold text-emerald-700 mt-1.5';
+        fb.textContent = '✅ ¡Excelente! Has comprendido perfectamente las instrucciones del chef.';
+        markTaskComplete(`rec_${idx}`);
+        showToast(`¡Receta «${rec.title}» completada!`, '🥘');
+      } else {
+        fb.className = 'text-xs font-bold text-red-700 mt-1.5';
+        fb.textContent = `❌ Inténtalo de nuevo. Respuesta correcta: ${rec.challenge.options[rec.challenge.correct]}`;
+      }
+    }
+
+    function renderRecipe() {
+      const viewer = document.getElementById('recipe-viewer');
+      const r = recipesData[appState.currentRecipe];
+      if (!viewer || !r) return;
+
+      const plainSteps = r.steps.map((s, i) => `Paso ${i + 1}: ${s.replace(/<[^>]*>/g, '')}`).join(' ');
+
+      viewer.innerHTML = `
+        <div class="bg-papel rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-stone-200 pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                <span class="bg-terracota text-white px-3 py-1 rounded-full">📍 ${r.region}</span>
+                <span class="bg-stone-200 text-marino px-3 py-1 rounded-full">⏱️ ${r.time}</span>
+                <span class="bg-amber-100 text-marino px-3 py-1 rounded-full">👨‍🍳 Dificultad: ${r.difficulty}</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-marino mt-2">${r.title}</h3>
+              <p class="lang-it text-xs text-slate-600 mt-1">${r.vocabIt}</p>
+            </div>
+            <button type="button" onclick="speakText('${plainSteps.replace(/"/g, '').replace(/'/g, "\\'")}')" class="bg-marino hover:bg-marinoLight text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+              🔊 Escuchar Preparación
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-stone-200 space-y-3">
+              <h4 class="text-sm font-extrabold text-terracota uppercase">🛒 Ingredientes</h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                ${r.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="lg:col-span-8 space-y-3">
+              <h4 class="text-sm font-extrabold text-marino uppercase">🔥 Preparación Paso a Paso</h4>
+              ${r.steps.map((step, i) => `
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-terracota text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                  <p class="text-xs sm:text-sm text-slate-800 leading-relaxed flex-1">${step}</p>
+                  <button type="button" onclick="speakText('${step.replace(/<[^>]*>/g, '').replace(/"/g, '').replace(/'/g, "\\'")}')" class="text-xs bg-stone-100 hover:bg-amber-100 px-2 py-1 rounded-lg font-bold text-marino shrink-0">🔊</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-amber-50/90 p-5 rounded-2xl border border-amber-200 space-y-3">
+            <h4 class="text-sm font-extrabold text-marino">🎯 Reto Culinario: ${r.challenge.q}</h4>
+            <div class="flex flex-wrap gap-4">
+              ${r.challenge.options.map((opt, oIdx) => `
+                <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-800 cursor-pointer bg-white px-3.5 py-2 rounded-xl border border-stone-200">
+                  <input type="radio" name="rec-chal-${appState.currentRecipe}" value="${oIdx}" class="accent-terracota" />
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+            <button type="button" onclick="checkRecipeChallenge(${appState.currentRecipe})" class="bg-terracota hover:bg-terracotaDark text-white font-extrabold px-4 py-2 rounded-xl text-xs shadow transition">
+              Comprobar Reto
+            </button>
+            <p id="rec-chal-fb-${appState.currentRecipe}" class="hidden"></p>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 6: CÓMIC ESTILO MANGA (GUION DE 8 VIÑETAS SIN SVG + GALERÍA)
+    // -------------------------------------------------------------------------
+    const MANGA_IMG_KEY = 'ele_imperativo_manga_imgs_v1';
+    const MANGA_DB_NAME = 'ele_imperativo_manga_db';
+    const MANGA_STORE_NAME = 'panels';
+    const EMBEDDED_MANGA_IMAGES = {};
+    let mangaImages = { ...EMBEDDED_MANGA_IMAGES };
+
+    function openMangaDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB no soportado'));
+          return;
+        }
+        const request = indexedDB.open(MANGA_DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(MANGA_STORE_NAME)) {
+            db.createObjectStore(MANGA_STORE_NAME);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function saveMangaPanelToDB(num, dataUrl) {
+      try {
+        const db = await openMangaDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(MANGA_STORE_NAME, 'readwrite');
+          tx.objectStore(MANGA_STORE_NAME).put(dataUrl, Number(num));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        console.warn('Fallback a localStorage para viñeta', num, e);
+        try {
+          localStorage.setItem(MANGA_IMG_KEY, JSON.stringify(mangaImages));
+        } catch (lsErr) {
+          showToast('No se pudo guardar en disco; mantén la pestaña abierta o usa «Guardar HTML con cómic».', '⚠️');
+        }
+      }
+    }
+
+    async function loadMangaImages() {
+      mangaImages = { ...EMBEDDED_MANGA_IMAGES };
+
+      try {
+        const legacyRaw = localStorage.getItem(MANGA_IMG_KEY);
+        if (legacyRaw) {
+          const legacyParsed = JSON.parse(legacyRaw);
+          for (const [k, v] of Object.entries(legacyParsed)) {
+            if (v) {
+              mangaImages[Number(k)] = v;
+              await saveMangaPanelToDB(Number(k), v);
+            }
+          }
+          localStorage.removeItem(MANGA_IMG_KEY);
+        }
+      } catch (e) {
+        console.warn('Error migrando localStorage:', e);
+      }
+
+      try {
+        const db = await openMangaDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(MANGA_STORE_NAME, 'readonly');
+          const store = tx.objectStore(MANGA_STORE_NAME);
+          const req = store.openCursor();
+          req.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              mangaImages[Number(cursor.key)] = cursor.value;
+              cursor.continue();
+            } else {
+              resolve();
+            }
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        console.warn('No se pudo leer IndexedDB:', e);
+      }
+    }
+
+    function optimizeComicImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(reader.error);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => resolve(e.target.result);
+          img.onload = () => {
+            const MAX_W = 1400;
+            if (img.width <= MAX_W) {
+              resolve(e.target.result);
+              return;
+            }
+            const scale = MAX_W / img.width;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.88));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const mangaPanels = [
+      {
+        num: 1,
+        title: 'Viñeta 1: Imperativos irregulares (tú)',
+        sfx: '¡A COCINAR!',
+        lines: [
+          { speaker: 'Carmen', text: '«¡Luca, <span class="imp-aff">ven</span> aquí! ¡<span class="imp-aff">Pon</span> la sartén y <span class="imp-aff">haz</span> la tortilla!»', it: '«Luca, vieni qui! Metti la padella e fai la tortilla!»' },
+          { speaker: 'Luca', text: '«¡Vale, empiezo ahora!»', it: '«Va bene, comincio adesso!»' }
+        ],
+        senseiIt: '🇮🇹 I verbi <em>venir</em> (<strong>ven</strong>), <em>poner</em> (<strong>pon</strong>) e <em>hacer</em> (<strong>haz</strong>) hanno forme irregolari monosillabiche alla 2ª persona singolare (<em>tú</em>), diverse dall\'italiano (<em>vieni, metti, fai</em>).'
+      },
+      {
+        num: 2,
+        title: 'Viñeta 2: La trampa del imperativo negativo (tú)',
+        sfx: '¡ALTO!',
+        lines: [
+          { speaker: 'Carmen', text: '«¡<span class="imp-aff">Para</span>! ¡<span class="imp-neg">No pongas</span> agua en el aceite caliente!»', it: '«Fermati! Non mettere acqua nell\'olio bollente!»' },
+          { speaker: 'Luca', text: '«¡Perdón! En italiano decimos "non mettere"...»', it: '«Scusa! In italiano diciamo "non mettere"...»' }
+        ],
+        senseiIt: '🇮🇹 <strong>Errore tipico di interferenza!</strong> In spagnolo l\'imperativo negativo per <em>tú</em> <strong>non usa mai l\'infinito</strong> (<s><em>no poner</em></s>), bensì il <strong>congiuntivo presente</strong> (<strong>no pongas</strong>).'
+      },
+      {
+        num: 3,
+        title: 'Viñeta 3: Pronombres enclíticos vs. proclíticos',
+        sfx: '¡CHOP-CHOP!',
+        lines: [
+          { speaker: 'Carmen', text: '«¡<span class="imp-aff">Pela</span> las patatas y <span class="imp-aff">córtalas</span> finas! ¡<span class="imp-neg">No las frías</span> todavía!»', it: '«Sbuccia le patate e tagliale sottili! Non friggerle ancora!»' },
+          { speaker: 'Luca', text: '«¡Entendido! ¡No las frío aún!»', it: '«Capito! Non le friggo ancora!»' }
+        ],
+        senseiIt: '🇮🇹 Nell\'imperativo affermativo i pronomi si uniscono alla fine del verbo formando una sola parola con accento grafico (<strong>córtalas</strong>); nell\'imperativo negativo vanno <strong>sempre prima del verbo</strong> e separati (<strong>no las frías</strong>).'
+      },
+      {
+        num: 4,
+        title: 'Viñeta 4: Consolidación y disfrute (tú)',
+        sfx: '¡QUÉ RICA!',
+        lines: [
+          { speaker: 'Carmen', text: '«¡<span class="imp-aff">Sírvela</span> caliente y <span class="imp-aff">pruébala</span>! ¡<span class="imp-neg">No olvides</span> el pan!»', it: '«Servila calda e assaggiala! Non dimenticare il pane!»' },
+          { speaker: 'Luca', text: '«¡Qué buena! ¡Viva el imperativo!»', it: '«Che buone! Viva l\'imperativo!»' }
+        ],
+        senseiIt: '🇮🇹 Con i pronomi enclitici su forme bisillabiche o polisillabiche (<em>sirve + la → <strong>sírvela</strong></em>, <em>prueba + la → <strong>pruébala</strong></em>) è obbligatorio l\'accento grafico perché diventano parole sdrucciole (<em>esdrújulas</em>).'
+      },
+      {
+        num: 5,
+        title: 'Viñeta 5: Trato formal de cortesía (usted)',
+        sfx: '¡BIENVENIDO!',
+        lines: [
+          { speaker: 'Carmen', text: '«¡<span class="imp-aff">Pase</span> usted, señor! ¡<span class="imp-aff">Siéntese</span> aquí y <span class="imp-neg">no se preocupe</span> por nada!»', it: '«Entri pure, signore! Si sieda qui e non si preoccupi di nulla!»' },
+          { speaker: 'Cliente', text: '«¡Muchas gracias, joven!»', it: '«Molte grazie, giovanotto!»' }
+        ],
+        senseiIt: '🇮🇹 Per il trattamento formale (<em>usted</em>), lo spagnolo usa sempre il <strong>congiuntivo presente</strong> (<strong>pase</strong>, <strong>siéntese</strong>). Nell\'affermativo il pronome si unisce alla fine con accento (<strong>siéntese</strong>); nel negativo va prima (<strong>no se preocupe</strong>).'
+      },
+      {
+        num: 6,
+        title: 'Viñeta 6: Imperativo plural afirmativo (vosotros)',
+        sfx: '¡A COMER!',
+        lines: [
+          { speaker: 'Luca', text: '«¡Chicos, <span class="imp-aff">probad</span> la tortilla y <span class="imp-aff">comed</span> las tapas calientes!»', it: '«Ragazzi, assaggiate la tortilla e mangiate le tapas calde!»' },
+          { speaker: 'Amigos', text: '«¡Qué buena pinta! ¡Gracias, Luca!»', it: '«Che bell\'aspetto! Grazie, Luca!»' }
+        ],
+        senseiIt: '🇮🇹 L\'imperativo affermativo di <em>vosotros</em> termina <strong>sempre in -d</strong> (basta sostituire la <em>-r</em> dell\'infinito con <em>-d</em>: <em>probar → <strong>probad</strong></em>, <em>comer → <strong>comed</strong></em>).'
+      },
+      {
+        num: 7,
+        title: 'Viñeta 7: Imperativo plural negativo (vosotros)',
+        sfx: '¡QUEMA!',
+        lines: [
+          { speaker: 'Luca', text: '«¡Cuidado! ¡<span class="imp-neg">No toquéis</span> el plato, quema mucho!»', it: '«Attenzione! Non toccate il piatto, scotta tantissimo!»' },
+          { speaker: 'Carmen', text: '«¡Bravo, Luca! ¡Qué bien usas el subjuntivo!»', it: '«Bravo, Luca! Come usi bene il congiuntivo!»' }
+        ],
+        senseiIt: '🇮🇹 Attenzione! Nell\'imperativo negativo di <em>vosotros</em> <strong>non si usa la desinenza -d</strong>, ma il <strong>congiuntivo presente</strong> (<em>tocar → <strong>no toquéis</strong></em>, con cambio ortografico <em>c → qu</em>).'
+      },
+      {
+        num: 8,
+        title: 'Viñeta 8: Brindis final con imperativos (vosotros)',
+        sfx: '¡SALUD!',
+        lines: [
+          { speaker: 'Carmen', text: '«¡<span class="imp-aff">Disfrutad</span> de Madrid y <span class="imp-aff">volved</span> pronto!»', it: '«Godetevi Madrid e tornate presto!»' },
+          { speaker: 'Luca', text: '«¡<span class="imp-aff">Venid</span> a España y <span class="imp-aff">hablad</span> español sin miedo!»', it: '«Venite in Spagna e parlate spagnolo senza paura!»' }
+        ],
+        senseiIt: '🇮🇹 Chiusura perfetta: tutti i verbi (<strong>disfrutad</strong>, <strong>volved</strong>, <strong>venid</strong>, <strong>hablad</strong>) seguono la regola regolare del <em>vosotros</em> affermativo (-r → -d), persino l\'irregolare <em>venir → <strong>venid</strong></em> (mai <s><em>venite</em></s>!).'
+      }
+    ];
+
+    async function handleSingleMangaUpload(event, num) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await optimizeComicImage(file);
+        mangaImages[num] = dataUrl;
+        await saveMangaPanelToDB(num, dataUrl);
+        renderManga();
+        showToast(`Viñeta #${num} guardada correctamente.`, '🖼️');
+      } catch (e) {
+        showToast(`Error al cargar la Viñeta #${num}.`, '❌');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    async function handleBulkMangaUpload(event) {
+      const files = Array.from(event.target.files || [])
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+        .slice(0, 8);
+      if (files.length === 0) return;
+
+      const emptySlots = [1, 2, 3, 4, 5, 6, 7, 8].filter(n => !mangaImages[n]);
+      const targetSlots = (files.length <= emptySlots.length)
+        ? emptySlots.slice(0, files.length)
+        : [1, 2, 3, 4, 5, 6, 7, 8].slice(0, files.length);
+
+      let savedCount = 0;
+      for (let i = 0; i < files.length; i++) {
+        const slot = targetSlots[i];
+        try {
+          const dataUrl = await optimizeComicImage(files[i]);
+          mangaImages[slot] = dataUrl;
+          await saveMangaPanelToDB(slot, dataUrl);
+          savedCount++;
+        } catch (e) {
+          console.warn('Error en archivo', files[i].name, e);
+        }
+      }
+
+      event.target.value = '';
+      renderManga();
+      showToast(`${savedCount} viñetas guardadas (casillas ${targetSlots.join(', ')}).`, '🖼️');
+    }
+
+    async function clearMangaImages() {
+      mangaImages = {};
+      localStorage.removeItem(MANGA_IMG_KEY);
+      try {
+        const db = await openMangaDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(MANGA_STORE_NAME, 'readwrite');
+          tx.objectStore(MANGA_STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        console.warn('Error limpiando IndexedDB:', e);
+      }
+      renderManga();
+      showToast('Imágenes del cómic eliminadas.', '🗑️');
+    }
+
+    function downloadStandaloneHtmlWithManga() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        ['trainer-container', 'glossary-grid', 'dialogue-viewer', 'crossword-viewer', 'recipe-viewer', 'manga-grid', 'teacher-answer-key'].forEach(id => {
+          const el = clone.querySelector(`#${id}`);
+          if (el) el.innerHTML = '';
+        });
+
+        const serializedImgs = JSON.stringify(mangaImages);
+        let exportedHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        exportedHtml = exportedHtml.replace(
+          /const EMBEDDED_MANGA_IMAGES = \{[\s\S]*?\};/,
+          () => `const EMBEDDED_MANGA_IMAGES = ${serializedImgs};`
+        );
+
+        const blob = new Blob([exportedHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'domina_imperativo_ele_con_comic.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Archivo HTML descargado con todas tus viñetas incrustadas.', '💾');
+      } catch (e) {
+        console.error(e);
+        showToast('No se pudo exportar el archivo HTML.', '❌');
+      }
+    }
+
+    function renderManga() {
+      const grid = document.getElementById('manga-grid');
+      if (!grid) return;
+      grid.innerHTML = mangaPanels.map(p => {
+        const imgSrc = mangaImages[p.num];
+        const plainDialogue = p.lines.map(l => `${l.speaker}: ${l.text.replace(/<[^>]*>/g, '')}`).join(' ');
+
+        return `
+        <article class="manga-panel rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="bg-black text-white px-4 py-2.5 flex items-center justify-between gap-2">
+              <span class="font-manga tracking-wider text-base sm:text-lg text-amber-300">#${p.num} • ${p.title}</span>
+              <span class="bg-white text-black font-manga px-2.5 py-0.5 rounded text-xs sm:text-sm transform -rotate-2 shrink-0">${p.sfx}</span>
+            </div>
+
+            <div class="relative aspect-[4/3] w-full bg-stone-100 border-b-2 border-black overflow-hidden group">
+              ${imgSrc ? `
+                <img src="${imgSrc}" alt="Viñeta ${p.num}: ${p.title}" class="w-full h-full object-cover" />
+                <label class="cursor-pointer absolute bottom-3 right-3 bg-black/80 hover:bg-terracota text-white text-xs font-bold px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition shadow-lg">
+                  🔄 Cambiar imagen
+                  <input type="file" accept="image/*" onchange="handleSingleMangaUpload(event, ${p.num})" class="hidden" />
+                </label>
+              ` : `
+                <label class="cursor-pointer w-full h-full flex flex-col items-center justify-center p-6 text-center hover:bg-amber-50/80 transition">
+                  <div class="w-12 h-12 rounded-2xl bg-marino/10 text-marino flex items-center justify-center text-2xl mb-2">
+                    🖼️
+                  </div>
+                  <span class="text-xs sm:text-sm font-extrabold text-marino">Haz clic para insertar la Viñeta #${p.num} (Nano Banana)</span>
+                  <span class="text-[11px] text-slate-500 mt-1">Formato panorámico 4:3 • JPG / PNG / WebP</span>
+                  <input type="file" accept="image/*" onchange="handleSingleMangaUpload(event, ${p.num})" class="hidden" />
+                </label>
+              `}
+            </div>
+
+            <div class="p-4 manga-screentone space-y-2.5">
+              ${p.lines.map(line => `
+                <div class="bg-white border-2 border-black rounded-2xl p-3 shadow-[3px_3px_0px_#000]">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="font-comic font-bold text-sm sm:text-base text-slate-900 leading-snug">
+                      <span class="text-terracota uppercase font-black text-xs mr-1">${line.speaker}:</span>
+                      ${line.text}
+                    </p>
+                    <button type="button" onclick="speakText('${line.text.replace(/<[^>]*>/g, '').replace(/"/g, '').replace(/'/g, "\\'")}')" class="shrink-0 bg-black text-white hover:bg-terracota px-2.5 py-1 rounded-lg text-xs font-bold transition" title="Escuchar bocadillo">
+                      🔊
+                    </button>
+                  </div>
+                  <p class="lang-it text-xs text-slate-500 italic mt-1">🇮🇹 ${line.it}</p>
+                </div>
+              `).join('')}
+
+              <div class="flex justify-end pt-1">
+                <button type="button" onclick="speakText('${plainDialogue.replace(/"/g, '').replace(/'/g, "\\'")}')" class="bg-black text-white hover:bg-terracota px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                  🔊 Escuchar viñeta completa
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <details class="bg-amber-50 border-t-2 border-black px-4 py-3 text-xs" open>
+            <summary class="font-extrabold text-marino cursor-pointer select-none">
+              🥋 Nota Gramatical (Spiegazione in Italiano)
+            </summary>
+            <p class="mt-1.5 text-slate-700 leading-relaxed">${p.senseiIt}</p>
+          </details>
+        </article>
+      `}).join('');
+    }
+
+    function playFullManga() {
+      const story = mangaPanels.map(p => p.lines.map(l => l.text.replace(/<[^>]*>/g, '')).join(' ')).join(' ');
+      speakText(story);
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 7: GUÍA DEL PROFESOR (CONTRASEÑA: brina123)
+    // -------------------------------------------------------------------------
+    function togglePassVisibility() {
+      const inp = document.getElementById('teacher-pass');
+      if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function unlockTeacherGuide(e) {
+      e.preventDefault();
+      const val = document.getElementById('teacher-pass').value.trim();
+      const err = document.getElementById('teacher-error');
+
+      if (val === 'brina123') {
+        err.classList.add('hidden');
+        appState.teacherUnlocked = true;
+        saveState();
+        applyTeacherLockState();
+        showToast('Guía del Profesor desbloqueada correctamente.', '🔓');
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function lockTeacherGuide() {
+      appState.teacherUnlocked = false;
+      const inp = document.getElementById('teacher-pass');
+      if (inp) inp.value = '';
+      saveState();
+      applyTeacherLockState();
+      showToast('Guía del Profesor bloqueada.', '🔒');
+    }
+
+    function applyTeacherLockState() {
+      const lockScreen = document.getElementById('teacher-lock-screen');
+      const content = document.getElementById('teacher-unlocked-content');
+      if (!lockScreen || !content) return;
+      if (appState.teacherUnlocked) {
+        lockScreen.classList.add('hidden');
+        content.classList.remove('hidden');
+        renderTeacherAnswerKey();
+      } else {
+        lockScreen.classList.remove('hidden');
+        content.classList.add('hidden');
+      }
+    }
+
+    function renderTeacherAnswerKey() {
+      const box = document.getElementById('teacher-answer-key');
+      if (!box) return;
+      const trainerSol = trainerItems.map(i => `#${i.id}: <strong>${i.displayAnswer}</strong>`).join(' • ');
+      const cwSol = crosswordsData.map(cw => `
+        <div class="p-3 bg-white rounded-xl border border-stone-200">
+          <div class="font-extrabold text-marino">${cw.title}</div>
+          <div class="text-slate-700 mt-1">${cw.words.map(w => `${w.num}${w.dir}: <strong>${w.word}</strong>`).join(' | ')}</div>
+        </div>
+      `).join('');
+
+      const diagSol = Object.values(dialoguesData).map(d => `
+        <div class="p-3 bg-white rounded-xl border border-stone-200">
+          <strong class="text-terracota">Diálogo ${d.level}:</strong> ${d.quiz.map((q, i) => `P${i + 1}: <em>${q.options[q.correct]}</em>`).join(' • ')}
+        </div>
+      `).join('');
+
+      const recSol = recipesData.map((r, i) => `
+        <li><strong>Receta ${i + 1} (${r.title}):</strong> ${r.challenge.options[r.challenge.correct]}</li>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="p-4 bg-stone-50 rounded-2xl border border-stone-200">
+          <h4 class="font-extrabold text-terracota mb-1">A. Solucionario Entrenador de Transformación (10 ítems)</h4>
+          <p class="leading-relaxed">${trainerSol}</p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-extrabold text-terracota">B. Solucionario de los 5 Crucigramas</h4>
+          ${cwSol}
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-extrabold text-terracota">C. Solucionario Diálogos A2–C2</h4>
+          ${diagSol}
+        </div>
+        <div class="p-4 bg-stone-50 rounded-2xl border border-stone-200">
+          <h4 class="font-extrabold text-terracota mb-1">D. Solucionario Retos de las 5 Recetas</h4>
+          <ul class="list-disc pl-5 space-y-1">${recSol}</ul>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // INICIALIZACIÓN DE LA APLICACIÓN
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('js-warning-banner')?.remove();
+      loadState();
+      await loadMangaImages();
+      renderTrainer();
+      renderGlossary();
+      renderDialogue();
+      renderCrossword();
+      renderRecipe();
+      renderManga();
+      applyTeacherLockState();
+      setLangMode(appState.langMode);
+      switchTab(appState.currentTab || 'reglas');
+      updateProgressUI();
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
