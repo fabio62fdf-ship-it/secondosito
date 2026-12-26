@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeons & Materials: La Cripta delle Proprietà Meccaniche</title>
+    <style>
+        /* =====================================================================
+           STILE DARK FANTASY MEDIEVALE (100% AUTOCONTENUTO / OFFLINE-READY)
+           ===================================================================== */
+        :root {
+            --bg-stone: #120f0d;
+            --bg-parchment: #1c1612;
+            --bg-card: #211a15;
+            --gold: #d4af37;
+            --gold-bright: #f3d778;
+            --bronze: #b87333;
+            --ruby: #9e2a2b;
+            --ruby-bright: #e05254;
+            --emerald: #2a9d8f;
+            --emerald-bright: #4fd1c5;
+            --arcane: #3a86ff;
+            --text-main: #f4ece1;
+            --text-muted: #b9aa97;
+            --border-dark: #3a2e25;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-stone);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 88%, rgba(158, 42, 43, 0.1) 0%, transparent 45%),
+                linear-gradient(180deg, #0d0a08 0%, #17120e 50%, #100c0a 100%);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-fantasy {
+            font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            letter-spacing: 0.03em;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Layout Containers */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(18, 15, 13, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+        }
+
+        .topbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .brand-emblem {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: radial-gradient(circle at 30% 30%, #3d2c14, #140f0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            line-height: 1.15;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .main-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 20px 16px 48px;
+        }
+
+        /* Pulsanti */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-dark);
+            background: #241c17;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            transform: translateY(-1px);
+            background: #2f241d;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #b88920 0%, #f0d06b 50%, #a57718 100%);
+            color: #16100a;
+            border: 1px solid #f7e199;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            background: linear-gradient(135deg, #c99929 0%, #fae087 50%, #b8851d 100%);
+            box-shadow: 0 6px 22px rgba(212, 175, 55, 0.48);
+        }
+
+        .btn-ruby {
+            background: linear-gradient(135deg, #7d1e1f, #a82d2f);
+            border: 1px solid #d96567;
+            color: #fff2f2;
+        }
+
+        .btn-arcane {
+            background: linear-gradient(135deg, #1d4d99, #2f6fd6);
+            border: 1px solid #75acff;
+            color: #eef5ff;
+        }
+
+        /* Hero Menu */
+        .hero {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--gold-bright);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+            color: var(--gold-bright);
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Toggle Wild Card */
+        .wc-toggle-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px auto 26px;
+            padding: 10px 18px;
+            max-width: 460px;
+            border-radius: 12px;
+            background: rgba(33, 26, 21, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            font-size: 0.88rem;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; inset: 0;
+            background: #3d3129; border-radius: 24px; transition: 0.25s;
+            border: 1px solid #635144;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px;
+            left: 2px; bottom: 2px; background: #e8dcc8; border-radius: 50%; transition: 0.25s;
+        }
+        input:checked + .slider { background: var(--emerald); border-color: var(--emerald-bright); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        /* Griglia Modalità */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .mode-card {
+            background: linear-gradient(160deg, #241c16, #16110d);
+            border: 2px solid #443529;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            cursor: pointer;
+            color: inherit;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .mode-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 16px rgba(212, 175, 55, 0.2);
+        }
+
+        .mode-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 1.4rem;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .mode-card h3 {
+            color: var(--gold-bright);
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .mode-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        .mode-cta {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* Panoramica Unità Didattiche */
+        .ud-overview {
+            background: rgba(28, 22, 18, 0.85);
+            border: 1px solid #443529;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .ud-overview h3 {
+            text-align: center;
+            color: var(--gold-bright);
+            margin-bottom: 16px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .ud-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 12px;
+        }
+
+        .ud-box {
+            background: rgba(18, 14, 11, 0.8);
+            border: 1px solid #3f3126;
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .ud-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .ud-1 { background: rgba(212, 175, 55, 0.18); color: #f3d778; border: 1px solid rgba(212, 175, 55, 0.45); }
+        .ud-2 { background: rgba(58, 134, 255, 0.18); color: #8ab8ff; border: 1px solid rgba(58, 134, 255, 0.45); }
+        .ud-3 { background: rgba(158, 42, 43, 0.22); color: #f59394; border: 1px solid rgba(224, 82, 84, 0.5); }
+        .ud-4 { background: rgba(42, 157, 143, 0.2); color: #6ee7d8; border: 1px solid rgba(42, 157, 143, 0.5); }
+
+        /* =====================================================================
+           HUD E ARENA DI GIOCO
+           ===================================================================== */
+        .hud-bar {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 16px;
+            align-items: center;
+            background: linear-gradient(180deg, #241c16, #18120e);
+            border: 2px solid #4a3a2d;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+        }
+
+        @media (max-width: 820px) {
+            .hud-bar { grid-template-columns: 1fr; }
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 12px;
+            background: #100c0a;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid #3c2f25;
+        }
+
+        .bar-fill {
+            height: 100%;
+            transition: width 0.35s ease;
+        }
+
+        .bar-hp { background: linear-gradient(90deg, #1f7a6f, #38c9b7); }
+        .bar-boss { background: linear-gradient(90deg, #871d1f, #e05254); }
+        .bar-wc { background: linear-gradient(90deg, #b88920, #fae087); }
+
+        .hud-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 0 14px;
+            border-left: 1px solid #3f3126;
+            border-right: 1px solid #3f3126;
+        }
+
+        @media (max-width: 820px) {
+            .hud-center { border-left: none; border-right: none; border-top: 1px solid #3f3126; border-bottom: 1px solid #3f3126; padding: 10px 0; }
+        }
+
+        .hud-stat { text-align: center; }
+        .hud-stat-label { font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em; }
+        .hud-stat-val { font-size: 1.05rem; font-weight: 800; color: var(--gold-bright); }
+
+        .arena-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .arena-grid { grid-template-columns: 1fr; }
+        }
+
+        /* =====================================================================
+           CARTA D&D ILLUSTRATA
+           ===================================================================== */
+        .dnd-card {
+            background: linear-gradient(165deg, #271f19 0%, #17120e 100%);
+            border: 3px solid var(--gold);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), 0 0 18px rgba(212, 175, 55, 0.2), inset 0 0 24px rgba(0, 0, 0, 0.65);
+            position: relative;
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .card-anim { animation: cardAppear 0.35s ease forwards; }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+            flex-wrap: wrap;
+        }
+
+        .card-title-group h2 {
+            font-size: 1.2rem;
+            color: var(--gold-bright);
+            line-height: 1.2;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .rarity-tag {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(184, 115, 51, 0.2);
+            border: 1px solid var(--bronze);
+            color: #f3c699;
+            font-weight: 700;
+        }
+
+        /* Cornice Illustrazione SVG */
+        .card-art-frame {
+            width: 100%;
+            height: 185px;
+            border-radius: 12px;
+            border: 2px solid #594533;
+            background: #100c09;
+            overflow: hidden;
+            margin-bottom: 14px;
+            box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.85), 0 4px 12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-art-frame svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Effetti attivi Wild Card sulla carta */
+        .active-buffs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .buff-pill {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(58, 134, 255, 0.2);
+            border: 1px solid var(--arcane);
+            color: #b7d3ff;
+        }
+
+        .buff-pill.danger {
+            background: rgba(158, 42, 43, 0.28);
+            border-color: var(--ruby-bright);
+            color: #ffc2c3;
+        }
+
+        .buff-pill.gold {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: var(--gold);
+            color: var(--gold-bright);
+        }
+
+        /* Box Domanda */
+        .question-box {
+            background: rgba(14, 11, 9, 0.72);
+            border: 1px solid #49392c;
+            border-radius: 12px;
+            padding: 15px 16px;
+            margin-bottom: 14px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: #fbf5eb;
+        }
+
+        /* Opzioni Risposta */
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 11px;
+            background: #231b15;
+            border: 1px solid #4d3c2e;
+            color: var(--text-main);
+            font-size: 0.94rem;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.18s ease;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            background: #30251c;
+            transform: translateX(4px);
+        }
+
+        .opt-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #140f0c;
+            border: 1px solid #6b543e;
+            color: var(--gold-bright);
+            font-weight: 800;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .opt-btn.correct {
+            background: rgba(26, 94, 85, 0.85) !important;
+            border-color: var(--emerald-bright) !important;
+            color: #e6fffb !important;
+        }
+
+        .opt-btn.wrong {
+            background: rgba(125, 29, 31, 0.85) !important;
+            border-color: var(--ruby-bright) !important;
+            color: #ffe5e5 !important;
+        }
+
+        .opt-btn.eliminated {
+            opacity: 0.25;
+            text-decoration: line-through;
+            pointer-events: none;
+        }
+
+        /* Spiegazione Post-Risposta */
+        .feedback-box {
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .feedback-ok {
+            background: rgba(23, 82, 74, 0.45);
+            border: 1px solid var(--emerald-bright);
+            color: #d9fff9;
+        }
+
+        .feedback-ko {
+            background: rgba(118, 28, 30, 0.45);
+            border: 1px solid var(--ruby-bright);
+            color: #ffe0e0;
+        }
+
+        .card-footer-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Pannello Laterale */
+        .side-panel {
+            background: linear-gradient(180deg, #211a14, #16110d);
+            border: 1px solid #46372a;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .combat-log {
+            max-height: 310px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.8rem;
+            padding-right: 4px;
+        }
+
+        .log-entry {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(14, 11, 9, 0.7);
+            border-left: 3px solid var(--gold);
+            color: #dfd3c3;
+        }
+        .log-entry.ok { border-left-color: var(--emerald-bright); }
+        .log-entry.ko { border-left-color: var(--ruby-bright); }
+        .log-entry.wc { border-left-color: var(--arcane); }
+
+        /* =====================================================================
+           MODALE REGOLAMENTO & OVERLAY WILD CARD D20
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(8, 6, 5, 0.86);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-parchment {
+            width: 100%;
+            max-width: 720px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: linear-gradient(170deg, #2a2119, #18130f);
+            border: 3px solid var(--gold);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 24px rgba(212, 175, 55, 0.25);
+        }
+
+        .modal-parchment h2 {
+            color: var(--gold-bright);
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+
+        .modal-parchment h3 {
+            color: #f3c699;
+            margin: 14px 0 6px;
+            font-size: 1.05rem;
+        }
+
+        .modal-parchment p, .modal-parchment li {
+            color: #e4d8c8;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .modal-parchment ul { padding-left: 20px; }
+
+        /* Animazione Dado d20 Wild Card */
+        @keyframes spinD20 {
+            0% { transform: rotate(0deg) scale(0.7); }
+            50% { transform: rotate(200deg) scale(1.15); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        .d20-spin { animation: spinD20 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Grimorio */
+        .grimoire-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .input-dark {
+            background: #1a1410;
+            border: 1px solid #4f3e30;
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .input-dark:focus { border-color: var(--gold); }
+
+        .grimoire-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 14px;
+        }
+
+        .grim-card {
+            background: #1d1712;
+            border: 1px solid #46372a;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .summary-box {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+            padding: 16px 0;
+            border-top: 1px solid #443529;
+            border-bottom: 1px solid #443529;
+        }
+
+        .ud-breakdown {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 520px) { .ud-breakdown { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIORE -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button class="brand" onclick="showScreen('menu')">
+                <div class="brand-emblem">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f3d778" stroke-width="1.8">
+                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" fill="rgba(212,175,55,0.22)"/>
+                        <polygon points="12 2 16 12 12 22 8 12 12 2" fill="rgba(243,215,120,0.25)"/>
+                        <line x1="3" y1="7" x2="21" y2="7"/>
+                        <line x1="3" y1="17" x2="21" y2="17"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title font-fantasy">DUNGEONS &amp; MATERIALS</div>
+                    <div class="brand-sub">La Cripta delle Proprietà Meccaniche • 100 Carte</div>
+                </div>
+            </button>
+            <div class="nav-actions">
+                <button class="btn" onclick="openRulesModal()">📜 Regolamento</button>
+                <button class="btn" onclick="showScreen('grimoire')">📖 Grimorio</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+
+        <!-- ===============================================================
+             SCHERMATA 1: MENU PRINCIPALE
+             =============================================================== -->
+        <section id="screen-menu">
+            <div class="hero">
+                <div class="hero-pill">Modulo 4SDM3 • 3° Anno Odontotecnica • 100 Carte Illustrate</div>
+                <h1 class="font-fantasy">La Cripta delle Proprietà Meccaniche</h1>
+                <p>
+                    Sfida i 3 Guardiani del Dungeon — il <strong>Golem di Gesso</strong>, la <strong>Chimera della Fatica</strong> e il <strong>Drago d'Acciaio</strong> — rispondendo a 100 prove tecniche tratte dalle 4 Unità Didattiche. Carica il dado <strong>d20</strong> per scatenare le <strong>Wild Card</strong>!
+                </p>
+
+                <div class="wc-toggle-bar">
+                    <span>🎲 <strong>Modalità Wild Card (d20):</strong></span>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-wildcard" checked onchange="gameState.wildCardEnabled = this.checked">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="wc-status-label" style="color: var(--emerald-bright); font-weight: 700;">ATTIVA</span>
+                </div>
+            </div>
+
+            <div class="modes-grid">
+                <button class="mode-card" onclick="startCampaign()">
+                    <div>
+                        <div class="mode-icon">⚔️</div>
+                        <h3 class="font-fantasy">Campagna nel Dungeon</h3>
+                        <p>20 carte casuali contro i 3 Boss in sequenza: Golem di Gesso, Chimera della Fatica e Drago d'Acciaio.</p>
+                    </div>
+                    <span class="mode-cta">Entra nel Dungeon →</span>
+                </button>
+
+                <button class="mode-card" onclick="startMarathon()">
+                    <div>
+                        <div class="mode-icon">🐉</div>
+                        <h3 class="font-fantasy">Maratona della Cripta</h3>
+                        <p>Affronta tutte le 100 carte uniche in ordine casuale per ottenere il titolo di Signore del Dungeon.</p>
+                    </div>
+                    <span class="mode-cta">Sfida tutte le 100 carte →</span>
+                </button>
+
+                <button class="mode-card" onclick="openUdSelector()">
+                    <div>
+                        <div class="mode-icon">🛡️</div>
+                        <h3 class="font-fantasy">Allenamento per U.D.</h3>
+                        <p>Scegli una o più Unità Didattiche (U.D. 1, 2, 3, 4) per allenarti sugli argomenti della verifica.</p>
+                    </div>
+                    <span class="mode-cta">Seleziona Unità →</span>
+                </button>
+
+                <button class="mode-card" onclick="showScreen('grimoire')">
+                    <div>
+                        <div class="mode-icon">📖</div>
+                        <h3 class="font-fantasy">Grimorio / Compendio</h3>
+                        <p>Archivio ricercabile e filtrabile di tutte le 100 domande con soluzioni e spiegazioni tecniche.</p>
+                    </div>
+                    <span class="mode-cta">Consulta il Grimorio →</span>
+                </button>
+            </div>
+
+            <div class="ud-overview">
+                <h3 class="font-fantasy">Le 4 Stanze del Dungeon (100 Domande Uniche)</h3>
+                <div class="ud-grid">
+                    <div class="ud-box">
+                        <span class="ud-badge ud-1">U.D. 1 • 24 Carte</span>
+                        <div style="font-weight:700; margin-bottom:4px;">Forze, Vincoli &amp; Deformazioni</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted);">Forze occlusali, vincoli, reazioni vincolari, tensioni interne, sollecitazioni semplici/composte, plasticità e fragilità.</div>
+                    </div>
+                    <div class="ud-box">
+                        <span class="ud-badge ud-2">U.D. 2 • 12 Carte</span>
+                        <div style="font-weight:700; margin-bottom:4px;">Classificazione, Prove &amp; Elasticità</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted);">Le 7 proprietà meccaniche, provini, prove convenzionali/simulate/reali, elasticità e Legge di Hooke.</div>
+                    </div>
+                    <div class="ud-box">
+                        <span class="ud-badge ud-3">U.D. 3 • 36 Carte</span>
+                        <div style="font-weight:700; margin-bottom:4px;">Sollecitazioni Statiche</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted);">Trazione (Rp, Fm, A, Modulo di Young, Tenacità), Compressione (gessi), Flessione (freccia e ponti) e Taglio (adesione).</div>
+                    </div>
+                    <div class="ud-box">
+                        <span class="ud-badge ud-4">U.D. 4 • 28 Carte</span>
+                        <div style="font-weight:700; margin-bottom:4px;">Durezza, Fatica, Usura &amp; Creep</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted);">Vickers (HV), Knoop (HK), resilienza, intagli endogeni/esogeni, fatica, usura adesiva/abrasiva e scorrimento viscoso.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             SCHERMATA 2: SELEZIONE UNITÀ DIDATTICHE
+             =============================================================== -->
+        <section id="screen-ud" class="hidden" style="max-width: 780px; margin: 0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <div>
+                    <h2 class="font-fantasy" style="color:var(--gold-bright);">Allenamento per Unità Didattica</h2>
+                    <p style="font-size:0.88rem; color:var(--text-muted);">Seleziona le stanze del dungeon da includere nel mazzo.</p>
+                </div>
+                <button class="btn" onclick="showScreen('menu')">← Menu</button>
+            </div>
+            <div id="ud-checkbox-list" style="display:grid; gap:12px; margin-bottom:18px;"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px; border-radius:12px; background:#1c1612; border:1px solid #443529;">
+                <div>Carte nel mazzo: <strong id="ud-selected-count" style="color:var(--gold-bright);">100</strong></div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn" onclick="setAllUds(true)">Tutte</button>
+                    <button class="btn" onclick="setAllUds(false)">Nessuna</button>
+                    <button id="btn-start-ud" class="btn btn-gold" onclick="startUdTraining()">Avvia Allenamento →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             SCHERMATA 3: ARENA DI GIOCO
+             =============================================================== -->
+        <section id="screen-arena" class="hidden">
+            <!-- HUD -->
+            <div class="hud-bar">
+                <div>
+                    <div class="stat-header">
+                        <span style="color:var(--emerald-bright);">🛡️ Eroe Odontotecnico</span>
+                        <span><span id="hud-hp">100</span> / <span id="hud-max-hp">100</span> PF</span>
+                    </div>
+                    <div class="bar-track"><div id="bar-hp" class="bar-fill bar-hp" style="width:100%"></div></div>
+                </div>
+
+                <div class="hud-center">
+                    <div class="hud-stat">
+                        <div class="hud-stat-label">Carta</div>
+                        <div class="hud-stat-val"><span id="hud-idx">1</span>/<span id="hud-tot">20</span></div>
+                    </div>
+                    <div class="hud-stat">
+                        <div class="hud-stat-label">XP</div>
+                        <div class="hud-stat-val" id="hud-xp">0</div>
+                    </div>
+                    <div class="hud-stat">
+                        <div class="hud-stat-label">Combo</div>
+                        <div class="hud-stat-val">x<span id="hud-combo">0</span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="stat-header">
+                        <span id="hud-boss-name" style="color:var(--ruby-bright);">👹 Golem di Gesso</span>
+                        <span><span id="hud-boss-hp">100</span> / <span id="hud-boss-max">100</span> PF</span>
+                    </div>
+                    <div class="bar-track"><div id="bar-boss" class="bar-fill bar-boss" style="width:100%"></div></div>
+                </div>
+            </div>
+
+            <div class="arena-grid">
+                <!-- CARTA PRINCIPALE -->
+                <div id="dnd-card" class="dnd-card">
+                    <div class="card-top">
+                        <div class="card-title-group">
+                            <h2 id="card-title" class="font-fantasy">Titolo Incontro</h2>
+                        </div>
+                        <div class="card-meta">
+                            <span id="card-ud-badge" class="ud-badge ud-1">U.D. 1</span>
+                            <span id="card-rarity" class="rarity-tag">Rara • CD 15</span>
+                        </div>
+                    </div>
+
+                    <!-- Illustrazione SVG -->
+                    <div id="card-art" class="card-art-frame"></div>
+
+                    <!-- Buff / Debuff attivi da Wild Card -->
+                    <div id="active-buffs" class="active-buffs hidden"></div>
+
+                    <!-- Domanda -->
+                    <div id="card-question" class="question-box"></div>
+
+                    <!-- Opzioni -->
+                    <div id="card-options" class="options-list"></div>
+
+                    <!-- Feedback post-risposta -->
+                    <div id="card-feedback" class="feedback-box hidden"></div>
+
+                    <!-- Azioni -->
+                    <div class="card-footer-actions">
+                        <button id="btn-skip-wc" class="btn btn-arcane hidden" onclick="useClassChangeSkip()">🔄 Usa Cambio di Classe (Salta)</button>
+                        <div style="font-size:0.78rem; color:var(--text-muted);" id="card-subtopic">Sotto-argomento</div>
+                        <button id="btn-next" class="btn btn-gold hidden" onclick="nextTurn()">Prossima Carta →</button>
+                    </div>
+                </div>
+
+                <!-- PANNELLO LATERALE -->
+                <aside class="side-panel">
+                    <div>
+                        <div class="stat-header" style="font-size:0.8rem;">
+                            <span style="color:var(--gold-bright);">🎲 Carica Wild Card (d20)</span>
+                            <span><span id="wc-charge-text">0</span> / 4</span>
+                        </div>
+                        <div class="bar-track"><div id="bar-wc" class="bar-fill bar-wc" style="width:0%"></div></div>
+                        <p style="font-size:0.74rem; color:var(--text-muted); margin-top:6px;">
+                            Ogni 4 risposte corrette consecutive (o 15% a sorpresa) scatta il tiro del dado d20!
+                        </p>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #3c2f25; padding-top:12px;">
+                        <span class="font-fantasy" style="color:var(--gold-bright); font-size:0.9rem;">📜 Registro di Battaglia</span>
+                        <button class="btn" style="padding:4px 10px; font-size:0.75rem;" onclick="showScreen('menu')">Ritirati</button>
+                    </div>
+                    <div id="combat-log" class="combat-log"></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             SCHERMATA 4: RIEPILOGO FINALE
+             =============================================================== -->
+        <section id="screen-summary" class="hidden">
+            <div class="dnd-card summary-box">
+                <div id="sum-icon" style="font-size:3rem; margin-bottom:8px;">🏆</div>
+                <h2 id="sum-title" class="font-fantasy" style="color:var(--gold-bright); font-size:1.8rem;">Vittoria nel Dungeon!</h2>
+                <p id="sum-rank" style="color:var(--emerald-bright); font-weight:700; margin-top:4px;">Grado: Signore del Dungeon Odontotecnico</p>
+
+                <div class="summary-stats">
+                    <div>
+                        <div class="hud-stat-label">Corrette</div>
+                        <div id="sum-ok" style="font-size:1.6rem; font-weight:800; color:var(--emerald-bright);">0</div>
+                    </div>
+                    <div>
+                        <div class="hud-stat-label">Errate</div>
+                        <div id="sum-ko" style="font-size:1.6rem; font-weight:800; color:var(--ruby-bright);">0</div>
+                    </div>
+                    <div>
+                        <div class="hud-stat-label">XP Totali</div>
+                        <div id="sum-xp" style="font-size:1.6rem; font-weight:800; color:var(--gold-bright);">0</div>
+                    </div>
+                </div>
+
+                <h3 class="font-fantasy" style="color:var(--gold-bright); font-size:0.95rem; margin-bottom:10px;">Rendimento per Unità Didattica</h3>
+                <div id="sum-ud-breakdown" class="ud-breakdown"></div>
+
+                <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+                    <button id="btn-retry-wrong" class="btn btn-ruby hidden" onclick="retryWrong()">⚔️ Rigioca Carte Sbagliate (<span id="sum-wrong-count">0</span>)</button>
+                    <button class="btn btn-gold" onclick="showScreen('menu')">Torna alla Locanda (Menu)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             SCHERMATA 5: GRIMORIO / COMPENDIO
+             =============================================================== -->
+        <section id="screen-grimoire" class="hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <div>
+                    <h2 class="font-fantasy" style="color:var(--gold-bright);">Grimorio delle 100 Proprietà Meccaniche</h2>
+                    <p style="font-size:0.86rem; color:var(--text-muted);">Cerca per termine (es. Hooke, Rp, freccia, Vickers, Knoop, intagli, creep) o filtra per Unità Didattica.</p>
+                </div>
+                <button class="btn" onclick="showScreen('menu')">← Menu</button>
+            </div>
+
+            <div class="grimoire-controls">
+                <input id="grim-search" class="input-dark" style="flex:1; min-width:220px;" type="text" placeholder="Cerca parola chiave..." oninput="renderGrimoire()">
+                <select id="grim-filter" class="input-dark" onchange="renderGrimoire()">
+                    <option value="ALL">Tutte le Unità (100)</option>
+                    <option value="1">U.D. 1 — Forze, Vincoli &amp; Deformazioni (24)</option>
+                    <option value="2">U.D. 2 — Classificazione, Prove &amp; Elasticità (12)</option>
+                    <option value="3">U.D. 3 — Sollecitazioni Statiche (36)</option>
+                    <option value="4">U.D. 4 — Durezza, Fatica, Usura &amp; Creep (28)</option>
+                </select>
+            </div>
+
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Carte trovate: <strong id="grim-count" style="color:var(--gold-bright);">100</strong></div>
+            <div id="grim-list" class="grimoire-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================
+         MODALE REGOLAMENTO
+         =================================================================== -->
+    <div id="modal-rules" class="modal-backdrop hidden" onclick="if(event.target===this) closeRulesModal()">
+        <div class="modal-parchment">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                <h2 class="font-fantasy">📜 Regolamento di Dungeons &amp; Materials</h2>
+                <button class="btn" onclick="closeRulesModal()">✕</button>
+            </div>
+            <p>Benvenuto nella <strong>Cripta delle Proprietà Meccaniche</strong>! Questo gioco di ruolo a carte trasforma il ripasso del Modulo 4 (U.D. 1, 2, 3 e 4) in una spedizione in stile <em>Dungeons &amp; Dragons</em>.</p>
+
+            <h3 class="font-fantasy">🎯 Obiettivo</h3>
+            <p>Sconfiggi i 3 Guardiani del Dungeon in sequenza nella <strong>Campagna</strong> (<em>Golem di Gesso → Chimera della Fatica → Drago d'Acciaio</em>) oppure affronta tutte le 100 carte nella <strong>Maratona della Cripta</strong>.</p>
+
+            <h3 class="font-fantasy">⚔️ Combattimento</h3>
+            <ul>
+                <li><strong>Risposta Corretta (Colpo Critico):</strong> infliggi danni al Boss, guadagni Punti Esperienza (XP), aumenti la Combo e carichi la barra <strong>Wild Card</strong>.</li>
+                <li><strong>Risposta Errata (Contrattacco):</strong> il Boss colpisce il tuo Eroe facendoti perdere Punti Vita (PF), la Combo si azzera e appare la spiegazione tecnica per imparare subito dall'errore.</li>
+            </ul>
+
+            <h3 class="font-fantasy">🎲 Modalità Wild Card (Tiro del Dado d20)</h3>
+            <p>Ogni <strong>4 risposte corrette consecutive</strong> (oppure con un 15% di probabilità a sorpresa all'inizio di un turno) si attiva il dado d20 che pesca una delle 6 Wild Card:</p>
+            <ul>
+                <li><strong>🛡️ Scudo del Paladino:</strong> elimina automaticamente 2 distrattori sbagliati dalla carta attuale.</li>
+                <li><strong>✨ Dado d20 Fortunato:</strong> raddoppia i danni al Boss e gli XP della prossima risposta corretta.</li>
+                <li><strong>🧪 Pozione Curativa:</strong> ripristina +15 PF (fino al massimo).</li>
+                <li><strong>⚠️ Trappola dell'Intaglio Endogeno:</strong> se sbagli questa domanda subisci danno doppio, ma se rispondi bene ottieni +50 XP bonus!</li>
+                <li><strong>💎 Armatura Elastica:</strong> assorbe completamente il danno del prossimo eventuale errore.</li>
+                <li><strong>🔄 Cambio di Classe:</strong> ti permette di saltare la domanda attuale e pescarne subito una nuova senza subire danni.</li>
+            </ul>
+
+            <div style="text-align:right; margin-top:16px;">
+                <button class="btn btn-gold" onclick="closeRulesModal()">Ho capito, all'avventura!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         OVERLAY WILD CARD D20
+         =================================================================== -->
+    <div id="modal-wc" class="modal-backdrop hidden">
+        <div class="modal-parchment" style="max-width:460px; text-align:center;">
+            <div class="hero-pill" style="margin-bottom:10px;">🎲 Evento Wild Card!</div>
+            <div id="wc-art-box" class="card-art-frame" style="height:150px; border-color:var(--gold);"></div>
+            <div id="wc-roll-num" class="font-fantasy" style="font-size:1.1rem; color:var(--gold-bright); margin-bottom:6px;">Tiro d20: 20!</div>
+            <h2 id="wc-name" class="font-fantasy" style="font-size:1.4rem; margin-bottom:8px;">Scudo del Paladino</h2>
+            <p id="wc-desc" style="margin-bottom:18px;">Descrizione effetto.</p>
+            <button class="btn btn-gold" onclick="closeWildCardModal()">Applica Effetto →</button>
+        </div>
+    </div>
+
+    <script>
+    // =========================================================================
+    // 13 ILLUSTRAZIONI SVG ARTISTICHE (12 TEMATICHE + 1 WILD CARD D20)
+    // =========================================================================
+    const ARTWORKS = {
+        forze_vincoli: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a1f16"/><stop offset="100%" stop-color="#110d0a"/></linearGradient>
+                <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3d778"/><stop offset="50%" stop-color="#b87333"/><stop offset="100%" stop-color="#6b3e14"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg1)"/>
+            <circle cx="85" cy="95" r="52" fill="none" stroke="url(#brass)" stroke-width="10" stroke-dasharray="14 8"/>
+            <circle cx="85" cy="95" r="24" fill="#1b140f" stroke="#d4af37" stroke-width="3"/>
+            <rect x="175" y="132" width="210" height="22" rx="4" fill="#3a2e25" stroke="#8c7157" stroke-width="2"/>
+            <polygon points="210,132 230,98 250,132" fill="url(#brass)" stroke="#f3d778" stroke-width="1.5"/>
+            <circle cx="230" cy="95" r="9" fill="#1c1612" stroke="#f3d778" stroke-width="3"/>
+            <rect x="330" y="55" width="26" height="77" fill="#4f3e30" stroke="#a68a6d" stroke-width="2"/>
+            <rect x="230" y="88" width="104" height="14" rx="3" fill="url(#brass)"/>
+            <path d="M280 28 L280 76 M270 64 L280 78 L290 64" stroke="#e05254" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <text x="295" y="46" fill="#f59394" font-family="Georgia" font-size="13" font-weight="bold">F</text>
+            <path d="M230 172 L230 142 M222 150 L230 140 L238 150" stroke="#4fd1c5" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+        sollecitazioni: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c1718"/><stop offset="100%" stop-color="#110c0b"/></linearGradient>
+                <linearGradient id="crys" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8ab8ff"/><stop offset="100%" stop-color="#1d4d99"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg2)"/>
+            <path d="M45 92 L75 92 L88 55 L108 130 L128 55 L148 130 L168 55 L182 92 L212 92" fill="none" stroke="#f3d778" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M28 92 L58 92 M38 82 L26 92 L38 102" stroke="#4fd1c5" stroke-width="3.5" fill="none"/>
+            <path d="M228 92 L198 92 M218 82 L230 92 L218 102" stroke="#4fd1c5" stroke-width="3.5" fill="none"/>
+            <polygon points="295,35 335,72 320,145 272,115" fill="url(#crys)" stroke="#d9ebff" stroke-width="2" opacity="0.9"/>
+            <polygon points="342,68 380,95 352,150 328,142" fill="url(#crys)" stroke="#d9ebff" stroke-width="2" opacity="0.85"/>
+            <path d="M332 62 L322 96 L338 118 L322 152" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+        </svg>`,
+
+        prove_hooke: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#152236"/><stop offset="100%" stop-color="#0d1118"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg3)"/>
+            <rect x="45" y="25" width="130" height="135" rx="8" fill="#1e293b" stroke="#8ab8ff" stroke-width="2"/>
+            <line x1="68" y1="140" x2="155" y2="140" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="68" y1="140" x2="68" y2="45" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="68" y1="140" x2="148" y2="55" stroke="#f3d778" stroke-width="4" stroke-linecap="round"/>
+            <text x="115" y="128" fill="#8ab8ff" font-family="Georgia" font-size="11">Hooke</text>
+            <rect x="220" y="30" width="150" height="18" rx="4" fill="#b87333" stroke="#f3d778"/>
+            <rect x="235" y="48" width="12" height="105" fill="#475569"/>
+            <rect x="343" y="48" width="12" height="105" fill="#475569"/>
+            <rect x="220" y="145" width="150" height="16" rx="4" fill="#b87333" stroke="#f3d778"/>
+            <rect x="288" y="64" width="14" height="66" rx="3" fill="#4fd1c5" stroke="#e6fffb"/>
+        </svg>`,
+
+        trazione: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c1515"/><stop offset="100%" stop-color="#120b0b"/></linearGradient>
+                <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg4)"/>
+            <rect x="35" y="55" width="58" height="75" rx="6" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="327" y="55" width="58" height="75" rx="6" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M93 66 L130 66 L142 82 L278 82 L290 66 L327 66 L327 119 L290 119 L278 103 L142 103 L130 119 L93 119 Z" fill="url(#steel)" stroke="#f8fafc" stroke-width="1.5"/>
+            <line x1="145" y1="125" x2="275" y2="125" stroke="#f3d778" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="198" y="146" fill="#f3d778" font-family="Georgia" font-size="14" font-weight="bold">L₀ / S₀</text>
+            <path d="M12 92 L32 92 M22 83 L10 92 L22 101" stroke="#e05254" stroke-width="3.5" fill="none"/>
+            <path d="M408 92 L388 92 M398 83 L410 92 L398 101" stroke="#e05254" stroke-width="3.5" fill="none"/>
+        </svg>`,
+
+        young_curva: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#281d12"/><stop offset="100%" stop-color="#110d0a"/></linearGradient>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(212,175,55,0.45)"/><stop offset="100%" stop-color="rgba(212,175,55,0.02)"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg5)"/>
+            <line x1="55" y1="155" x2="380" y2="155" stroke="#b9aa97" stroke-width="2"/>
+            <line x1="55" y1="155" x2="55" y2="25" stroke="#b9aa97" stroke-width="2"/>
+            <path d="M55 155 L145 55 Q215 35 315 58 L340 78 L340 155 Z" fill="url(#area)"/>
+            <path d="M55 155 L145 55 Q215 35 315 58 L340 78" fill="none" stroke="#f3d778" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="145" cy="55" r="5" fill="#4fd1c5"/>
+            <circle cx="240" cy="44" r="5" fill="#e05254"/>
+            <text x="152" y="50" fill="#4fd1c5" font-size="12" font-weight="bold">Rp</text>
+            <text x="242" y="34" fill="#f59394" font-size="12" font-weight="bold">Fm</text>
+            <text x="355" y="172" fill="#b9aa97" font-size="12">dL (ε)</text>
+            <text x="34" y="32" fill="#b9aa97" font-size="12">F</text>
+        </svg>`,
+
+        compressione: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#29211b"/><stop offset="100%" stop-color="#120e0b"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg6)"/>
+            <rect x="115" y="42" width="190" height="20" rx="4" fill="#64748b" stroke="#e2e8f0" stroke-width="2"/>
+            <rect x="115" y="138" width="190" height="20" rx="4" fill="#64748b" stroke="#e2e8f0" stroke-width="2"/>
+            <rect x="168" y="62" width="84" height="76" rx="6" fill="#e7dec8" stroke="#b9aa97" stroke-width="2"/>
+            <path d="M210 10 L210 38 M200 28 L210 40 L220 28" stroke="#e05254" stroke-width="4" fill="none"/>
+            <path d="M210 180 L210 160 M200 170 L210 158 L220 170" stroke="#e05254" stroke-width="4" fill="none"/>
+            <path d="M185 75 L205 98 L195 125" stroke="#7c2d12" stroke-width="2" fill="none"/>
+        </svg>`,
+
+        flessione: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1c192b"/><stop offset="100%" stop-color="#0f0c14"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg7)"/>
+            <polygon points="65,145 85,108 105,145" fill="#b87333" stroke="#f3d778" stroke-width="2"/>
+            <polygon points="315,145 335,108 355,145" fill="#b87333" stroke="#f3d778" stroke-width="2"/>
+            <path d="M68 96 Q210 135 352 96" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round"/>
+            <line x1="75" y1="96" x2="345" y2="96" stroke="#8ab8ff" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <path d="M210 22 L210 88 M198 74 L210 90 L222 74" stroke="#e05254" stroke-width="4" fill="none"/>
+            <text x="222" y="136" fill="#f3d778" font-family="Georgia" font-size="13" font-weight="bold">freccia (f)</text>
+        </svg>`,
+
+        taglio: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a2625"/><stop offset="100%" stop-color="#0d1312"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg8)"/>
+            <rect x="85" y="52" width="175" height="36" rx="5" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="160" y="96" width="175" height="36" rx="5" fill="#b87333" stroke="#f3d778" stroke-width="2"/>
+            <line x1="160" y1="92" x2="260" y2="92" stroke="#4fd1c5" stroke-width="5"/>
+            <path d="M275 70 L345 70 M332 60 L347 70 L332 80" stroke="#e05254" stroke-width="4" fill="none"/>
+            <path d="M145 114 L75 114 M88 104 L73 114 L88 124" stroke="#e05254" stroke-width="4" fill="none"/>
+        </svg>`,
+
+        durezza: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#13252c"/><stop offset="100%" stop-color="#0a1114"/></linearGradient>
+                <linearGradient id="diam" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg9)"/>
+            <rect x="40" y="118" width="340" height="44" rx="5" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+            <polygon points="155,30 265,30 210,124" fill="url(#diam)" stroke="#e0f2fe" stroke-width="2"/>
+            <line x1="210" y1="30" x2="210" y2="124" stroke="#ffffff" stroke-width="1.5" opacity="0.7"/>
+            <polygon points="188,124 210,136 232,124 210,118" fill="#0f172a" stroke="#f3d778" stroke-width="1.5"/>
+            <text x="275" y="88" fill="#f3d778" font-family="Georgia" font-size="14" font-weight="bold">136° HV / HK</text>
+        </svg>`,
+
+        resilienza: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c1914"/><stop offset="100%" stop-color="#120b09"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg10)"/>
+            <line x1="120" y1="15" x2="215" y2="115" stroke="#cbd5e1" stroke-width="4"/>
+            <circle cx="120" cy="15" r="7" fill="#f3d778"/>
+            <rect x="200" y="100" width="32" height="36" rx="4" fill="#b87333" stroke="#f3d778" stroke-width="2" transform="rotate(-40 216 118)"/>
+            <path d="M265 48 L315 62 L308 122 L265 152 L222 122 L215 62 Z" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M242 95 L268 108 L255 128" stroke="#f3d778" stroke-width="3" fill="none"/>
+            <circle cx="242" cy="95" r="14" fill="rgba(243,215,120,0.28)"/>
+        </svg>`,
+
+        fatica: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg11" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#26121a"/><stop offset="100%" stop-color="#0f090c"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg11)"/>
+            <rect x="55" y="68" width="310" height="48" rx="6" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+            <polygon points="195,68 210,90 225,68" fill="#12090c"/>
+            <path d="M210 90 L204 102 L216 112 L208 116" stroke="#f59394" stroke-width="3" fill="none"/>
+            <circle cx="210" cy="92" r="24" fill="rgba(224,82,84,0.28)"/>
+            <path d="M70 35 Q105 15 140 35 T210 35 T280 35 T350 35" fill="none" stroke="#f3d778" stroke-width="2.5"/>
+        </svg>`,
+
+        usura_creep: `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bg12" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d2417"/><stop offset="100%" stop-color="#0e120b"/></linearGradient>
+            </defs>
+            <rect width="420" height="185" fill="url(#bg12)"/>
+            <circle cx="120" cy="95" r="44" fill="none" stroke="#94a3b8" stroke-width="10" stroke-dasharray="12 7"/>
+            <circle cx="195" cy="95" r="32" fill="none" stroke="#b87333" stroke-width="8" stroke-dasharray="9 6"/>
+            <circle cx="162" cy="82" r="4" fill="#f3d778"/>
+            <circle cx="168" cy="108" r="3" fill="#f3d778"/>
+            <path d="M285 40 C285 40 345 40 345 78 C345 108 325 148 315 155 C305 148 285 108 285 78 Z" fill="#d4af37" opacity="0.85" stroke="#fae087" stroke-width="2"/>
+        </svg>`,
+
+        wildcard: `<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f3d778" stop-opacity="0.45"/><stop offset="100%" stop-color="#120f0d" stop-opacity="0"/></radialGradient>
+                <linearGradient id="d20g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fae087"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8c6211"/></linearGradient>
+            </defs>
+            <rect width="420" height="160" fill="#120f0d"/>
+            <circle cx="210" cy="80" r="76" fill="url(#glow)"/>
+            <g class="d20-spin" style="transform-origin:210px 80px;">
+                <polygon points="210,16 268,48 268,112 210,144 152,112 152,48" fill="url(#d20g)" stroke="#fff7d6" stroke-width="2.5"/>
+                <polygon points="210,16 250,80 210,144 170,80" fill="rgba(255,255,255,0.18)" stroke="#fff7d6" stroke-width="1.5"/>
+                <text x="210" y="88" text-anchor="middle" fill="#1b1206" font-family="Georgia" font-size="24" font-weight="bold">20</text>
+            </g>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 6 WILD CARD
+    // =========================================================================
+    const WILD_CARDS = [
+        { id: 'shield', name: '🛡️ Scudo del Paladino', desc: 'Elimina automaticamente 2 distrattori sbagliati dalla carta attuale!' },
+        { id: 'd20', name: '✨ Dado d20 Fortunato', desc: 'Raddoppia i danni al Boss e gli XP della prossima risposta corretta!' },
+        { id: 'potion', name: '🧪 Pozione Curativa', desc: 'Ripristina subito +15 Punti Vita (PF) al tuo Eroe!' },
+        { id: 'trap', name: '⚠️ Trappola dell\'Intaglio Endogeno', desc: 'Attenzione: se sbagli questa domanda subisci danno DOPPIO, ma se rispondi bene guadagni +50 XP bonus!' },
+        { id: 'armor', name: '💎 Armatura Elastica', desc: 'Crea uno scudo che assorbe completamente il danno del prossimo eventuale errore!' },
+        { id: 'skip', name: '🔄 Cambio di Classe', desc: 'Puoi saltare la domanda attuale e pescarne subito una nuova senza subire danni!' }
+    ];
+
+    const BOSSES = [
+        { name: '👹 Golem di Gesso', hp: 70 },
+        { name: '🦁 Chimera della Fatica', hp: 70 },
+        { name: '🐉 Drago d\'Acciaio', hp: 70 }
+    ];
+
+    // =========================================================================
+    // DATABASE COMPLETO: ESATTAMENTE 100 DOMANDE UNICHE (MODULO 4SDM3.PDF)
+    // U.D. 1 (24) | U.D. 2 (12) | U.D. 3 (36) | U.D. 4 (28)
+    // =========================================================================
+    const QUESTIONS = [
+        // ==================== U.D. 1 (24 DOMANDE) ====================
+        { id: 1, ud: 1, art: 'forze_vincoli', sub: 'Proprietà Meccaniche', t: 'Sigillo della Resistenza', q: 'Come vengono definite le proprietà meccaniche dei materiali nel modulo?', o: ['Le proprietà legate alla resistenza nel tempo degli oggetti costruiti con essi', 'Le proprietà chimiche che regolano l\'ossidazione superficiale in bocca', 'Le sole caratteristiche termiche legate al punto di fusione delle leghe', 'La capacità estetica di un materiale di riflettere la luce naturale'], a: 0, e: 'Le proprietà meccaniche sono le proprietà dei materiali legate alla resistenza nel tempo degli oggetti che con essi vengono costruiti.' },
+        { id: 2, ud: 1, art: 'forze_vincoli', sub: 'Definizione di Forza', t: 'Impeto del Guerriero', q: 'Qual è la definizione fisica corretta di forza?', o: ['Agente fisico capace di modificare quiete/moto di un corpo o produrne una deformazione se non si muove', 'Grandezza adimensionale che misura l\'allungamento percentuale dopo rottura', 'Energia termica accumulata in un corpo durante la fusione', 'Resistenza che la superficie di un corpo oppone alla penetrazione'], a: 0, e: 'La forza è l\'agente fisico capace di modificare lo stato di quiete o di moto di un corpo o di produrre una deformazione se il corpo non si muove.' },
+        { id: 3, ud: 1, art: 'forze_vincoli', sub: 'Forze in Odontotecnica', t: 'Morso del Drago', q: 'Quali tipi di forze agiscono tipicamente sui denti e sui restauri nella cavità orale?', o: ['Forze occlusali e forze masticatorie (oltre ad abrasione da spazzolini)', 'Esclusivamente forze di massa dovute al peso del restauro', 'Solo forze elettromagnetiche generate dal contatto tra metalli', 'Unicamente forze di torsione pura applicate in modo continuo'], a: 0, e: 'I materiali dentali sono soggetti a forze occlusali, forze masticatorie e abrasione (es. spazzolini).' },
+        { id: 4, ud: 1, art: 'forze_vincoli', sub: 'Resistenza dei Materiali', t: 'Architettura Protetica', q: 'Di cosa si occupa la "resistenza dei materiali" e cosa sono gli elementi strutturali in campo dentale?', o: ['Di resistenza e rigidità degli elementi strutturali, cioè protesi e restauri nel cavo orale', 'Della sola composizione chimica dei gessi e delle cere da modellazione', 'Delle sole proprietà ottiche delle ceramiche estetiche', 'Della biocompatibilità biologica degli impianti ossei'], a: 0, e: 'La resistenza dei materiali studia resistenza e rigidità degli elementi strutturali; in campo dentale sono le protesi e i vari restauri eseguiti nel cavo orale.' },
+        { id: 5, ud: 1, art: 'forze_vincoli', sub: 'Classificazione Forze', t: 'Pressione Esterna', q: 'Come si definiscono le "forze esterne" applicate su un corpo?', o: ['Tutte le forze applicate su un corpo ad opera di un altro corpo', 'Le sole forze di coesione che si oppongono all\'allontanamento delle particelle', 'Le reazioni interne generate dal reticolo cristallino durante il raffreddamento', 'Le forze che agiscono esclusivamente all\'interno di un vincolo rigido'], a: 0, e: 'Le forze esterne sono tutte le forze applicate su un corpo ad opera di un altro corpo.' },
+        { id: 6, ud: 1, art: 'forze_vincoli', sub: 'Forze Superficiali vs Massa', t: 'Peso del Golem', q: 'Qual è la differenza tra forze superficiali e forze di massa?', o: ['Le superficiali derivano dal contatto diretto tra corpi; le forze di massa agiscono sull\'intero volume (es. peso)', 'Le superficiali agiscono sull\'intero volume; le forze di massa solo sul punto di contatto', 'Le forze di massa agiscono solo sui liquidi; le superficiali solo sui gas', 'Non esiste alcuna differenza: entrambi i termini indicano la sola forza peso'], a: 0, e: 'Le forze superficiali sono dovute al contatto diretto con altri corpi; le forze di massa sono distribuite sull\'intero volume (es. il peso).' },
+        { id: 7, ud: 1, art: 'forze_vincoli', sub: 'Carichi e Sollecitazioni', t: 'Somma dei Carichi', q: 'Cosa si intende esattamente per "carichi esterni" e per "sollecitazioni"?', o: ['Carichi esterni: sommatoria di forze di massa e superficiali; sollecitazioni: insieme di carichi agenti sul corpo', 'Carichi esterni: sole reazioni vincolari; sollecitazioni: sole deformazioni plastiche', 'Carichi esterni: forze interne di coesione; sollecitazioni: rotture fragili', 'Carichi esterni: solo il peso del provino; sollecitazioni: solo carichi ciclici'], a: 0, e: 'I carichi esterni sono la sommatoria delle forze di massa e superficiali; le sollecitazioni sono l\'insieme dei carichi agenti sul corpo.' },
+        { id: 8, ud: 1, art: 'forze_vincoli', sub: 'Vincoli e Reazioni', t: 'Il Tavolo di Pietra', q: 'Cos\'è un vincolo e come agisce sul corpo vincolato?', o: ['Una struttura che impedisce totalmente o parzialmente il movimento, reagendo con reazioni vincolari', 'Un carico dinamico che accelera il corpo fino alla rottura', 'Una discontinuità geometrica che concentra le tensioni interne', 'Un dispositivo di misura che registra l\'allungamento del provino'], a: 0, e: 'Il vincolo impedisce totalmente o parzialmente il movimento di un corpo e agisce su di esso tramite reazioni vincolari (es. il tavolo sostiene il libro).' },
+        { id: 9, ud: 1, art: 'forze_vincoli', sub: 'Appoggio Semplice', t: 'Altare dell\'Appoggio', q: 'Quale caratteristica definisce il vincolo chiamato "appoggio semplice"?', o: ['È un piano rigido in grado di fornire solamente le reazioni ad esso perpendicolari', 'Impedisce al corpo qualsiasi movimento di traslazione e rotazione', 'Permette esclusivamente rotazioni attorno a una retta rigida', 'Permette il movimento in tutte le direzioni senza fornire alcuna reazione'], a: 0, e: 'L\'appoggio semplice è un piano rigido capace di fornire solamente reazioni ad esso perpendicolari.' },
+        { id: 10, ud: 1, art: 'forze_vincoli', sub: 'Cerniera', t: 'Cardine della Cripta', q: 'Quali movimenti consente il vincolo a "cerniera" secondo il modulo?', o: ['Permette al corpo solamente rotazioni attorno alla retta rigida e scorrimenti lungo la sua direzione', 'Impedisce ogni rotazione ma consente traslazioni libere in ogni piano', 'Fornisce solo reazioni perpendicolari a un piano senza rotazioni', 'Blocca totalmente il corpo impedendo qualunque movimento'], a: 0, e: 'La cerniera è costituita da una retta rigida che permette al corpo solamente rotazioni attorno ad essa e scorrimenti lungo la sua direzione.' },
+        { id: 11, ud: 1, art: 'forze_vincoli', sub: 'Incastro', t: 'Sigillo dell\'Incastro', q: 'Quale tipo di vincolo è in grado di impedire al corpo qualsiasi movimento?', o: ['L\'incastro', 'L\'appoggio semplice', 'La cerniera', 'Il carico di massa'], a: 0, e: 'L\'incastro è una qualsiasi struttura in grado di impedire al corpo qualsiasi movimento.' },
+        { id: 12, ud: 1, art: 'forze_vincoli', sub: 'Tensioni Interne', t: 'Forza di Coesione', q: 'Cosa sono le "tensioni interne" che si generano in un corpo sollecitato?', o: ['Forze interne tra le particelle (forza di coesione) atte ad opporsi ed equilibrare le forze esterne', 'Forze esterne applicate dalle morse della macchina universale', 'Deformazioni permanenti visibili solo dopo la rottura del materiale', 'Variazioni di temperatura provocate dallo scorrimento viscoso'], a: 0, e: 'Le tensioni interne sono le forze interne tra le particelle (forza di coesione) che si generano per opporsi ed equilibrare le forze esterne applicate.' },
+        { id: 13, ud: 1, art: 'sollecitazioni', sub: 'Trazione e Compressione', t: 'Due Forze Opposte', q: 'Quale effetto producono rispettivamente la trazione e la compressione su un corpo?', o: ['Trazione: allungamento del corpo; Compressione: accorciamento del corpo', 'Trazione: accorciamento del corpo; Compressione: allungamento del corpo', 'Trazione: torsione attorno all\'asse; Compressione: recisione tra due sezioni', 'Trazione: piegamento longitudinale; Compressione: scorrimento viscoso'], a: 0, e: 'La trazione provoca l\'allungamento del corpo, mentre la compressione ne provoca l\'accorciamento.' },
+        { id: 14, ud: 1, art: 'sollecitazioni', sub: 'Flessione', t: 'Arco Sotto Carico', q: 'Come agiscono i carichi in una sollecitazione di flessione?', o: ['Tendono a piegare il corpo lungo un piano passante per il suo asse longitudinale', 'Tendono a recidere il corpo per scorrimento di due sezioni contigue', 'Tendono a torcere il corpo attorno al suo asse longitudinale', 'Tendono esclusivamente ad allungare il corpo in modo uniforme'], a: 0, e: 'Nella flessione i carichi applicati tendono a piegare il corpo lungo un piano passante per il suo asse longitudinale.' },
+        { id: 15, ud: 1, art: 'sollecitazioni', sub: 'Taglio', t: 'Lama del Taglio', q: 'Quale meccanismo descrive la sollecitazione semplice di taglio?', o: ['I carichi tendono a recidere il corpo a causa dello scorrimento di due sezioni contigue', 'I carichi tendono a torcere il corpo attorno al proprio asse', 'I carichi accorciano il corpo comprimendolo uniformemente', 'I carichi piegano il corpo senza alcuno scorrimento tra le sezioni'], a: 0, e: 'Nel taglio i carichi tendono a recidere il corpo a causa dello scorrimento di due sezioni contigue.' },
+        { id: 16, ud: 1, art: 'sollecitazioni', sub: 'Torsione e Composte', t: 'Vortice Meccanico', q: 'Cosa distingue la torsione dalle sollecitazioni composte?', o: ['La torsione torce il corpo attorno all\'asse longitudinale; le composte uniscono più sollecitazioni semplici (es. flessotorsioni)', 'La torsione è sempre una sollecitazione composta; il taglio è sempre una flessotorsione', 'Le sollecitazioni composte agiscono solo sui materiali fragili; la torsione solo sui liquidi', 'La torsione accorcia il corpo; le composte annullano le tensioni interne'], a: 0, e: 'La torsione torce il corpo attorno al suo asse longitudinale; le sollecitazioni composte derivano da più sollecitazioni semplici agenti insieme (es. flessotorsioni).' },
+        { id: 17, ud: 1, art: 'sollecitazioni', sub: 'Modalità di Applicazione', t: 'Ritmo del Carico', q: 'Come si classificano le sollecitazioni in base alla modalità di applicazione dei carichi nel tempo?', o: ['Statiche (aumentano lentamente), dinamiche (valore max in tempi rapidi), cicliche/periodiche (si ripetono molte volte)', 'Statiche (istantanee), dinamiche (costanti), cicliche (applicate una sola volta)', 'Elastiche, plastiche e fragili', 'Superficiali, di massa e vincolari'], a: 0, e: 'Statiche: aumentano lentamente nel tempo; dinamiche: raggiungono il valore massimo in tempi rapidi; cicliche/periodiche: si ripetono un elevato numero di volte.' },
+        { id: 18, ud: 1, art: 'sollecitazioni', sub: 'Rigidità Perfetta', t: 'Mito dell\'Indeformabile', q: 'Quale affermazione sui corpi sottoposti a forza è corretta?', o: ['Nessun materiale è perfettamente rigido (indeformabile)', 'I metalli preziosi e le ceramiche sono perfettamente indeformabili', 'Solo le resine subiscono deformazioni se vincolate', 'Un corpo libero di muoversi subisce sempre deformazione plastica'], a: 0, e: 'Se un materiale soggetto a forza non è libero di muoversi può subire deformazioni: nessun materiale è perfettamente rigido (indeformabile).' },
+        { id: 19, ud: 1, art: 'sollecitazioni', sub: 'Elastiche vs Plastiche', t: 'Memoria della Forma', q: 'Cosa distingue le deformazioni elastiche da quelle plastiche?', o: ['Le elastiche sono reversibili (riprende la forma iniziale); le plastiche sono irreversibili', 'Le elastiche sono irreversibili; le plastiche sono reversibili', 'Le elastiche avvengono solo a caldo; le plastiche solo a freddo', 'Le elastiche portano subito a rottura; le plastiche mai'], a: 0, e: 'Le deformazioni elastiche sono reversibili (al cessare del carico il corpo torna alla forma iniziale), mentre le plastiche sono irreversibili.' },
+        { id: 20, ud: 1, art: 'sollecitazioni', sub: 'Ordine delle Deformazioni', t: 'Sentiero della Rottura', q: 'In quale ordine rigoroso tutti i materiali subiscono le deformazioni se sollecitati fino a rottura?', o: ['Elastica → plastica → eventuale rottura', 'Plastica → elastica → eventuale rottura', 'Rottura → plastica → elastica', 'Elastica → viscosa → elastica'], a: 0, e: 'Tutti i materiali subiscono le deformazioni nell\'ordine: elastica, poi plastica, poi eventuale rottura (con ampiezze diverse a seconda del materiale).' },
+        { id: 21, ud: 1, art: 'sollecitazioni', sub: 'Restauri Dentali', t: 'Regola del Protesista', q: 'Come dovrebbero comportarsi, salvo alcuni casi, i restauri dentali rispetto alle deformazioni?', o: ['Dovrebbero essere realizzati in modo da non subire alcuna delle deformazioni suddette (né elastiche eccessive né plastiche/rottura)', 'Dovrebbero subire sempre ampie deformazioni plastiche durante la masticazione', 'Dovrebbero avere fase elastica nulla come i materiali puramente plastici', 'Dovrebbero rompersi in modo fragile al primo carico occlusale'], a: 0, e: 'I restauri dentali dovrebbero essere realizzati, salvo alcuni casi, in modo tale da non subire deformazioni permanenti o dannose.' },
+        { id: 22, ud: 1, art: 'sollecitazioni', sub: 'Plasticità e Fragilità', t: 'Specchio di Cristallo', q: 'Come si definiscono rispettivamente la plasticità e la fragilità?', o: ['Plasticità: subire notevoli deformazioni plastiche prima di rompersi; Fragilità: rompersi senza apprezzabili deformazioni plastiche', 'Plasticità: rompersi senza deformarsi; Fragilità: deformarsi molto prima della rottura', 'Plasticità: tornare alla forma iniziale; Fragilità: resistere all\'urto', 'Plasticità: resistere alla penetrazione; Fragilità: scorrere sotto carico costante'], a: 0, e: 'La plasticità è la capacità di subire notevoli deformazioni plastiche prima di rompersi; la fragilità è giungere a rottura senza apprezzabili deformazioni plastiche.' },
+        { id: 23, ud: 1, art: 'sollecitazioni', sub: 'Materiali Plastici e Fragili', t: 'Metallo contro Ceramica', q: 'Secondo il modulo, come si classificano metalli, resine e ceramiche rispetto a plasticità e fragilità?', o: ['I metalli sono plastici, mentre le resine e le ceramiche sono fragili', 'Le ceramiche sono plastiche, mentre i metalli sono sempre fragili', 'Metalli e resine sono plastici; solo i gessi sono fragili', 'Tutti e tre i materiali sono perfettamente plastici'], a: 0, e: 'Il modulo indica esplicitamente: i metalli sono plastici mentre le resine e le ceramiche sono fragili.' },
+        { id: 24, ud: 1, art: 'sollecitazioni', sub: 'Frattura Duttile vs Fragile', t: 'Due Destini', q: 'Qual è la differenza tra frattura duttile e frattura fragile?', o: ['Duttile: avviene dopo un\'elevata deformazione plastica; Fragile: avviene senza aver subito deformazione plastica', 'Duttile: avviene solo per taglio; Fragile: avviene solo per torsione', 'Duttile: avviene senza deformazione; Fragile: avviene dopo grande allungamento', 'Duttile: è reversibile; Fragile: è irreversibile'], a: 0, e: 'La frattura duttile avviene dopo un\'elevata deformazione plastica; la frattura fragile avviene senza aver subito deformazione plastica.' },
+
+        // ==================== U.D. 2 (12 DOMANDE) ====================
+        { id: 25, ud: 2, art: 'prove_hooke', sub: 'Le 7 Proprietà Meccaniche', t: 'I Sette Sigilli', q: 'Quale delle seguenti NON fa parte delle 7 proprietà meccaniche elencate nell\'U.D. 2?', o: ['Conducibilità termica', 'Resistenza alle sollecitazioni statiche', 'Resistenza ad usura', 'Resistenza allo scorrimento viscoso'], a: 0, e: 'Le 7 proprietà meccaniche sono: elasticità, resistenza alle sollecitazioni statiche, durezza, resilienza, resistenza a fatica, resistenza ad usura e resistenza allo scorrimento viscoso.' },
+        { id: 26, ud: 2, art: 'prove_hooke', sub: 'Classificazione delle Prove', t: 'Prove del Laboratorio', q: 'Come vengono classificate le prove meccaniche in base al tipo di sollecitazione applicata?', o: ['Statiche, dinamiche, cicliche e di scorrimento', 'Termiche, ottiche, chimiche ed elettriche', 'Solo distruttive e micrografiche', 'Esclusivamente convenzionali e ad ultrasuoni'], a: 0, e: 'Le prove meccaniche si classificano in: statiche, dinamiche, cicliche e di scorrimento.' },
+        { id: 27, ud: 2, art: 'prove_hooke', sub: 'Prove di Scorrimento', t: 'Carico Costante', q: 'Qual è la caratteristica del carico nelle prove di scorrimento?', o: ['La sollecitazione è costante nel tempo', 'La sollecitazione varia ciclicamente migliaia di volte al minuto', 'La sollecitazione raggiunge il massimo in una frazione di secondo', 'La sollecitazione aumenta linearmente fino alla rottura immediata'], a: 0, e: 'Nelle prove di scorrimento la sollecitazione applicata è costante nel tempo.' },
+        { id: 28, ud: 2, art: 'prove_hooke', sub: 'Provino / Provetta', t: 'Il Campione Sacro', q: 'Come viene chiamata la porzione di materiale sulla quale vengono effettuate le prove meccaniche?', o: ['Provino o provetta', 'Vincolo o reazione', 'Intaglio o cricca', 'Connettore o pilastro'], a: 0, e: 'Le prove meccaniche sono effettuate su una porzione di materiale definita provino o provetta.' },
+        { id: 29, ud: 2, art: 'prove_hooke', sub: 'Prove Convenzionali', t: 'Valori Indipendenti', q: 'Qual è lo scopo delle "prove convenzionali"?', o: ['Determinare valori numerici utili per la scelta del materiale ma indipendenti dalle reali sollecitazioni d\'impiego', 'Testare il restauro direttamente nella bocca del paziente per 5 anni', 'Riprodurre esattamente la temperatura e la saliva della cavità orale', 'Sostituire le prove di laboratorio con sole stime visive'], a: 0, e: 'Le prove convenzionali determinano valori numerici utili per la scelta del materiale, ma indipendenti dalle reali sollecitazioni cui sarà sottoposto.' },
+        { id: 30, ud: 2, art: 'prove_hooke', sub: 'Prove Simulate', t: 'Arena Simulata', q: 'Cosa caratterizza le "prove simulate"?', o: ['La valutazione del materiale in condizioni prossime a quelle di impiego', 'La valutazione del materiale nelle condizioni reali di impiego clinico', 'La determinazione di costanti del tutto indipendenti dall\'impiego', 'L\'analisi chimica della sola superficie del provino'], a: 0, e: 'Le prove simulate valutano il materiale in condizioni prossime a quelle di impiego.' },
+        { id: 31, ud: 2, art: 'prove_hooke', sub: 'Prove Reali', t: 'Prova sul Campo', q: 'Come sono definite le "prove reali"?', o: ['Valutazione dei materiali nelle condizioni reali di impiego', 'Prove svolte esclusivamente su macchine universali a trazione', 'Prove effettuate solo su modelli in gesso sintetico', 'Prove numeriche teoriche senza utilizzo di provini'], a: 0, e: 'Le prove reali consistono nella valutazione dei materiali nelle condizioni reali di impiego.' },
+        { id: 32, ud: 2, art: 'prove_hooke', sub: 'Definizione di Elasticità', t: 'Ritorno Elastico', q: 'Qual è la definizione esatta di elasticità?', o: ['Proprietà di un materiale di deformarsi sotto sollecitazione e riprendere la forma iniziale alla cessazione della stessa', 'Capacità di un materiale di mantenere la forma deformata in modo permanente', 'Resistenza di un materiale all\'urto improvviso', 'Resistenza della superficie alla penetrazione di un diamante'], a: 0, e: 'L\'elasticità è la proprietà di subire deformazione sotto sollecitazione e riprendere la forma iniziale quando la sollecitazione cessa.' },
+        { id: 33, ud: 2, art: 'prove_hooke', sub: 'Universalità dell\'Elasticità', t: 'Prima Fase Comune', q: 'Quale importante regola ricorda il modulo riguardo all\'elasticità di tutti i materiali?', o: ['Tutti i corpi e quindi tutti i materiali inizialmente subiscono deformazione elastica', 'Solo gli elastomeri e le molle in acciaio possiedono una fase elastica', 'I materiali fragili saltano completamente la fase elastica', 'La deformazione elastica avviene solo dopo quella plastica'], a: 0, e: 'Occorre ricordare che tutti i corpi e quindi tutti i materiali inizialmente subiscono deformazione elastica.' },
+        { id: 34, ud: 2, art: 'prove_hooke', sub: 'Legge di Hooke', t: 'Legge del Saggio Hooke', q: 'Cosa afferma la Legge di Hooke, base sperimentale della teoria dell\'elasticità?', o: ['Nel campo delle deformazioni elastiche, le deformazioni subite sono proporzionali alla forza che le ha prodotte', 'Nel campo plastico, le deformazioni sono inversamente proporzionali alla forza applicata', 'La forza di rottura è sempre uguale al doppio del limite elastico', 'Il modulo di Young aumenta proporzionalmente alla temperatura'], a: 0, e: 'La Legge di Hooke afferma che nel campo delle deformazioni elastiche le deformazioni sono proporzionali alla forza che le ha prodotte.' },
+        { id: 35, ud: 2, art: 'prove_hooke', sub: 'Limiti Legge di Hooke', t: 'Eccezione di Hooke', q: 'La Legge di Hooke è sempre valida in tutto il campo delle deformazioni elastiche?', o: ['No, questa legge non è sempre seguita in tutto il campo delle deformazioni elastiche', 'Sì, vale rigorosamente fino al punto di rottura finale Fm', 'Sì, vale senza eccezioni sia in campo elastico sia in campo plastico', 'No, vale esclusivamente per i materiali ceramici fragili'], a: 0, e: 'Il modulo sottolinea che la Legge di Hooke non è sempre seguita in tutto il campo delle deformazioni elastiche (esiste un tratto elastico non proporzionale).' },
+        { id: 36, ud: 2, art: 'prove_hooke', sub: 'Scopo delle Prove', t: 'Numeri della Forgia', q: 'A cosa servono fondamentalmente le prove meccaniche sui materiali?', o: ['A determinare valori numerici per valutare le proprietà meccaniche', 'A eliminare i difetti interni dei provini prima della fusione', 'A rendere plastici i materiali fragili mediante compressione', 'A misurare il pH della saliva artificiale'], a: 0, e: 'La valutazione delle proprietà meccaniche avviene tramite prove che permettono di determinare valori numerici.' },
+
+        // ==================== U.D. 3 (36 DOMANDE) ====================
+        { id: 37, ud: 3, art: 'trazione', sub: 'Sollecitazioni Statiche', t: 'Le Cinque Prove Statiche', q: 'Quali prove rientrano nell\'elenco delle prove di resistenza alle sollecitazioni statiche?', o: ['Trazione, compressione, flessione, taglio e torsione statica', 'Vickers, Knoop, Charpy, usura e scorrimento viscoso', 'Solo trazione e compressione', 'Fatica ciclica, urto dinamico e creep'], a: 0, e: 'Le prove statiche sono: trazione, compressione, flessione, taglio e torsione statica (carichi che aumentano lentamente nel tempo).' },
+        { id: 38, ud: 3, art: 'trazione', sub: 'Prova di Trazione Statica', t: 'Natura Distruttiva', q: 'Su quali materiali si esegue la prova di trazione statica e su quali NON si esegue mai?', o: ['Su metalli e talvolta resine; MAI sui materiali fragili (es. ceramiche)', 'Esclusivamente su ceramiche e gessi; mai sui metalli', 'Solo su cere e paste termoplastiche', 'Su qualsiasi materiale senza alcuna distinzione'], a: 0, e: 'La prova di trazione statica è distruttiva e si esegue in particolare sui metalli e talvolta sulle resine, MAI sui materiali fragili come le ceramiche.' },
+        { id: 39, ud: 3, art: 'trazione', sub: 'Proprietà Tensili', t: 'Triade della Trazione', q: 'Quali tre proprietà vengono valutate tramite la prova di trazione statica?', o: ['Resistenza, deformabilità e rigidità (proprietà tensili)', 'Durezza, usura e conducibilità elettrica', 'Solo resilienza, fatica e scorrimento viscoso', 'Esclusivamente la resistenza all\'adesione tra strati'], a: 0, e: 'Le prove di trazione statica servono per valutare resistenza, deformabilità e rigidità (proprietà tensili).' },
+        { id: 40, ud: 3, art: 'trazione', sub: 'Macchine Universali', t: 'Macchina della Forgia', q: 'Perché le macchine usate per le prove di trazione sono definite "universali"?', o: ['Perché permettono di effettuare anche altre prove (es. compressione, taglio) e forniscono il grafico in automatico', 'Perché funzionano senza corrente elettrica in qualsiasi ambiente', 'Perché misurano contemporaneamente la durezza Knoop e la temperatura di fusione', 'Perché non richiedono l\'uso di provette standardizzate'], a: 0, e: 'Le macchine universali eseguono trazione e altre prove (compressione, taglio) e forniscono il grafico in automatico.' },
+        { id: 41, ud: 3, art: 'trazione', sub: 'Geometria della Provetta', t: 'Morse e Tratto Utile', q: 'Come è sagomata una provetta da trazione e cosa si intende per "tratto utile"?', o: ['Estremità più ampie per le morse/ganasce; parte centrale circolare a sezione costante S0 (tratto utile) di lunghezza L0', 'Estremità sottili a punta e parte centrale allargata a sezione variabile', 'Cilindro perfettamente piatto senza estremità di afferraggio', 'Blocco cubico con fori passanti al centro'], a: 0, e: 'Le provette hanno estremità ampie per morse/ganasce e una parte centrale circolare a sezione costante S0 (tratto utile) di lunghezza L0.' },
+        { id: 42, ud: 3, art: 'trazione', sub: 'Carico Unitario R', t: 'Formula del Carico Unitario', q: 'Come si calcola il carico unitario (R) e qual è l\'unità di misura riportata nel modulo?', o: ['R = F / S0 (N/m²)', 'R = F × S0 (N·m²)', 'R = dL / L0 (adimensionale)', 'R = S0 / F (m²/N)'], a: 0, e: 'Il carico unitario R si ottiene dividendo il carico totale F per la sezione trasversale iniziale S0: R = F/S0 (N/m²).' },
+        { id: 43, ud: 3, art: 'trazione', sub: 'Allungamento Unitario ε', t: 'Deformazione Epsilon', q: 'Qual è la formula e la natura dimensionale dell\'allungamento unitario (ε)?', o: ['ε = dL / L0, grandezza adimensionale', 'ε = L0 / dL, espresso in N/mm²', 'ε = F / L0, espresso in millimetri', 'ε = dL × S0, espresso in m³'], a: 0, e: 'L\'allungamento unitario epsilon è ε = dL/L0 ed è una grandezza adimensionale.' },
+        { id: 44, ud: 3, art: 'young_curva', sub: 'Diagramma F / dL', t: 'Assi del Diagramma', q: 'Nel diagramma carichi/allungamenti, cosa si riporta rispettivamente in ascisse e in ordinate?', o: ['Ascisse: allungamento dL; Ordinate: carico F', 'Ascisse: carico F; Ordinate: allungamento dL', 'Ascisse: tempo t; Ordinate: temperatura T', 'Ascisse: sezione S0; Ordinate: modulo E'], a: 0, e: 'Nel diagramma carichi/allungamenti si riporta dL nelle ascisse e F nelle ordinate.' },
+        { id: 45, ud: 3, art: 'young_curva', sub: 'Snervamento', t: 'Nota sullo Snervamento', q: 'Cosa precisa il modulo riguardo al fenomeno dello snervamento nei diagrammi di trazione?', o: ['Talvolta è presente, ma non è molto importante nel campo dentale', 'È l\'unico parametro utilizzato per progettare i ponti in ceramica', 'Avviene esclusivamente nei gessi durante la compressione', 'Indica il momento in cui il materiale diventa perfettamente elastico'], a: 0, e: 'Il modulo precisa che il fenomeno dello snervamento talvolta compare ma non è molto importante nel campo dentale.' },
+        { id: 46, ud: 3, art: 'young_curva', sub: 'Periodo di Proporzionalità', t: 'Il Tratto Rettilineo', q: 'Cosa rappresenta il primo tratto rettilineo del diagramma carichi/allungamenti?', o: ['Il comportamento elastico secondo la Legge di Hooke (periodo di proporzionalità)', 'Il campo delle deformazioni plastiche irreversibili', 'La zona di strizione subito prima della rottura', 'Lo scorrimento viscoso a temperatura costante'], a: 0, e: 'Il primo tratto rettilineo corrisponde al comportamento elastico secondo la Legge di Hooke (periodo di proporzionalità).' },
+        { id: 47, ud: 3, art: 'young_curva', sub: 'Limite di Proporzionalità', t: 'Confine di Hooke', q: 'Cosa succede appena si supera il carico al limite di proporzionalità continuando ad aumentare il carico?', o: ['Non vale più la Legge di Hooke, ma per un certo tratto la deformazione è ancora di natura elastica', 'Il provino si spezza istantaneamente senza alcuna deformazione', 'Il materiale torna a seguire la Legge di Hooke con pendenza doppia', 'Inizia immediatamente la fusione del metallo'], a: 0, e: 'Oltre il limite di proporzionalità non vale più la Legge di Hooke, ma per un certo tratto della curva la deformazione resta ancora elastica.' },
+        { id: 48, ud: 3, art: 'young_curva', sub: 'Limite di Elasticità', t: 'Soglia Elastica', q: 'Come si definisce il "carico al limite di elasticità"?', o: ['Il carico applicato fino a quando il materiale sottoposto a prova subisce deformazioni di natura elastica', 'Il carico massimo assoluto raggiunto prima della rottura', 'Il carico che produce un allungamento permanente del 10%', 'Il carico minimo per incidere la superficie con un diamante'], a: 0, e: 'Il carico al limite di elasticità è il carico massimo fino al quale il materiale subisce deformazioni di natura elastica.' },
+        { id: 49, ud: 3, art: 'young_curva', sub: 'Carico di Scostamento Fp', t: 'Lo 0,2% Decisivo', q: 'Cos\'è il carico di scostamento dalla proporzionalità (Fp)?', o: ['Il carico cui corrisponde un allungamento non proporzionale pari a una percentuale prescritta di L0 (usualmente 0,2%)', 'Il carico che causa la rottura finale del provino con allungamento del 20%', 'Il carico applicato nella prova di durezza Vickers pari a 9,81 N', 'Il carico che azzera il modulo di elasticità normale'], a: 0, e: 'Fp è il carico al quale corrisponde un allungamento non proporzionale pari allo 0,2% della lunghezza iniziale L0; è il più usato per i metalli dentali.' },
+        { id: 50, ud: 3, art: 'young_curva', sub: 'Carico Unitario Rp', t: 'Scudo dei Metalli Dentali', q: 'Come si calcola Rp e quale regola operativa vale per gli elementi strutturali dentali?', o: ['Rp = Fp / S0 (N/mm²); gli elementi strutturali dentali non devono essere sottoposti a carichi superiori a Rp', 'Rp = Fm / L0 (mm); i restauri devono lavorare sempre tra Rp e Fm', 'Rp = Fp × S0 (N); è trascurabile in campo odontotecnico', 'Rp = Fp / dL; si applica solo alle cere da modellazione'], a: 0, e: 'Rp = Fp/S0 (N/mm²) è il parametro chiave: gli elementi strutturali dentali non devono essere sottoposti a carichi al di sopra di Rp.' },
+        { id: 51, ud: 3, art: 'young_curva', sub: 'Carico di Rottura Fm', t: 'Picco della Curva', q: 'Come è definito il carico di rottura (Fm)?', o: ['Il carico più elevato che la provetta può sopportare nel corso della prova ed oltre il quale si rompe', 'Il carico al termine del tratto rettilineo elastico', 'Il carico necessario per piegare un gancio ortodontico senza romperlo', 'Il carico costante applicato in una prova di creep'], a: 0, e: 'Il carico di rottura Fm è il carico più elevato che la provetta può sopportare nel corso della prova, oltre il quale si rompe.' },
+        { id: 52, ud: 3, art: 'trazione', sub: 'Allungamento Dopo Rottura A', t: 'Formula della Plasticità', q: 'Qual è la formula dell\'allungamento dopo rottura (A) e quale proprietà permette di valutare?', o: ['A = 100 × (Lu - L0) / L0; permette di valutare la plasticità del materiale', 'A = (L0 - Lu) / S0; permette di valutare la fragilità', 'A = 100 × F / S0; permette di valutare la rigidità', 'A = Lu / L0; permette di valutare la durezza'], a: 0, e: 'A = 100*(Lu - L0)/L0 esprime in percento l\'allungamento permanente dopo rottura ed è utile per valutare la plasticità.' },
+        { id: 53, ud: 3, art: 'trazione', sub: 'Utilità di A in Odontotecnica', t: 'Forgiatura dei Ganci', q: 'In quale applicazione odontotecnica è particolarmente utile conoscere l\'allungamento dopo rottura (A)?', o: ['Costruzione di ganci per deformazione plastica di fili metallici e apparecchi odontotecnici', 'Valutazione della durezza dello smalto e della dentina', 'Colata dei materiali da rivestimento in gesso', 'Scelta delle paste abrasive per la lucidatura'], a: 0, e: 'L\'allungamento dopo rottura A è utile in campo dentale per la costruzione di ganci per deformazione plastica di fili metallici e apparecchi odontotecnici.' },
+        { id: 54, ud: 3, art: 'young_curva', sub: 'Modulo di Young E', t: 'Costante di Rigidità', q: 'Cosa indica il Modulo di Elasticità Normale (o Modulo di Young, E)?', o: ['La rigidità del materiale: maggiore è E, minore è la deformazione elastica', 'La plasticità del materiale: maggiore è E, maggiore è l\'allungamento permanente', 'La resistenza all\'usura abrasiva superficiale', 'La temperatura massima di utilizzo di una lega'], a: 0, e: 'Il Modulo di Young E è una costante fisica determinata sperimentalmente che indica la rigidità: maggiore è E, minore è la deformazione elastica.' },
+        { id: 55, ud: 3, art: 'young_curva', sub: 'Pendenza e Indeformabilità', t: 'Vertice delle Ordinate', q: 'Come si riflette un valore molto elevato di E sul grafico carichi/allungamenti?', o: ['La pendenza del tratto rettilineo si avvicina alle ordinate (se coincidesse sarebbe indeformabile)', 'La pendenza del tratto rettilineo si appiattisce sull\'asse delle ascisse', 'Il tratto rettilineo diventa una curva parabolica rivolta verso il basso', 'L\'area sottesa alla curva diventa negativa'], a: 0, e: 'Tanto maggiore è E, tanto più la pendenza del tratto rettilineo si avvicina all\'asse delle ordinate; se coincidesse con esso il materiale sarebbe indeformabile.' },
+        { id: 56, ud: 3, art: 'young_curva', sub: 'Effetto Temperatura su E', t: 'Fiamma e Rigidità', q: 'Come varia il Modulo di Young (E) all\'aumentare della temperatura?', o: ['Diminuisce all\'aumentare della temperatura', 'Aumenta proporzionalmente alla temperatura', 'Rimane assolutamente invariato fino alla fusione', 'Raddoppia ogni 100°C di riscaldamento'], a: 0, e: 'Il Modulo di Young diminuisce all\'aumentare della temperatura.' },
+        { id: 57, ud: 3, art: 'young_curva', sub: 'Tenacità', t: 'Area dell\'Energia', q: 'Come è definita la tenacità e come si rappresenta nel diagramma di trazione?', o: ['Capacità di assorbire elevata energia nel campo plastico prima della rottura; è l\'area sottesa alla curva carichi/allungamenti unitari', 'Capacità di non deformarsi affatto; è la sola pendenza del tratto elastico', 'Resistenza alla penetrazione; è il rapporto F/S', 'Deformazione continua nel tempo; è l\'ordinata massima Fm'], a: 0, e: 'La tenacità è la capacità di assorbire molta energia nel campo plastico prima della rottura ed è rappresentata dall\'area sottesa alla curva carichi/allungamenti unitari.' },
+        { id: 58, ud: 3, art: 'compressione', sub: 'Prova di Compressione Statica', t: 'Piastre del Golem', q: 'Su quali materiali si esegue tipicamente la prova di compressione statica e con quali accessori?', o: ['Su materiali fragili con limitata plasticità (es. gessi) tramite piastre di compressione su macchine universali', 'Esclusivamente su fili metallici sottili tramite morse a vite', 'Solo su elastomeri tramite pendolo dinamico', 'Su ceramiche porose tramite penetratore di diamante'], a: 0, e: 'La compressione statica usa piastre di compressione sulle macchine universali e si esegue su materiali fragili con limitata plasticità, come i gessi.' },
+        { id: 59, ud: 3, art: 'compressione', sub: 'Carico di Rottura Compressione', t: 'Formula Rcr', q: 'Qual è la grandezza più importante della prova di compressione statica?', o: ['Il carico unitario di rottura per compressione: Rcr = Fc / S0', 'Il carico di scostamento dalla proporzionalità: Rp = Fp / S0', 'L\'allungamento percentuale A', 'La freccia massima f in millimetri'], a: 0, e: 'La grandezza più importante da ricordare è il carico unitario di rottura per compressione: Rcr = Fc/S0.' },
+        { id: 60, ud: 3, art: 'compressione', sub: 'Compressione in Odontotecnica', t: 'Pressione di Colata', q: 'Oltre alla masticazione, per quali materiali odontotecnici è cruciale la resistenza a compressione?', o: ['Per i materiali da rivestimento, che devono sopportare la pressione delle leghe liquide colate in essi', 'Per i fili ortodontici elastici sottoposti a sola trazione', 'Per gli spazzolini da denti durante la pulizia', 'Per le colle adesive sottoposte a solo taglio'], a: 0, e: 'La resistenza a compressione è fondamentale sia per le forze masticatorie sia per i materiali da rivestimento durante la colata delle leghe liquide.' },
+        { id: 61, ud: 3, art: 'flessione', sub: 'Flessione Semplice', t: 'Equilibrio della Trave', q: 'Quando un corpo rettilineo a sezione costante è sottoposto a "flessione semplice"?', o: ['Quando agiscono due coppie di forze sullo stesso piano passante per l\'asse, con momenti uguali e versi opposti', 'Quando agisce una sola forza assiale che allunga il corpo', 'Quando due sezioni contigue scorrono tra loro recidendolo', 'Quando il carico è applicato solo in direzione rotatoria attorno all\'asse'], a: 0, e: 'Nella flessione semplice agiscono due coppie di forze sul medesimo piano passante per l\'asse del corpo, con momenti di uguale intensità ma versi opposti (riferimento: trave).' },
+        { id: 62, ud: 3, art: 'flessione', sub: 'Definizione di Freccia', t: 'Abbassamento Centrale', q: 'Cos\'è la "freccia" nella prova di flessione statica e in quale unità si misura?', o: ['L\'abbassamento graduale al centro della provetta, indicato in millimetri', 'L\'allungamento totale delle estremità, indicato in percentuale', 'Il carico massimo sopportato, indicato in N/mm²', 'L\'angolo di torsione, indicato in gradi'], a: 0, e: 'Durante la prova di flessione la provetta si abbassa gradualmente al centro: tale abbassamento si chiama freccia e si indica in millimetri.' },
+        { id: 63, ud: 3, art: 'flessione', sub: 'Formula della Freccia', t: 'Equazione della Trave', q: 'Qual è la formula corretta della freccia (f) per una trave rettangolare di larghezza b, spessore h e distanza tra appoggi L?', o: ['f = (F · L³) / (4 · E · b · h³)', 'f = (4 · E · b · h³) / (F · L³)', 'f = (F · h³) / (4 · E · b · L³)', 'f = (F · L) / (4 · E · b · h)'], a: 0, e: 'La formula della freccia per provetta rettangolare caricata al centro è f = (F * L³) / (4 * E * b * h³).' },
+        { id: 64, ud: 3, art: 'flessione', sub: 'Effetto della Lunghezza L', t: 'Il Cubo della Lunghezza', q: 'Se si raddoppia la distanza tra gli appoggi (L) di un ponte mantenendo invariati carico e sezione, cosa accade alla freccia?', o: ['Aumenta di 8 volte (proporzionalmente al cubo della lunghezza L³)', 'Raddoppia esattamente (proporzionalmente a L)', 'Diminuisce di 8 volte', 'Rimane invariata se il modulo E è alto'], a: 0, e: 'La freccia aumenta proporzionalmente al cubo della lunghezza (L³): raddoppiando L, la freccia diventa 2³ = 8 volte maggiore!' },
+        { id: 65, ud: 3, art: 'flessione', sub: 'Effetto dello Spessore h', t: 'Il Cubo dello Spessore', q: 'Come varia la freccia di una trave se si raddoppia lo spessore (h) a parità degli altri parametri?', o: ['Diminuisce di 8 volte (inversamente proporzionale al cubo dello spessore h³)', 'Dimezza soltanto (inversamente proporzionale a h)', 'Aumenta di 8 volte', 'Diminuisce solo del 20%'], a: 0, e: 'La freccia diminuisce proporzionalmente al cubo dello spessore della trave (h³): raddoppiare lo spessore riduce la flessione a 1/8.' },
+        { id: 66, ud: 3, art: 'flessione', sub: 'Effetto di E e b', t: 'Rigidità e Larghezza', q: 'Come influiscono il modulo di elasticità (E) e la larghezza (b) sulla freccia in flessione?', o: ['La freccia diminuisce proporzionalmente sia all\'aumentare di E sia all\'aumentare di b', 'La freccia aumenta proporzionalmente sia con E sia con b', 'La freccia aumenta con E ma diminuisce con b', 'Né E né b compaiono nella formula della freccia'], a: 0, e: 'La freccia diminuisce proporzionalmente al modulo di elasticità E e proporzionalmente all\'aumentare della larghezza b.' },
+        { id: 67, ud: 3, art: 'flessione', sub: 'Connettori dei Ponti', t: 'Punto Debole del Ponte', q: 'Quali sono le zone meno resistenti di una protesi a ponte e cosa comporta una loro flessione eccessiva?', o: ['I connettori; flessioni eccessive hanno conseguenze disastrose sulla ceramica sovrastante', 'Le superfici occlusali; provocano solo un lieve aumento della durezza', 'I margini cervicali; migliorano l\'adesione del cemento', 'I pilastri naturali; inducono scorrimento viscoso nel metallo'], a: 0, e: 'I connettori sono le zone meno resistenti di un ponte: eventuali flessioni eccessive delle sovrastrutture hanno conseguenze disastrose sulla ceramica sovrastante.' },
+        { id: 68, ud: 3, art: 'taglio', sub: 'Taglio e Flessione', t: 'Coppia di Sollecitazioni', q: 'Da quale altra sollecitazione è spesso accompagnata la sollecitazione di taglio statico?', o: ['Dalla sollecitazione di flessione', 'Dalla sola torsione pura', 'Dallo scorrimento viscoso', 'Dalla compressione idrostatica'], a: 0, e: 'La sollecitazione di taglio tende a recidere il materiale ed è spesso accompagnata dalla sollecitazione di flessione.' },
+        { id: 69, ud: 3, art: 'taglio', sub: 'Taglio in Campo Dentale', t: 'Prova di Adesione', q: 'In campo dentale, per quale scopo si usa essenzialmente la prova di taglio statico?', o: ['Per valutare la resistenza all\'adesione che si instaura tra diversi materiali', 'Per misurare il modulo di Young dei fili ortodontici', 'Per determinare la durezza dello smalto dentale', 'Per verificare la porosità dei gessi da impronta'], a: 0, e: 'Pur non essendo particolarmente importante in generale, in campo dentale il taglio si usa essenzialmente per valutare la resistenza all\'adesione tra materiali diversi.' },
+        { id: 70, ud: 3, art: 'trazione', sub: 'Carico al Limite di Proporzionalità', t: 'Calcolo Unitario', q: 'Come si ottiene il "carico unitario al limite di proporzionalità"?', o: ['Dividendo il carico al limite di proporzionalità per la sezione iniziale S0', 'Moltiplicando il carico al limite di proporzionalità per la lunghezza L0', 'Dividendo l\'allungamento dL per la forza F', 'Sottraendo Fp da Fm'], a: 0, e: 'Il carico unitario al limite di proporzionalità si ottiene dividendo il carico al limite di proporzionalità per la sezione iniziale.' },
+        { id: 71, ud: 3, art: 'compressione', sub: 'Distribuzione in Compressione', t: 'Carico Uniforme', q: 'Nella prova di compressione statica, come viene applicata la sollecitazione sulla provetta?', o: ['Gradualmente crescente e distribuita uniformemente su tutta la sezione della provetta', 'Istantanea e concentrata in un singolo punto tramite piramide di diamante', 'Ciclica alternata tra trazione e compressione', 'Costante nel tempo a temperatura elevata'], a: 0, e: 'La provetta è sottoposta a una sollecitazione di compressione statica gradualmente crescente e distribuita uniformemente in tutta la sezione.' },
+        { id: 72, ud: 3, art: 'flessione', sub: 'Effetto del Carico F sulla Freccia', t: 'Carico Centrale', q: 'Nella formula della freccia in flessione, come dipende la freccia dal carico F applicato al centro?', o: ['Aumenta direttamente proporzionalmente al carico F', 'Aumenta proporzionalmente al cubo del carico F³', 'Diminuisce all\'aumentare del carico F', 'È indipendente dal carico F'], a: 0, e: 'La freccia aumenta proporzionalmente al carico F (mentre aumenta col cubo della lunghezza L).' },
+
+        // ==================== U.D. 4 (28 DOMANDE) ====================
+        { id: 73, ud: 4, art: 'durezza', sub: 'Definizione di Durezza', t: 'Pelle di Diamante', q: 'Come si definisce la durezza di un materiale?', o: ['La resistenza che la superficie di un materiale oppone alla penetrazione', 'La capacità di assorbire energia d\'urto senza rompersi', 'La resistenza alla rottura sotto carichi ciclici ripetuti', 'La capacità di deformarsi in modo continuo sotto carico costante'], a: 0, e: 'La durezza è la resistenza che la superficie di un materiale oppone alla penetrazione.' },
+        { id: 74, ud: 4, art: 'durezza', sub: 'Utilità della Durezza', t: 'Indizi della Superficie', q: 'Su quali altre proprietà fornisce indicazioni la durezza di un materiale?', o: ['Resistenza all\'usura, lavorabilità ad utensile, resistenza a trazione e altre caratteristiche', 'Esclusivamente sulla trasparenza ottica e sul colore', 'Solo sul punto di fusione e sulla densità', 'Unicamente sullo scorrimento viscoso a freddo'], a: 0, e: 'La durezza fornisce indicazioni utili su resistenza all\'usura, lavorabilità ad utensile, resistenza a trazione e altre caratteristiche.' },
+        { id: 75, ud: 4, art: 'durezza', sub: 'Natura delle Prove di Durezza', t: 'Prova Non Distruttiva', q: 'A differenza della trazione statica, come sono classificate le prove di durezza?', o: ['Sono prove NON distruttive', 'Sono prove sempre distruttive', 'Sono prove esclusivamente dinamiche', 'Sono prove chimiche di corrosione'], a: 0, e: 'Le prove di durezza sono prove non distruttive (lasciano solo una piccola impronta superficiale).' },
+        { id: 76, ud: 4, art: 'durezza', sub: 'Macrodurezza vs Microdurezza', t: 'Soglia dei 9,81 N', q: 'Quale valore di carico applicato separa le prove di macrodurezza da quelle di microdurezza?', o: ['Macrodurezza: carico >= 9,81 N; Microdurezza: carico < 9,81 N', 'Macrodurezza: carico >= 100 N; Microdurezza: carico < 100 N', 'Macrodurezza: carico >= 0,2 N; Microdurezza: carico < 0,2 N', 'Macrodurezza: carico >= 50 N; Microdurezza: carico < 1 N'], a: 0, e: 'Le prove di durezza normali (macrodurezze) usano carichi >= 9,81 N, mentre le prove di microdurezza usano carichi < 9,81 N.' },
+        { id: 77, ud: 4, art: 'durezza', sub: 'Prova Vickers (HV)', t: 'Primato di Vickers', q: 'Perché la prova di Vickers è considerata la prova di macrodurezza più importante?', o: ['Per il suo ampio campo di applicazione sia per le dimensioni dei provini sia per la scala di durezza', 'Perché utilizza un penetratore in legno morbido adatto solo alle cere', 'Perché non richiede alcun microscopio né tabelle di conversione', 'Perché misura direttamente la resistenza a fatica ciclica'], a: 0, e: 'La prova di Vickers è la macrodurezza più importante per l\'ampio campo di applicazione sia per dimensioni dei provini sia per scala di durezza.' },
+        { id: 78, ud: 4, art: 'durezza', sub: 'Penetratore Vickers', t: 'Piramide dei 136°', q: 'Qual è la forma e l\'angolo caratteristico del penetratore di diamante nella prova Vickers?', o: ['Piramide retta a base quadrata con angolo al vertice tra le facce opposte di 136°', 'Piramide retta a base rombica con angolo di 90°', 'Sfera di acciaio temprato del diametro di 10 mm', 'Cono metallico con angolo al vertice di 60°'], a: 0, e: 'Il penetratore Vickers è un diamante a forma di piramide retta a base quadrata con angolo al vertice tra le facce opposte di 136°.' },
+        { id: 79, ud: 4, art: 'durezza', sub: 'Definizione di HV', t: 'Quoziente HV', q: 'Come è definita la durezza Vickers (HV) e quale tipo di grandezza è?', o: ['Quoziente tra carico F e area S della superficie laterale dell\'impronta; è un numero puro', 'Prodotto tra carico F e diagonale; si esprime in millimetri', 'Rapporto tra dL e L0; si esprime in percentuale', 'Quoziente tra F e lunghezza L; si esprime in Joule'], a: 0, e: 'HV è definita come il quoziente tra il carico F applicato e l\'area S della superficie laterale dell\'impronta residua; è un numero puro.' },
+        { id: 80, ud: 4, art: 'durezza', sub: 'Lettura Vickers', t: 'Occhio del Microscopio', q: 'Come si ricava praticamente il valore HV dopo aver rimosso il penetratore?', o: ['Si misura la diagonale dell\'impronta con un microscopio e tramite apposite tabelle si risale ad HV', 'Si pesa la polvere rimossa dal provino con una bilancia analitica', 'Si misura la profondità del foro con un righello millimetrato', 'Si legge direttamente la freccia in millimetri sul grafico'], a: 0, e: 'In pratica si misura la diagonale dell\'impronta con un microscopio e tramite apposite tabelle si risale al valore HV.' },
+        { id: 81, ud: 4, art: 'durezza', sub: 'Scopo della Microdurezza', t: 'Piccoli Carichi', q: 'Per quali materiali e oggetti sono particolarmente indicate le prove di microdurezza?', o: ['Materiali fragili, di spessore sottile e oggetti di piccole dimensioni', 'Esclusivamente travi d\'acciaio di grande spessore', 'Solo materiali liquidi e paste termoplastiche', 'Unicamente provini cilindrici da trazione di grandi dimensioni'], a: 0, e: 'Le prove di microdurezza usano piccoli carichi e servono per materiali fragili, spessori sottili e oggetti di piccole dimensioni (tramite microdurometri con microscopi).' },
+        { id: 82, ud: 4, art: 'durezza', sub: 'Penetratore Knoop (HK)', t: 'Diamante Rombico', q: 'Quale forma ha il penetratore di diamante nella prova di microdurezza Knoop (HK)?', o: ['Piramide retta a base rombica', 'Piramide retta a base quadrata', 'Sfera di diamante', 'Prisma triangolare'], a: 0, e: 'La prova di microdurezza Knoop (HK) utilizza un penetratore di diamante a forma di piramide retta a base rombica.' },
+        { id: 83, ud: 4, art: 'durezza', sub: 'Misura Knoop', t: 'Diagonale Maggiore', q: 'Cosa si misura esattamente al microscopio nella prova di microdurezza Knoop?', o: ['La lunghezza in micron della diagonale maggiore dell\'impronta', 'La lunghezza in millimetri della diagonale minore', 'Il volume totale dell\'impronta in cm³', 'L\'angolo di rimbalzo del penetratore'], a: 0, e: 'Nella prova Knoop si misura al microscopio la lunghezza in micron della diagonale maggiore dell\'impronta per risalire ad HK tramite tabelle.' },
+        { id: 84, ud: 4, art: 'durezza', sub: 'Valori HK di Smalto e Dentina', t: 'Smalto contro Dentina', q: 'Quali sono gli intervalli di microdurezza Knoop (HK) di smalto e dentina riportati nel modulo?', o: ['Smalto: 340 - 390 HK; Dentina: 68 - 75 HK', 'Smalto: 68 - 75 HK; Dentina: 340 - 390 HK', 'Smalto: 100 - 120 HK; Dentina: 90 - 110 HK', 'Smalto: 800 - 950 HK; Dentina: 300 - 350 HK'], a: 0, e: 'La prova Knoop misura la durezza di smalto (340-390 HK) e dentina (68-75 HK).' },
+        { id: 85, ud: 4, art: 'resilienza', sub: 'Resilienza', t: 'Urto Imprevisto', q: 'Cos\'è la resilienza e perché è importante durante la masticazione?', o: ['È la resistenza all\'urto: protegge i restauri dai danni provocati da particelle più dure e impreviste nel cibo', 'È la resistenza all\'usura chimica prodotta dagli acidi', 'È la capacità di allungarsi lentamente sotto carico costante', 'È la rigidità elastica misurata nella prova di flessione'], a: 0, e: 'La resilienza è la resistenza all\'urto: particelle dure impreviste nel cibo possono danneggiare i restauri se i materiali non hanno buona resilienza.' },
+        { id: 86, ud: 4, art: 'fatica', sub: 'Concentrazione delle Tensioni', t: 'Punto Critico', q: 'Cosa provoca la presenza di discontinuità geometriche (incavi, fori) in un corpo sollecitato?', o: ['Una distribuzione non uniforme delle tensioni con aumento locale in prossimità della discontinuità', 'Una riduzione uniforme delle tensioni interne su tutto il corpo', 'Un incremento immediato del modulo di Young', 'La trasformazione del materiale da fragile a perfettamente plastico'], a: 0, e: 'Le discontinuità geometriche generano una distribuzione non uniforme con aumento locale delle tensioni (concentrazione delle tensioni).' },
+        { id: 87, ud: 4, art: 'fatica', sub: 'Intagli Endogeni', t: 'Difetti dall\'Interno', q: 'Quali irregolarità strutturali appartengono agli "intagli endogeni"?', o: ['Porosità, cricche e inclusioni', 'Fori, incavi e incisioni superficiali', 'Solo gli spigoli esterni di una corona', 'Le impronte lasciate dal durometro Vickers'], a: 0, e: 'Gli intagli endogeni sono difetti interni quali porosità, cricche e inclusioni.' },
+        { id: 88, ud: 4, art: 'fatica', sub: 'Intagli Esogeni', t: 'Ferite Geometriche', q: 'Quali irregolarità strutturali appartengono agli "intagli esogeni"?', o: ['Cause geometriche quali fori, incavi e incisioni', 'Porosità interne e inclusioni metalliche', 'Soli legami chimici deboli tra atomi', 'Variazioni di temperatura durante la cottura'], a: 0, e: 'Gli intagli esogeni sono legati a cause geometriche quali fori, incavi e incisioni.' },
+        { id: 89, ud: 4, art: 'fatica', sub: 'Definizione di Fatica', t: 'Logorio Ciclico', q: 'Quando si verifica il fenomeno della "rottura per fatica"?', o: ['Quando un materiale, anche molto tenace, si rompe sotto l\'azione di una sollecitazione ciclica ripetuta', 'Quando un materiale fragile si rompe al primo carico statico di compressione', 'Quando una cera si deforma lentamente sotto il proprio peso', 'Quando uno smalto si consuma per sfregamento con lo spazzolino'], a: 0, e: 'La rottura per fatica è la rottura di un materiale (anche molto tenace) sotto l\'azione di una sollecitazione ciclica.' },
+        { id: 90, ud: 4, art: 'fatica', sub: 'Pericolosità della Fatica', t: 'Colpo a Sorpresa', q: 'Per quali materiali sono particolarmente importanti le rotture per fatica e perché risultano insidiose?', o: ['Per i metalli; risultano insidiose perché avvengono improvvisamente', 'Per le sole cere; avvengono sempre con grande preavviso visibile', 'Solo per i gessi; avvengono solo a 1000°C', 'Solo per i materiali liquidi; sono sempre reversibili'], a: 0, e: 'Le rotture per fatica sono importanti per i metalli e risultano particolarmente insidiose in quanto avvengono improvvisamente.' },
+        { id: 91, ud: 4, art: 'fatica', sub: 'Meccanismo della Fatica', t: 'Avanzata della Cricca', q: 'Qual è il meccanismo fisico con cui avviene la rottura per fatica?', o: ['Lenta propagazione di fessure (sottilissime incrinature) per innesco spontaneo o da un difetto già esistente', 'Fusione istantanea del metallo per attrito interno', 'Deformazione elastica reversibile seguita da indurimento', 'Dissoluzione chimica dovuta alla saliva'], a: 0, e: 'La rottura per fatica avviene per lenta propagazione di fessure all\'interno del materiale, per innesco spontaneo o da un difetto strutturale preesistente.' },
+        { id: 92, ud: 4, art: 'fatica', sub: 'Prevenzione Fatica in Odontotecnica', t: 'Finitura del Maestro', q: 'Quali accorgimenti tecnici deve adottare l\'odontotecnico per ridurre il rischio di rottura per fatica nelle protesi?', o: ['Curare la finitura superficiale delle protesi ed evitare bruschi cambiamenti dimensionali', 'Lasciare superfici ruvide con spigoli vivi e bruschi gradini', 'Aumentare la lunghezza dei connettori riducendone lo spessore', 'Sottoporre la protesi a carichi superiori a Fm prima della consegna'], a: 0, e: 'Per prevenire la fatica nei restauri sottoposti a forze masticatorie occorre curare la finitura delle protesi ed evitare bruschi cambiamenti dimensionali.' },
+        { id: 93, ud: 4, art: 'usura_creep', sub: 'Definizione di Usura', t: 'Erosione Meccanica', q: 'Come viene definita l\'usura nel modulo?', o: ['Rimozione progressiva più o meno regolare di materiale dalla superficie di un solido causata da un\'azione meccanica', 'Rottura improvvisa del nucleo interno di un metallo per carichi ciclici', 'Deformazione permanente di un filo metallico piegato con le pinze', 'Abbassamento elastico centrale di una trave appoggiata'], a: 0, e: 'L\'usura è la rimozione progressiva più o meno regolare di materiale dalla superficie di un solido causata da un\'azione meccanica.' },
+        { id: 94, ud: 4, art: 'usura_creep', sub: 'Fattori dell\'Usura', t: 'Variabili dell\'Attrito', q: 'Da quali fattori dipende l\'entità dell\'usura di un materiale?', o: ['Natura, durezza, tenacità, finitura superficiale, temperatura, ambiente, pressione e velocità delle superfici a contatto', 'Esclusivamente dal peso specifico del materiale', 'Solo dal valore della lunghezza iniziale L0 del provino', 'Unicamente dall\'angolo del penetratore di diamante'], a: 0, e: 'L\'usura dipende da natura del materiale, durezza, tenacità, finitura superficiale, temperatura, condizioni ambientali, pressione e velocità di contatto.' },
+        { id: 95, ud: 4, art: 'usura_creep', sub: 'Usura Adesiva', t: 'Contatto tra Asperità', q: 'Come si genera l\'usura di tipo "adesivo"?', o: ['È determinata dal contatto diretto fra le asperità superficiali dei solidi a contatto tra loro', 'È causata esclusivamente dalla presenza di granuli duri esogeni tra i due corpi', 'È dovuta solo all\'azione chimica dell\'acido fluoridrico', 'Avviene solo in assenza di qualsiasi contatto meccanico'], a: 0, e: 'L\'usura adesiva è determinata dal contatto diretto fra le asperità superficiali dei solidi a contatto tra loro.' },
+        { id: 96, ud: 4, art: 'usura_creep', sub: 'Usura Abrasiva', t: 'Particelle Esogene', q: 'Quando si verifica l\'usura di tipo "abrasivo"?', o: ['Quando tra i due corpi a contatto si ha la presenza di particelle dure di natura esogena', 'Quando due superfici perfettamente lisce non si toccano mai', 'Quando un metallo si spezza improvvisamente per fatica', 'Quando una cera si deforma sotto il proprio peso a caldo'], a: 0, e: 'L\'usura abrasiva si verifica quando tra i due corpi a contatto sono presenti particelle dure di natura esogena (es. masticazione, paste dentali e spazzolini).' },
+        { id: 97, ud: 4, art: 'usura_creep', sub: 'Usura in Campo Dentale', t: 'Spazzolini e Paste', q: 'In quali due attività quotidiane l\'usura riveste particolare importanza in campo dentale?', o: ['Nella masticazione e nella pulizia (paste dentali e spazzolini)', 'Nella colata delle leghe e nella prova di trazione', 'Nel solo essiccamento dei gessi e nella piegatura dei ganci', 'Nella sola misurazione della durezza Knoop'], a: 0, e: 'In campo dentale la resistenza ad usura è importante sia per la masticazione sia per la pulizia con paste dentali e spazzolini.' },
+        { id: 98, ud: 4, art: 'usura_creep', sub: 'Scorrimento Viscoso (Creep)', t: 'Lento Fluire', q: 'Qual è la definizione esatta di scorrimento viscoso?', o: ['La deformazione continua che un materiale subisce ad una data temperatura sotto l\'azione di un carico costante', 'La rottura istantanea di un materiale fragile sotto un urto violento', 'Il recupero immediato della forma iniziale al cessare del carico', 'La rimozione di particelle superficiali per sfregamento'], a: 0, e: 'Lo scorrimento viscoso è la deformazione continua che un materiale subisce ad una data temperatura sotto l\'azione di un carico costante.' },
+        { id: 99, ud: 4, art: 'usura_creep', sub: 'Materiali Soggetti a Creep', t: 'Cere, Resine e Amalgami', q: 'Quali materiali dentali possono presentare il fenomeno dello scorrimento viscoso secondo il modulo?', o: ['Cere, paste termoplastiche, resine e amalgami', 'Esclusivamente diamante e zirconia sinterizzata', 'Solo smalto naturale e dentina', 'Unicamente acciaio inossidabile a temperatura ambiente'], a: 0, e: 'In campo dentale possono presentare scorrimento viscoso le cere, le paste termoplastiche, le resine e gli amalgami.' },
+        { id: 100, ud: 4, art: 'usura_creep', sub: 'Effetto Indesiderato del Creep', t: 'Alterazione Dimensionale', q: 'Perché elevati scorrimenti viscosi sono considerati indesiderati in campo odontotecnico?', o: ['Perché possono comportare alterazioni dimensionali dei manufatti', 'Perché aumentano eccessivamente la durezza dello smalto', 'Perché impediscono la lettura al microscopio', 'Perché trasformano le resine in leghe metalliche'], a: 0, e: 'Elevati scorrimenti viscosi sono indesiderati perché possono comportare alterazioni dimensionali.' }
+    ];
+
+    // =========================================================================
+    // STATO DEL GIOCO
+    // =========================================================================
+    const gameState = {
+        mode: 'campaign',
+        wildCardEnabled: true,
+        selectedUds: new Set([1, 2, 3, 4]),
+        deck: [],
+        index: 0,
+        hp: 100,
+        maxHp: 100,
+        bossIdx: 0,
+        bossHp: 70,
+        bossMaxHp: 70,
+        xp: 0,
+        combo: 0,
+        wcCharge: 0,
+        answered: false,
+        okCount: 0,
+        koCount: 0,
+        wrongCards: [],
+        udStats: { 1: { ok: 0, tot: 0 }, 2: { ok: 0, tot: 0 }, 3: { ok: 0, tot: 0 }, 4: { ok: 0, tot: 0 } },
+        buffs: { doubleDmg: false, trap: false, armor: false, canSkip: false }
+    };
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function showScreen(name) {
+        ['menu', 'ud', 'arena', 'summary', 'grimoire'].forEach(s => {
+            document.getElementById('screen-' + s).classList.add('hidden');
+        });
+        document.getElementById('screen-' + name).classList.remove('hidden');
+        if (name === 'grimoire') renderGrimoire();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Regolamento Modal
+    function openRulesModal() { document.getElementById('modal-rules').classList.remove('hidden'); }
+    function closeRulesModal() { document.getElementById('modal-rules').classList.add('hidden'); }
+
+    // Toggle Wild Card label
+    document.getElementById('toggle-wildcard').addEventListener('change', function () {
+        const lbl = document.getElementById('wc-status-label');
+        lbl.textContent = this.checked ? 'ATTIVA' : 'DISATTIVA';
+        lbl.style.color = this.checked ? 'var(--emerald-bright)' : 'var(--text-muted)';
+    });
+
+    // =========================================================================
+    // SELEZIONE UNITÀ DIDATTICHE
+    // =========================================================================
+    const UD_INFO = [
+        { id: 1, title: 'U.D. 1 — Forze, Vincoli, Sollecitazioni e Deformazioni', count: 24, cls: 'ud-1' },
+        { id: 2, title: 'U.D. 2 — Classificazione, Prove ed Elasticità (Hooke)', count: 12, cls: 'ud-2' },
+        { id: 3, title: 'U.D. 3 — Resistenza alle Sollecitazioni Statiche', count: 36, cls: 'ud-3' },
+        { id: 4, title: 'U.D. 4 — Durezza, Resilienza, Fatica, Usura e Creep', count: 28, cls: 'ud-4' }
+    ];
+
+    function openUdSelector() {
+        const list = document.getElementById('ud-checkbox-list');
+        list.innerHTML = UD_INFO.map(u => `
+            <label style="display:flex; align-items:center; gap:14px; padding:14px; border-radius:12px; background:#1c1612; border:1px solid ${gameState.selectedUds.has(u.id) ? 'var(--gold)' : '#443529'}; cursor:pointer;">
+                <input type="checkbox" value="${u.id}" ${gameState.selectedUds.has(u.id) ? 'checked' : ''} onchange="toggleUd(${u.id}, this.checked)" style="width:18px; height:18px; accent-color:var(--gold);">
+                <div>
+                    <span class="ud-badge ${u.cls}">${u.count} carte</span>
+                    <div style="font-weight:700;">${u.title}</div>
+                </div>
+            </label>
+        `).join('');
+        updateUdCount();
+        showScreen('ud');
+    }
+
+    function toggleUd(id, checked) {
+        if (checked) gameState.selectedUds.add(id);
+        else gameState.selectedUds.delete(id);
+        openUdSelector();
+    }
+
+    function setAllUds(all) {
+        gameState.selectedUds = all ? new Set([1, 2, 3, 4]) : new Set();
+        openUdSelector();
+    }
+
+    function updateUdCount() {
+        const cnt = QUESTIONS.filter(q => gameState.selectedUds.has(q.ud)).length;
+        document.getElementById('ud-selected-count').textContent = cnt;
+        document.getElementById('btn-start-ud').disabled = cnt === 0;
+    }
+
+    // =========================================================================
+    // AVVIO PARTITE
+    // =========================================================================
+    function startCampaign() {
+        initMatch(shuffle(QUESTIONS).slice(0, 20), 'campaign');
+    }
+    function startMarathon() {
+        initMatch(shuffle(QUESTIONS), 'marathon');
+    }
+    function startUdTraining() {
+        const deck = shuffle(QUESTIONS.filter(q => gameState.selectedUds.has(q.ud)));
+        if (!deck.length) return;
+        initMatch(deck, 'ud');
+    }
+    function retryWrong() {
+        if (!gameState.wrongCards.length) return;
+        initMatch(shuffle(gameState.wrongCards), 'retry');
+    }
+
+    function initMatch(deck, mode) {
+        gameState.mode = mode;
+        gameState.deck = deck;
+        gameState.index = 0;
+        gameState.hp = 100;
+        gameState.maxHp = 100;
+        gameState.bossIdx = 0;
+        gameState.bossHp = mode === 'campaign' ? BOSSES[0].hp : deck.length * 10;
+        gameState.bossMaxHp = gameState.bossHp;
+        gameState.xp = 0;
+        gameState.combo = 0;
+        gameState.wcCharge = 0;
+        gameState.okCount = 0;
+        gameState.koCount = 0;
+        gameState.wrongCards = [];
+        gameState.udStats = { 1: { ok: 0, tot: 0 }, 2: { ok: 0, tot: 0 }, 3: { ok: 0, tot: 0 }, 4: { ok: 0, tot: 0 } };
+        gameState.buffs = { doubleDmg: false, trap: false, armor: false, canSkip: false };
+
+        document.getElementById('combat-log').innerHTML = '';
+        addLog(`⚔️ Spedizione iniziata! Mazzo da <strong>${deck.length} carte</strong>.`, 'wc');
+        showScreen('arena');
+        updateHud();
+        loadCard();
+    }
+
+    function updateHud() {
+        document.getElementById('hud-hp').textContent = Math.max(0, gameState.hp);
+        document.getElementById('hud-max-hp').textContent = gameState.maxHp;
+        document.getElementById('bar-hp').style.width = `${Math.max(0, (gameState.hp / gameState.maxHp) * 100)}%`;
+
+        const bossName = gameState.mode === 'campaign' ? BOSSES[gameState.bossIdx].name : '🐉 Guardiano della Cripta';
+        document.getElementById('hud-boss-name').textContent = bossName;
+        document.getElementById('hud-boss-hp').textContent = Math.max(0, gameState.bossHp);
+        document.getElementById('hud-boss-max').textContent = gameState.bossMaxHp;
+        document.getElementById('bar-boss').style.width = `${Math.max(0, (gameState.bossHp / gameState.bossMaxHp) * 100)}%`;
+
+        document.getElementById('hud-idx').textContent = Math.min(gameState.index + 1, gameState.deck.length);
+        document.getElementById('hud-tot').textContent = gameState.deck.length;
+        document.getElementById('hud-xp').textContent = gameState.xp;
+        document.getElementById('hud-combo').textContent = gameState.combo;
+
+        document.getElementById('wc-charge-text').textContent = gameState.wcCharge;
+        document.getElementById('bar-wc').style.width = `${(gameState.wcCharge / 4) * 100}%`;
+
+        renderBuffs();
+    }
+
+    function renderBuffs() {
+        const box = document.getElementById('active-buffs');
+        const pills = [];
+        if (gameState.buffs.doubleDmg) pills.push(`<span class="buff-pill gold">✨ d20 Fortunato (2x Danni &amp; XP)</span>`);
+        if (gameState.buffs.armor) pills.push(`<span class="buff-pill">💎 Armatura Elastica (Assorbe 1 errore)</span>`);
+        if (gameState.buffs.trap) pills.push(`<span class="buff-pill danger">⚠️ Intaglio Endogeno (2x Danno se sbagli / +50 XP se indovini)</span>`);
+        if (gameState.buffs.canSkip) pills.push(`<span class="buff-pill">🔄 Cambio di Classe attivo</span>`);
+
+        box.innerHTML = pills.join('');
+        box.classList.toggle('hidden', pills.length === 0);
+        document.getElementById('btn-skip-wc').classList.toggle('hidden', !gameState.buffs.canSkip || gameState.answered);
+    }
+
+    // =========================================================================
+    // CARICAMENTO CARTA & EVENTI WILD CARD
+    // =========================================================================
+    function loadCard(skipWcCheck = false) {
+        const q = gameState.deck[gameState.index];
+        gameState.answered = false;
+        gameState.buffs.trap = false;
+
+        const cardEl = document.getElementById('dnd-card');
+        cardEl.classList.remove('card-anim');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('card-anim');
+
+        document.getElementById('card-title').textContent = q.t;
+        const udBadge = document.getElementById('card-ud-badge');
+        udBadge.className = `ud-badge ud-${q.ud}`;
+        udBadge.textContent = `U.D. ${q.ud}`;
+        document.getElementById('card-rarity').textContent = `CD ${14 + (q.id % 5)} • #${q.id}`;
+        document.getElementById('card-subtopic').textContent = `Argomento: ${q.sub}`;
+        document.getElementById('card-art').innerHTML = ARTWORKS[q.art] || ARTWORKS.forze_vincoli;
+        document.getElementById('card-question').textContent = q.q;
+
+        const opts = shuffle(q.o.map((txt, idx) => ({ txt, ok: idx === q.a })));
+        const letters = ['A', 'B', 'C', 'D'];
+        document.getElementById('card-options').innerHTML = opts.map((op, i) => `
+            <button class="opt-btn" data-ok="${op.ok}" onclick="chooseOption(this, ${op.ok})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${op.txt}</span>
+            </button>
+        `).join('');
+
+        document.getElementById('card-feedback').classList.add('hidden');
+        document.getElementById('btn-next').classList.add('hidden');
+        updateHud();
+
+        // Controllo Wild Card (4 cariche oppure 15% a sorpresa dopo la prima carta)
+        if (gameState.wildCardEnabled && !skipWcCheck && gameState.index > 0) {
+            if (gameState.wcCharge >= 4 || Math.random() < 0.15) {
+                gameState.wcCharge = 0;
+                triggerWildCard();
+            }
+        }
+    }
+
+    function triggerWildCard() {
+        const wc = WILD_CARDS[Math.floor(Math.random() * WILD_CARDS.length)];
+        const roll = Math.floor(Math.random() * 20) + 1;
+        document.getElementById('wc-art-box').innerHTML = ARTWORKS.wildcard;
+        document.getElementById('wc-roll-num').textContent = `Tiro del Dado d20: ${roll}!`;
+        document.getElementById('wc-name').textContent = wc.name;
+        document.getElementById('wc-desc').textContent = wc.desc;
+        document.getElementById('modal-wc').dataset.wcId = wc.id;
+        document.getElementById('modal-wc').classList.remove('hidden');
+    }
+
+    function closeWildCardModal() {
+        const wcId = document.getElementById('modal-wc').dataset.wcId;
+        document.getElementById('modal-wc').classList.add('hidden');
+
+        if (wcId === 'shield') {
+            const wrongs = shuffle(Array.from(document.querySelectorAll('#card-options .opt-btn[data-ok="false"]'))).slice(0, 2);
+            wrongs.forEach(b => { b.classList.add('eliminated'); b.disabled = true; });
+            addLog('🛡️ <strong>Scudo del Paladino</strong>: 2 distrattori eliminati!', 'wc');
+        } else if (wcId === 'd20') {
+            gameState.buffs.doubleDmg = true;
+            addLog('✨ <strong>Dado d20 Fortunato</strong>: 2x Danni e 2x XP attivi!', 'wc');
+        } else if (wcId === 'potion') {
+            gameState.hp = Math.min(gameState.maxHp, gameState.hp + 15);
+            addLog('🧪 <strong>Pozione Curativa</strong>: recuperi +15 PF!', 'wc');
+        } else if (wcId === 'trap') {
+            gameState.buffs.trap = true;
+            addLog('⚠️ <strong>Trappola dell\'Intaglio Endogeno</strong>: alto rischio, alta ricompensa!', 'ko');
+        } else if (wcId === 'armor') {
+            gameState.buffs.armor = true;
+            addLog('💎 <strong>Armatura Elastica</strong>: assorbirà il prossimo errore!', 'wc');
+        } else if (wcId === 'skip') {
+            gameState.buffs.canSkip = true;
+            addLog('🔄 <strong>Cambio di Classe</strong>: puoi saltare questa carta!', 'wc');
+        }
+        updateHud();
+    }
+
+    function useClassChangeSkip() {
+        if (!gameState.buffs.canSkip || gameState.answered) return;
+        gameState.buffs.canSkip = false;
+        addLog('🔄 Usi <strong>Cambio di Classe</strong> e salti la carta senza danni!', 'wc');
+        nextTurn(true);
+    }
+
+    // =========================================================================
+    // RISPOSTA E COMBATTIMENTO
+    // =========================================================================
+    function chooseOption(btn, isOk) {
+        if (gameState.answered) return;
+        gameState.answered = true;
+
+        const q = gameState.deck[gameState.index];
+        gameState.udStats[q.ud].tot += 1;
+        document.querySelectorAll('#card-options .opt-btn').forEach(b => b.disabled = true);
+
+        const fb = document.getElementById('card-feedback');
+        fb.classList.remove('hidden', 'feedback-ok', 'feedback-ko');
+
+        if (isOk) {
+            btn.classList.add('correct');
+            gameState.okCount += 1;
+            gameState.udStats[q.ud].ok += 1;
+            gameState.combo += 1;
+            if (gameState.wildCardEnabled) gameState.wcCharge = Math.min(4, gameState.wcCharge + 1);
+
+            let dmg = 12 + Math.min(8, gameState.combo * 2);
+            let xpGain = 25 + gameState.combo * 5;
+            if (gameState.buffs.doubleDmg) { dmg *= 2; xpGain *= 2; gameState.buffs.doubleDmg = false; }
+            if (gameState.buffs.trap) { xpGain += 50; gameState.buffs.trap = false; }
+
+            gameState.xp += xpGain;
+            gameState.bossHp -= dmg;
+
+            if (gameState.mode === 'campaign' && gameState.bossHp <= 0 && gameState.bossIdx < BOSSES.length - 1) {
+                addLog(`🏆 Hai sconfitto <strong>${BOSSES[gameState.bossIdx].name}</strong>!`, 'ok');
+                gameState.bossIdx += 1;
+                gameState.bossHp = BOSSES[gameState.bossIdx].hp;
+                gameState.bossMaxHp = gameState.bossHp;
+                addLog(`👹 Appare <strong>${BOSSES[gameState.bossIdx].name}</strong>!`, 'wc');
+            }
+
+            fb.classList.add('feedback-ok');
+            fb.innerHTML = `<strong>⚔️ Colpo Critico! (-${dmg} PF al Boss, +${xpGain} XP)</strong><br>${q.e}`;
+            addLog(`✅ <strong>${q.t}</strong>: +${xpGain} XP (Combo x${gameState.combo}).`, 'ok');
+        } else {
+            btn.classList.add('wrong');
+            const rightBtn = document.querySelector('#card-options .opt-btn[data-ok="true"]');
+            if (rightBtn) rightBtn.classList.add('correct');
+
+            gameState.koCount += 1;
+            gameState.combo = 0;
+            gameState.wcCharge = 0;
+            gameState.wrongCards.push(q);
+
+            let dmgTaken = gameState.buffs.trap ? 24 : 12;
+            gameState.buffs.trap = false;
+
+            if (gameState.buffs.armor) {
+                gameState.buffs.armor = false;
+                dmgTaken = 0;
+                addLog(`💎 <strong>Armatura Elastica</strong> ha assorbito il contrattacco!`, 'wc');
+            } else {
+                gameState.hp -= dmgTaken;
+                addLog(`💥 <strong>${q.t}</strong>: errore! Subisci -${dmgTaken} PF.`, 'ko');
+            }
+
+            fb.classList.add('feedback-ko');
+            fb.innerHTML = `<strong>💥 Contrattacco del Boss! (${dmgTaken > 0 ? '-' + dmgTaken + ' PF' : 'Danno assorbito!'})</strong><br>${q.e}`;
+        }
+
+        const nextBtn = document.getElementById('btn-next');
+        nextBtn.classList.remove('hidden');
+        const isLast = gameState.index + 1 >= gameState.deck.length || gameState.hp <= 0;
+        nextBtn.textContent = isLast ? 'Vedi Risultato Finale →' : 'Prossima Carta →';
+        updateHud();
+    }
+
+    function nextTurn(fromSkip = false) {
+        if (gameState.hp <= 0 || gameState.index + 1 >= gameState.deck.length) {
+            showSummary();
+            return;
+        }
+        gameState.index += 1;
+        loadCard(fromSkip);
+    }
+
+    function showSummary() {
+        const total = gameState.okCount + gameState.koCount;
+        const pct = total > 0 ? Math.round((gameState.okCount / total) * 100) : 0;
+
+        document.getElementById('sum-ok').textContent = gameState.okCount;
+        document.getElementById('sum-ko').textContent = gameState.koCount;
+        document.getElementById('sum-xp').textContent = gameState.xp;
+
+        let rank = 'Novizio della Forgia';
+        if (pct >= 90) rank = 'Signore del Dungeon Odontotecnico';
+        else if (pct >= 75) rank = 'Paladino della Meccanica';
+        else if (pct >= 60) rank = 'Guerriero dei Materiali';
+
+        document.getElementById('sum-icon').textContent = pct >= 85 ? '👑' : gameState.hp > 0 ? '🏆' : '💀';
+        document.getElementById('sum-title').textContent = gameState.hp > 0 ? 'Spedizione Completata!' : 'Sei caduto nel Dungeon!';
+        document.getElementById('sum-rank').textContent = `Grado: ${rank} (${pct}% precisione)`;
+
+        document.getElementById('sum-ud-breakdown').innerHTML = [1, 2, 3, 4].map(u => {
+            const st = gameState.udStats[u];
+            const p = st.tot ? Math.round((st.ok / st.tot) * 100) : 0;
+            return `<div class="ud-box"><span class="ud-badge ud-${u}">U.D. ${u}</span><div style="font-size:0.86rem;"><strong>${st.ok}/${st.tot}</strong> corrette (${p}%)</div></div>`;
+        }).join('');
+
+        const retryBtn = document.getElementById('btn-retry-wrong');
+        if (gameState.wrongCards.length > 0) {
+            retryBtn.classList.remove('hidden');
+            document.getElementById('sum-wrong-count').textContent = gameState.wrongCards.length;
+        } else {
+            retryBtn.classList.add('hidden');
+        }
+
+        showScreen('summary');
+    }
+
+    function addLog(html, cls = '') {
+        const box = document.getElementById('combat-log');
+        const div = document.createElement('div');
+        div.className = `log-entry ${cls}`;
+        div.innerHTML = html;
+        box.prepend(div);
+    }
+
+    // =========================================================================
+    // GRIMORIO / COMPENDIO
+    // =========================================================================
+    function renderGrimoire() {
+        const qStr = (document.getElementById('grim-search').value || '').toLowerCase().trim();
+        const fUd = document.getElementById('grim-filter').value;
+
+        const items = QUESTIONS.filter(q => {
+            if (fUd !== 'ALL' && String(q.ud) !== fUd) return false;
+            if (!qStr) return true;
+            return q.q.toLowerCase().includes(qStr) ||
+                   q.t.toLowerCase().includes(qStr) ||
+                   q.sub.toLowerCase().includes(qStr) ||
+                   q.e.toLowerCase().includes(qStr) ||
+                   q.o.some(op => op.toLowerCase().includes(qStr));
+        });
+
+        document.getElementById('grim-count').textContent = items.length;
+        document.getElementById('grim-list').innerHTML = items.map(q => `
+            <div class="grim-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <strong class="font-fantasy" style="color:var(--gold-bright);">#${q.id} • ${q.t}</strong>
+                    <span class="ud-badge ud-${q.ud}">U.D. ${q.ud}</span>
+                </div>
+                <div style="font-size:0.88rem; font-weight:600;">${q.q}</div>
+                <div style="padding:8px 10px; border-radius:8px; background:rgba(26,94,85,0.35); border:1px solid var(--emerald); font-size:0.82rem; color:#d9fff9;">
+                    <strong>Risposta:</strong> ${q.o[q.a]}
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${q.e}</div>
+            </div>
+        `).join('');
+    }
+    </script>
+</body>
+</html>
