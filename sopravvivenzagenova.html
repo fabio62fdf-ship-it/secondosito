@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZENA 1575: Ombre sulla Strada Nuova</title>
+  <!-- Google Fonts Storici -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --walnut-dark: #16100c;
+      --walnut-mid: #241913;
+      --parchment-light: #f4efe6;
+      --parchment-mid: #e8dcc4;
+      --parchment-dark: #d2c09e;
+      --ink: #1e1813;
+      --ink-muted: #4d4035;
+      --crimson: #7c1d1d;
+      --crimson-bright: #9e2727;
+      --gold: #c9a24b;
+      --gold-light: #e3c478;
+      --slate: #232629;
+      --emerald-ink: #1f4d36;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'EB Garamond', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--walnut-dark);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 162, 75, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 12% 85%, rgba(168, 95, 35, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(168, 95, 35, 0.16) 0%, transparent 45%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 14px),
+        linear-gradient(180deg, #1b130e 0%, #120c09 100%);
+      overflow-x: hidden;
+    }
+
+    /* Luce calda tremolante di candela ai bordi */
+    .candle-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.72), inset 0 0 180px rgba(124, 29, 29, 0.12);
+      animation: candleFlicker 5.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes candleFlicker {
+      0% { opacity: 0.88; }
+      35% { opacity: 0.96; }
+      65% { opacity: 0.84; }
+      100% { opacity: 0.95; }
+    }
+
+    .font-display {
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+    }
+    .font-cinzel {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+    .font-fell {
+      font-family: 'IM Fell English', 'EB Garamond', Georgia, serif;
+    }
+
+    /* Pergamena antica con texture SVG noise e bordi invecchiati */
+    .parchment {
+      background-color: var(--parchment-mid);
+      background-image:
+        radial-gradient(ellipse at 50% 50%, rgba(244, 239, 230, 0.72) 0%, rgba(210, 192, 158, 0.45) 75%, rgba(154, 128, 89, 0.35) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E");
+      border: 1px solid #8a7351;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.55),
+        inset 0 0 32px rgba(98, 72, 38, 0.28),
+        inset 0 0 0 3px rgba(244, 239, 230, 0.45),
+        inset 0 0 0 4px rgba(124, 96, 56, 0.45);
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .parchment-dark {
+      background-color: #201a15;
+      background-image:
+        radial-gradient(ellipse at top, rgba(201, 162, 75, 0.08), transparent 70%),
+        linear-gradient(180deg, #241c16 0%, #19130f 100%);
+      border: 1px solid rgba(201, 162, 75, 0.38);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55), inset 0 0 18px rgba(0,0,0,0.45);
+      border-radius: 6px;
+      color: var(--parchment-light);
+    }
+
+    /* Sigillo in ceralacca */
+    .wax-btn {
+      background: radial-gradient(circle at 32% 28%, #a82c2c 0%, #7c1d1d 55%, #531010 100%);
+      color: #f6ead6;
+      border: 1px solid #c9a24b;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 2px rgba(255, 220, 200, 0.35),
+        inset 0 -2px 4px rgba(45, 5, 5, 0.65);
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .wax-btn:hover:not(:disabled) {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.55), 0 0 12px rgba(201,162,75,0.28);
+    }
+    .wax-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .wax-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .gold-btn {
+      background: linear-gradient(180deg, #d7b462 0%, #b38a35 100%);
+      color: #1e1813;
+      border: 1px solid #6b4e16;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,248,220,0.55);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .gold-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .gold-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ink-btn {
+      background: linear-gradient(180deg, #322923 0%, #1e1813 100%);
+      color: #efe4ce;
+      border: 1px solid #8a7351;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+      transition: all 0.14s ease;
+    }
+    .ink-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .ink-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Navigazione */
+    .nav-tab {
+      font-family: 'Cinzel', serif;
+      border: 1px solid rgba(201, 162, 75, 0.35);
+      background: rgba(28, 21, 16, 0.82);
+      color: #d7c7aa;
+      transition: all 0.18s ease;
+    }
+    .nav-tab:hover {
+      border-color: var(--gold);
+      color: var(--parchment-light);
+    }
+    .nav-tab.active {
+      background: linear-gradient(180deg, #7c1d1d 0%, #581212 100%);
+      color: #fdf6e7;
+      border-color: var(--gold-light);
+      box-shadow: 0 0 14px rgba(124, 29, 29, 0.65);
+    }
+
+    /* Tracciati cliccabili */
+    .pip {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid #745f42;
+      background: rgba(244, 239, 230, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .pip:hover {
+      transform: scale(1.12);
+      border-color: var(--ink);
+    }
+    .pip.hp-on { background: #8f1d1d; color: #fff6e9; border-color: #4f0c0c; }
+    .pip.cov-on { background: #1f4d36; color: #fff6e9; border-color: #102b1e; }
+    .pip.ten-on { background: #9c4a12; color: #fff6e9; border-color: #5c2805; }
+    .pip.ten-danger { background: #6b0f0f; color: #ffd9a0; border-color: #3a0404; }
+    .pip.peste-on { background: #4a5320; color: #fff6e9; border-color: #29300e; }
+    .pip.peste-danger { background: #2c2137; color: #e8d2ff; border-color: #170f21; }
+    .pip.zen-on { background: #2b4764; color: #fff6e9; border-color: #17283b; }
+
+    /* Ingranaggi Riparazione */
+    .gear-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px dashed #8a7351;
+      background: rgba(30, 24, 19, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .gear-slot.active {
+      border: 2px solid #8a641b;
+      background: radial-gradient(circle, #f3d78c 0%, #c9a24b 65%, #8a641b 100%);
+      box-shadow: 0 0 12px rgba(201, 162, 75, 0.7);
+    }
+    .gear-slot.active svg {
+      animation: slowSpin 14s linear infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Dadi d'avorio animati */
+    .ivory-die {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 25%, #fffdf7 0%, #efe3c8 68%, #ccb88f 100%);
+      border: 2px solid #7d6542;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.42), inset 0 2px 3px rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink);
+      transition: transform 0.2s ease;
+    }
+    .ivory-die.rolling {
+      animation: diceShake 0.42s ease-in-out infinite;
+    }
+    @keyframes diceShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-14deg) scale(1.08); }
+      50% { transform: rotate(12deg) scale(0.96); }
+      75% { transform: rotate(-8deg) scale(1.06); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* Carte 3D Flip */
+    .card-scene {
+      perspective: 1100px;
+      height: 360px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Mappa SVG Interattiva */
+    .map-zone {
+      cursor: pointer;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+    .map-zone:hover {
+      filter: drop-shadow(0 0 7px rgba(201, 162, 75, 0.9));
+    }
+    .map-zone.selected .zone-ring {
+      stroke: #7c1d1d;
+      stroke-width: 3.5;
+      stroke-dasharray: none;
+    }
+
+    /* Scrollbar antica */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1b140f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6d5536;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c9a24b;
+    }
+
+    .engraving-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #7a6140 20%, #7a6140 80%, transparent);
+      position: relative;
+    }
+    .engraving-divider::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--parchment-mid);
+      padding: 0 8px;
+      color: #7c1d1d;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body class="pb-12">
+  <div class="candle-vignette"></div>
+
+  <!-- Toast Notifiche (Nessun alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Intestazione Principale -->
+  <header class="sticky top-0 z-30 border-b border-[#c9a24b]/40 bg-[#17110d]/95 backdrop-blur-md shadow-2xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Stemma Repubblica di Genova (Croce di San Giorgio SVG) -->
+        <svg viewBox="0 0 48 56" class="w-10 h-11 shrink-0 drop-shadow" aria-label="Stemma di Genova">
+          <path d="M4,4 L44,4 L44,28 C44,42 24,52 24,52 C24,52 4,42 4,28 Z" fill="#f4efe6" stroke="#c9a24b" stroke-width="2.5"/>
+          <rect x="20" y="5" width="8" height="45" fill="#8b1b1b"/>
+          <rect x="5" y="19" width="38" height="8" fill="#8b1b1b"/>
+          <path d="M4,4 L44,4 L44,28 C44,42 24,52 24,52 C24,52 4,42 4,28 Z" fill="none" stroke="#1e1813" stroke-width="1"/>
+        </svg>
+        <div>
+          <h1 class="font-display text-lg sm:text-2xl tracking-wider text-[#f4efe6] leading-tight">
+            ZENA 1575 <span class="text-[#c9a24b] hidden sm:inline">· OMBRE SULLA STRADA NUOVA</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-[#c9b796] italic leading-tight">
+            <span id="hdr-month">Aprile 1575</span> · Turno <span id="hdr-turn">1</span>/12 ·
+            <span id="hdr-phase-name" class="text-[#e3c478]">Fase 1: Affitto ed Evento Storico</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-audio" onclick="toggleAudio()" class="ink-btn px-2.5 py-1.5 rounded text-xs font-cinzel flex items-center gap-1.5" title="Attiva o disattiva effetti audio">
+          <span id="audio-icon">🔇</span> <span class="hidden sm:inline">Audio</span>
+        </button>
+        <button onclick="openRulesModal()" class="gold-btn px-3 py-1.5 rounded text-xs font-cinzel font-bold">
+          📜 Codice &amp; Regole
+        </button>
+        <button onclick="openSetupModal(false)" class="wax-btn px-3 py-1.5 rounded text-xs font-cinzel font-bold">
+          ⚔ Nuova Partita
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra di Navigazione Principale -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 flex flex-wrap gap-2">
+      <button onclick="switchTab('board')" id="tab-board" class="nav-tab active px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold flex-1 sm:flex-none">
+        🗺 Plancia, Mappa &amp; Dadi
+      </button>
+      <button onclick="switchTab('gm')" id="tab-gm" class="nav-tab px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold flex-1 sm:flex-none">
+        🕯 Cronaca del Game Master
+      </button>
+      <button onclick="switchTab('cards')" id="tab-cards" class="nav-tab px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold flex-1 sm:flex-none">
+        🃏 Archivio Carte (22) &amp; Inventario (<span id="inv-count-badge">0</span>)
+      </button>
+      <button onclick="openRulesModal()" id="tab-rules" class="nav-tab px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold flex-1 sm:flex-none border-[#e3c478]/70 text-[#e3c478]">
+        📜 Istruzioni &amp; Regolamento
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENITORE PRINCIPALE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+
+    <!-- Banner Vittoria / Sconfitta -->
+    <div id="gameover-banner" class="hidden parchment p-5 border-2 border-[#7c1d1d] text-center space-y-3">
+      <h2 id="gameover-title" class="font-display text-2xl sm:text-3xl text-[#7c1d1d]"></h2>
+      <p id="gameover-desc" class="text-lg max-w-3xl mx-auto"></p>
+      <div class="pt-2 flex justify-center gap-3">
+        <button onclick="openSetupModal(false)" class="wax-btn px-5 py-2 rounded font-cinzel text-sm font-bold">Ricomincia il Salto Temporale</button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SEZIONE 1: PLANCIA INTERATTIVA, MAPPA INCISA E DADI       -->
+    <!-- ========================================================= -->
+    <section id="view-board" class="space-y-5">
+
+      <!-- Barra Calendario Storico (12 Mesi) -->
+      <div class="parchment p-3.5 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <h2 class="font-cinzel font-bold text-sm sm:text-base tracking-wide text-[#7c1d1d] uppercase">
+            Calendario della Guerra Civile (Aprile 1575 — Marzo 1576 · Leges Novae)
+          </h2>
+          <span class="text-xs italic text-[#4d4035]">Clicca un mese per avanzare o correggere manualmente</span>
+        </div>
+        <div id="calendar-track" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5"></div>
+      </div>
+
+      <!-- Griglia Principale: Mappa Incisa (Sinistra) + Tracciati & Dadi (Destra) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Colonna Sinistra: Mappa Incisa di Genova 1575 + Fazione -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="parchment p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <h2 class="font-cinzel font-bold text-base sm:text-lg text-[#1e1813]">
+                  Pianta Incisa di Genova · Anno Domini MDLXXV
+                </h2>
+                <p class="text-xs text-[#4d4035] italic">Clicca un quartiere per ispezionarlo, trasferire l'alloggio o muovere i viaggiatori</p>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-cinzel">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#7c1d1d] text-[#f4efe6]">G1</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1f4d36] text-[#f4efe6]">G2</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#c9a24b] text-[#1e1813] font-bold">⌂ Casa</span>
+              </div>
+            </div>
+
+            <!-- SVG Mappa Storica Incisa di Genova 1575 -->
+            <div class="relative rounded border-2 border-[#7a6140] overflow-hidden bg-[#dfd0b1] shadow-inner">
+              <svg id="genoa-map" viewBox="0 0 760 460" class="w-full h-auto block select-none">
+                <defs>
+                  <!-- Tratteggio da incisione marina -->
+                  <pattern id="seaHatch" width="16" height="8" patternUnits="userSpaceOnUse">
+                    <path d="M0,4 Q4,2 8,4 T16,4" fill="none" stroke="#8d9aa0" stroke-width="0.7" opacity="0.55"/>
+                  </pattern>
+                  <!-- Tratteggio colline appenniniche -->
+                  <pattern id="hillHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <line x1="0" y1="0" x2="0" y2="12" stroke="#8a7351" stroke-width="0.6" opacity="0.35"/>
+                  </pattern>
+                  <radialGradient id="mapVignette" cx="50%" cy="50%" r="65%">
+                    <stop offset="65%" stop-color="#f4efe6" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#5c4427" stop-opacity="0.32"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Mare Ligure (Mezzaluna del Porto) -->
+                <rect x="0" y="0" width="760" height="460" fill="#cfd6d4"/>
+                <rect x="0" y="0" width="760" height="460" fill="url(#seaHatch)"/>
+
+                <!-- Terraferma & Colline -->
+                <path d="M0,0 L760,0 L760,460 L620,460 C585,405 565,365 505,335 C445,305 340,305 265,315 C195,325 135,345 95,380 L0,415 Z"
+                      fill="#e8dbc0" stroke="#4d3d2c" stroke-width="2"/>
+                <path d="M0,0 L760,0 L760,160 C640,140 500,120 350,130 C210,140 90,175 0,210 Z"
+                      fill="url(#hillHatch)"/>
+
+                <!-- Cinta Muraria Cinquecentesca -->
+                <path d="M68,365 L90,260 L165,175 L315,120 L485,115 L635,170 L675,295 L615,415"
+                      fill="none" stroke="#5b4631" stroke-width="4" stroke-dasharray="10,4"/>
+                <path d="M68,365 L90,260 L165,175 L315,120 L485,115 L635,170 L675,295 L615,415"
+                      fill="none" stroke="#2c2118" stroke-width="1.2"/>
+
+                <!-- Reticolo dei Caruggi (linee incise) -->
+                <g stroke="#9a8362" stroke-width="1" opacity="0.7">
+                  <path d="M160,295 L280,265 L410,255 L535,280"/>
+                  <path d="M195,245 L335,215 L475,215 L580,250"/>
+                  <path d="M240,185 L385,175 L525,185"/>
+                  <path d="M275,310 L295,180 M355,305 L365,165 M445,315 L435,170 M525,335 L510,190"/>
+                </g>
+
+                <!-- Il Molo Vecchio e la Lanterna -->
+                <path d="M510,335 L435,372 L442,384 L525,347 Z" fill="#c9b695" stroke="#3e3022" stroke-width="1.5"/>
+                <text x="415" y="398" font-family="Cinzel, serif" font-size="10" fill="#2c2118" font-weight="700">MOLO VECCHIO</text>
+
+                <!-- La Lanterna (Sinistra) -->
+                <g transform="translate(56,372)">
+                  <path d="M-8,28 L8,28 L5,-18 L-5,-18 Z" fill="#efe4ce" stroke="#1e1813" stroke-width="1.3"/>
+                  <rect x="-6" y="-24" width="12" height="6" fill="#c9a24b" stroke="#1e1813" stroke-width="1"/>
+                  <circle cx="0" cy="-28" r="5" fill="#f2c96b" opacity="0.75"/>
+                  <text x="-18" y="42" font-family="Cinzel, serif" font-size="10" fill="#1e1813" font-weight="700">LANTERNA</text>
+                </g>
+
+                <!-- Velieri incisi nel Porto -->
+                <g transform="translate(275,372)" stroke="#3b3128" fill="none" stroke-width="1.2">
+                  <path d="M-16,4 Q0,12 16,4 L12,10 L-12,10 Z" fill="#7c5d3f"/>
+                  <line x1="0" y1="4" x2="0" y2="-16"/>
+                  <path d="M0,-14 Q11,-8 0,-1 Z" fill="#f4efe6"/>
+                </g>
+                <g transform="translate(360,402) scale(0.85)" stroke="#3b3128" fill="none" stroke-width="1.2">
+                  <path d="M-16,4 Q0,12 16,4 L12,10 L-12,10 Z" fill="#7c5d3f"/>
+                  <line x1="0" y1="4" x2="0" y2="-16"/>
+                  <path d="M0,-14 Q11,-8 0,-1 Z" fill="#f4efe6"/>
+                </g>
+
+                <!-- Rosa dei Venti Incisa -->
+                <g transform="translate(682,402) scale(0.72)">
+                  <circle cx="0" cy="0" r="34" fill="none" stroke="#4d3d2c" stroke-width="1.2"/>
+                  <circle cx="0" cy="0" r="28" fill="none" stroke="#4d3d2c" stroke-width="0.6" stroke-dasharray="3,2"/>
+                  <polygon points="0,-36 6,-6 0,-10 -6,-6" fill="#7c1d1d"/>
+                  <polygon points="0,36 6,6 0,10 -6,6" fill="#3a2d21"/>
+                  <polygon points="36,0 6,6 10,0 6,-6" fill="#3a2d21"/>
+                  <polygon points="-36,0 -6,6 -10,0 -6,-6" fill="#3a2d21"/>
+                  <text x="-4" y="-40" font-family="Cinzel, serif" font-size="11" font-weight="700" fill="#7c1d1d">N</text>
+                </g>
+
+                <!-- Cartiglio Titolo Mappa -->
+                <g transform="translate(20,16)">
+                  <rect x="0" y="0" width="212" height="54" rx="4" fill="#f4efe6" fill-opacity="0.9" stroke="#7a6140" stroke-width="1.5"/>
+                  <text x="106" y="23" text-anchor="middle" font-family="Cinzel Decorative, serif" font-size="13" font-weight="700" fill="#7c1d1d">JANUA SUPERBA</text>
+                  <text x="106" y="40" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="12" fill="#2c2118">Anno MDLXXV · Golfo Ligure</text>
+                </g>
+
+                <!-- 5 ZONE CLICCABILI -->
+                <!-- 1. Prè & Campo Pisano -->
+                <g class="map-zone" id="zone-pre" onclick="selectDistrict('pre')">
+                  <circle class="zone-ring" cx="178" cy="272" r="38" fill="#5e3a2c" fill-opacity="0.22" stroke="#5e3a2c" stroke-width="2" stroke-dasharray="4,3"/>
+                  <text x="178" y="269" text-anchor="middle" font-family="Cinzel, serif" font-size="10.5" font-weight="700" fill="#1e1813">PRÈ &amp;</text>
+                  <text x="178" y="282" text-anchor="middle" font-family="Cinzel, serif" font-size="9.5" font-weight="700" fill="#1e1813">CAMPO PISANO</text>
+                  <text x="178" y="295" text-anchor="middle" font-family="EB Garamond, serif" font-size="10" fill="#7c1d1d">1 Lira · Pericolo 5</text>
+                </g>
+
+                <!-- 2. Cantieri di Strada Nuova -->
+                <g class="map-zone" id="zone-strada_nuova" onclick="selectDistrict('strada_nuova')">
+                  <rect class="zone-ring" x="280" y="148" width="166" height="54" rx="8" fill="#c9a24b" fill-opacity="0.28" stroke="#8a641b" stroke-width="2" stroke-dasharray="4,3"/>
+                  <text x="363" y="170" text-anchor="middle" font-family="Cinzel, serif" font-size="11" font-weight="700" fill="#1e1813">STRADA NUOVA</text>
+                  <text x="363" y="183" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-size="10.5" fill="#4d4035">Cantieri dei Rolli</text>
+                  <text x="363" y="195" text-anchor="middle" font-family="EB Garamond, serif" font-size="10" fill="#7c1d1d">Solo Giorno · Pericolo 5</text>
+                </g>
+
+                <!-- 3. Sottoripa & Il Molo -->
+                <g class="map-zone" id="zone-sottoripa" onclick="selectDistrict('sottoripa')">
+                  <ellipse class="zone-ring" cx="355" cy="275" rx="68" ry="34" fill="#2b4764" fill-opacity="0.22" stroke="#2b4764" stroke-width="2" stroke-dasharray="4,3"/>
+                  <text x="355" y="272" text-anchor="middle" font-family="Cinzel, serif" font-size="11" font-weight="700" fill="#1e1813">SOTTORIPA &amp; MOLO</text>
+                  <text x="355" y="286" text-anchor="middle" font-family="EB Garamond, serif" font-size="10" fill="#7c1d1d">3 Lire · Pericolo 4</text>
+                </g>
+
+                <!-- 4. Portoria / San Vincenzo -->
+                <g class="map-zone" id="zone-portoria" onclick="selectDistrict('portoria')">
+                  <circle class="zone-ring" cx="556" cy="212" r="42" fill="#1f4d36" fill-opacity="0.22" stroke="#1f4d36" stroke-width="2" stroke-dasharray="4,3"/>
+                  <text x="556" y="209" text-anchor="middle" font-family="Cinzel, serif" font-size="10.5" font-weight="700" fill="#1e1813">PORTORIA</text>
+                  <text x="556" y="222" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#1e1813">S. VINCENZO</text>
+                  <text x="556" y="235" text-anchor="middle" font-family="EB Garamond, serif" font-size="10" fill="#1f4d36">2 Lire · Pericolo 3</text>
+                </g>
+
+                <!-- 5. Sarzano / Castello / Ravecca -->
+                <g class="map-zone" id="zone-sarzano" onclick="selectDistrict('sarzano')">
+                  <circle class="zone-ring" cx="536" cy="316" r="42" fill="#6b5075" fill-opacity="0.22" stroke="#4d3556" stroke-width="2" stroke-dasharray="4,3"/>
+                  <text x="536" y="313" text-anchor="middle" font-family="Cinzel, serif" font-size="10.5" font-weight="700" fill="#1e1813">SARZANO</text>
+                  <text x="536" y="326" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#1e1813">CASTELLO</text>
+                  <text x="536" y="339" text-anchor="middle" font-family="EB Garamond, serif" font-size="10" fill="#4d3556">4 Lire · Pericolo 2</text>
+                </g>
+
+                <!-- Layer Pedine Dinamiche (G1, G2, Casa) -->
+                <g id="map-tokens"></g>
+
+                <!-- Vignetta cartografica -->
+                <rect x="0" y="0" width="760" height="460" fill="url(#mapVignette)" pointer-events="none"/>
+              </svg>
+            </div>
+
+            <!-- Scheda Quartiere Selezionato -->
+            <div id="district-detail" class="mt-3 p-3 rounded bg-[#efe4ce]/80 border border-[#9d835d] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 id="dist-name" class="font-cinzel font-bold text-base text-[#7c1d1d]">Portoria / San Vincenzo</h3>
+                  <span id="dist-badges" class="text-xs font-cinzel px-2 py-0.5 rounded bg-[#232629] text-[#f4efe6]">Affitto: 2 Lire · Pericolo: 3</span>
+                </div>
+                <p id="dist-desc" class="text-sm text-[#2c2118] mt-1"></p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 shrink-0">
+                <button id="btn-set-home" onclick="setHomeDistrict()" class="gold-btn px-2.5 py-1.5 rounded text-xs font-cinzel font-bold">⌂ Stabilisci Alloggio</button>
+                <button onclick="movePlayerToSelected(0)" class="wax-btn px-2.5 py-1.5 rounded text-xs font-cinzel">Sposta G1</button>
+                <button onclick="movePlayerToSelected(1)" class="ink-btn px-2.5 py-1.5 rounded text-xs font-cinzel">Sposta G2</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selettore Fazione Protettrice -->
+          <div class="parchment p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-cinzel font-bold text-base text-[#1e1813]">🛡 Fazione Protettrice</h2>
+              <span id="faction-active-label" class="text-xs font-cinzel font-bold text-[#7c1d1d]">Nessun Protettore</span>
+            </div>
+            <div id="faction-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Colonna Destra: Tracciati Cliccabili & Tiradadi Automatico -->
+        <div class="lg:col-span-5 space-y-5">
+
+          <!-- Tracciati dei 2 Giocatori -->
+          <div class="parchment p-4 space-y-3.5">
+            <h2 class="font-cinzel font-bold text-base text-[#7c1d1d] border-b border-[#b79d76] pb-1.5">
+              I Due Viaggiatori del Tempo
+            </h2>
+            <div id="players-panel" class="space-y-3"></div>
+          </div>
+
+          <!-- Tracciati Condivisi e Cittadini -->
+          <div class="parchment p-4 space-y-3.5">
+            <h2 class="font-cinzel font-bold text-base text-[#7c1d1d] border-b border-[#b79d76] pb-1.5">
+              Tracciati di Sopravvivenza &amp; Città
+            </h2>
+
+            <!-- Lire Genovesi -->
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded bg-[#efe4ce]/80 border border-[#b79d76]">
+              <div>
+                <div class="font-cinzel text-xs uppercase text-[#4d4035] font-bold">Cassa Comune (Lire Genovesi)</div>
+                <div class="flex items-baseline gap-2">
+                  <span id="val-lire" class="font-display text-2xl text-[#7c1d1d]">12</span>
+                  <span class="text-xs text-[#4d4035]">Lire (<span id="val-scudi">3.0</span> Scudi d'oro)</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="changeLire(-5)" class="ink-btn px-2 py-1 rounded text-xs font-cinzel">-5</button>
+                <button onclick="changeLire(-1)" class="ink-btn px-2 py-1 rounded text-xs font-cinzel">-1</button>
+                <button onclick="changeLire(1)" class="gold-btn px-2 py-1 rounded text-xs font-cinzel font-bold">+1</button>
+                <button onclick="changeLire(5)" class="gold-btn px-2 py-1 rounded text-xs font-cinzel font-bold">+5</button>
+              </div>
+            </div>
+
+            <!-- Copertura Condivisa -->
+            <div>
+              <div class="flex justify-between text-xs font-cinzel font-bold mb-1">
+                <span>🎭 Copertura Condivisa (0 = Sant'Uffizio)</span>
+                <span id="val-copertura" class="text-[#1f4d36]">6 / 10</span>
+              </div>
+              <div id="track-copertura" class="flex flex-wrap gap-1"></div>
+            </div>
+
+            <!-- Tensione Civile -->
+            <div>
+              <div class="flex justify-between text-xs font-cinzel font-bold mb-1">
+                <span>⚔ Tensione Civile (8+ = Sparatorie)</span>
+                <span id="val-tensione" class="text-[#9c4a12]">3 / 10</span>
+              </div>
+              <div id="track-tensione" class="flex flex-wrap gap-1"></div>
+            </div>
+
+            <!-- Allarme Peste -->
+            <div>
+              <div class="flex justify-between text-xs font-cinzel font-bold mb-1">
+                <span>☣ Allarme Peste (8+ = Quarantena)</span>
+                <span id="val-peste" class="text-[#4a5320]">2 / 10</span>
+              </div>
+              <div id="track-peste" class="flex flex-wrap gap-1"></div>
+            </div>
+
+            <!-- Riparazione Macchina del Tempo (6 Ingranaggi) -->
+            <div class="pt-1 border-t border-[#b79d76]">
+              <div class="flex justify-between text-xs font-cinzel font-bold mb-2">
+                <span>⚙ Riparazione Macchina del Tempo (Obiettivo: 6/6)</span>
+                <span id="val-riparazione" class="text-[#8a641b]">0 / 6</span>
+              </div>
+              <div id="track-riparazione" class="flex flex-wrap items-center justify-between gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Tiradadi Automatico Animato -->
+          <div class="parchment-dark p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-cinzel font-bold text-base text-[#e3c478]">🎲 Tiradadi d'Avorio</h2>
+              <div class="flex items-center gap-1.5 text-xs">
+                <label for="dice-mod" class="text-[#c9b796]">Mod:</label>
+                <select id="dice-mod" class="bg-[#16100c] border border-[#c9a24b]/50 rounded px-1.5 py-0.5 text-[#f4efe6] font-cinzel text-xs">
+                  <option value="-3">-3</option>
+                  <option value="-2">-2</option>
+                  <option value="-1">-1</option>
+                  <option value="0" selected>0</option>
+                  <option value="1">+1</option>
+                  <option value="2">+2</option>
+                  <option value="3">+3</option>
+                  <option value="4">+4</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-4 py-2">
+              <div id="die-1" class="ivory-die">6</div>
+              <div id="die-2" class="ivory-die">6</div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="rollHistoricalEvent(false)" class="wax-btn py-2 px-2 rounded text-xs font-cinzel font-bold">
+                📜 Evento (2d6)
+              </button>
+              <button onclick="rollSkillCheck()" class="gold-btn py-2 px-2 rounded text-xs font-cinzel font-bold">
+                ⚖ Prova (2d6)
+              </button>
+              <button onclick="rollNightCheck(false)" class="ink-btn py-2 px-2 rounded text-xs font-cinzel font-bold">
+                🌙 Notte (1d6)
+              </button>
+            </div>
+
+            <div id="dice-result-box" class="p-3 rounded bg-[#140e0b] border border-[#c9a24b]/30 text-sm text-[#e8dcc4] min-h-[76px]">
+              <p class="italic text-[#b9a584]">Scegli un tiro sopra: Evento Storico mensile, Prova di Abilità o Pericolo Notturno nei caruggi.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEZIONE 2: MODALITÀ GAME MASTER NARRATIVA                 -->
+    <!-- ========================================================= -->
+    <section id="view-gm" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Pannello Narrativo Interattivo (8 colonne) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="parchment p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#9d835d] pb-3">
+              <div>
+                <span class="text-xs font-cinzel uppercase tracking-widest text-[#7c1d1d] font-bold">Cronaca Guidata del Game Master</span>
+                <h2 id="gm-title" class="font-display text-xl sm:text-2xl text-[#1e1813]">Aprile 1575 · Lo Schianto a Sottoripa</h2>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span id="gm-phase-badge" class="px-3 py-1 rounded bg-[#7c1d1d] text-[#f4efe6] font-cinzel text-xs font-bold">Fase 1 / 5</span>
+              </div>
+            </div>
+
+            <!-- Barra delle 5 Fasi -->
+            <div class="grid grid-cols-5 gap-1.5 text-center text-[11px] font-cinzel">
+              <div id="step-1" class="p-1.5 rounded border border-[#7c1d1d] bg-[#7c1d1d] text-[#f4efe6] font-bold">1. Affitto &amp; Evento</div>
+              <div id="step-2" class="p-1.5 rounded border border-[#a88e67] bg-[#efe4ce]/60 text-[#4d4035]">2. Piano</div>
+              <div id="step-3" class="p-1.5 rounded border border-[#a88e67] bg-[#efe4ce]/60 text-[#4d4035]">3. Azioni (2+2)</div>
+              <div id="step-4" class="p-1.5 rounded border border-[#a88e67] bg-[#efe4ce]/60 text-[#4d4035]">4. Notte Caruggi</div>
+              <div id="step-5" class="p-1.5 rounded border border-[#a88e67] bg-[#efe4ce]/60 text-[#4d4035]">5. Fine Mese</div>
+            </div>
+
+            <!-- Contenuto Dinamico della Fase GM -->
+            <div id="gm-stage" class="space-y-4 text-base leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Colonna Destra: Riepilogo Rapido + Diario Cronologico -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="parchment-dark p-4 space-y-2 text-xs">
+            <h3 class="font-cinzel font-bold text-sm text-[#e3c478] border-b border-[#c9a24b]/30 pb-1.5">Stato Rapido della Squadra</h3>
+            <div id="gm-quick-status" class="grid grid-cols-2 gap-2 pt-1"></div>
+          </div>
+
+          <div class="parchment p-4 flex flex-col h-[480px]">
+            <div class="flex items-center justify-between border-b border-[#9d835d] pb-2 mb-2">
+              <h3 class="font-cinzel font-bold text-sm text-[#7c1d1d]">📖 Diario di Sopravvivenza</h3>
+              <span id="diary-count" class="text-xs text-[#4d4035]">0 voci</span>
+            </div>
+            <div id="diary-log" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEZIONE 3: ARCHIVIO 22 CARTE ILLUSTRATE & INVENTARIO      -->
+    <!-- ========================================================= -->
+    <section id="view-cards" class="hidden space-y-5">
+      <div class="parchment p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-xl text-[#7c1d1d]">Archivio Incisioni · 12 PNG Storici &amp; 10 Oggetti</h2>
+          <p class="text-sm text-[#4d4035] italic">Clicca una carta per ruotarla in 3D e leggere la biografia storica e la regola meccanica.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setCardFilter('all')" id="flt-all" class="wax-btn px-3 py-1.5 rounded text-xs font-cinzel font-bold">Tutte (22)</button>
+          <button onclick="setCardFilter('npc')" id="flt-npc" class="ink-btn px-3 py-1.5 rounded text-xs font-cinzel">PNG Storici (12)</button>
+          <button onclick="setCardFilter('item')" id="flt-item" class="ink-btn px-3 py-1.5 rounded text-xs font-cinzel">Oggetti &amp; Trucchi (10)</button>
+          <button onclick="setCardFilter('inv')" id="flt-inv" class="ink-btn px-3 py-1.5 rounded text-xs font-cinzel">Inventario (<span id="flt-inv-count">0</span>)</button>
+          <button onclick="drawRandomCard()" class="gold-btn px-3 py-1.5 rounded text-xs font-cinzel font-bold">🎲 Pesca Casuale</button>
+        </div>
+      </div>
+
+      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODALE CREAZIONE SQUADRA (2 GIOCATORI)                    -->
+  <!-- ========================================================= -->
+  <div id="setup-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div class="parchment max-w-4xl w-full p-5 sm:p-7 my-auto space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="text-center space-y-1">
+        <span class="font-cinzel text-xs uppercase tracking-widest text-[#7c1d1d] font-bold">Genova · Aprile 1575</span>
+        <h2 class="font-display text-2xl sm:text-3xl text-[#1e1813]">ZENA 1575: Scegliete le Coperture</h2>
+        <p class="text-sm sm:text-base text-[#4d4035] italic max-w-2xl mx-auto">
+          La macchina del tempo si è schiantata dietro Sottoripa. Scegliete due ruoli distinti per sopravvivere 12 mesi tra guerra civile, peste e Sant'Uffizio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Giocatore 1 -->
+        <div class="p-4 rounded bg-[#efe4ce]/80 border border-[#9d835d] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-cinzel font-bold text-sm text-[#7c1d1d]">VIAGGIATORE 1 (G1)</span>
+            <span class="px-2 py-0.5 rounded bg-[#7c1d1d] text-[#f4efe6] text-xs font-cinzel">Pedina Cremisi</span>
+          </div>
+          <input id="setup-p1-name" type="text" value="Marco" placeholder="Nome Giocatore 1"
+                 class="w-full px-3 py-1.5 rounded bg-[#fdf8ee] border border-[#8a7351] font-cinzel text-sm text-[#1e1813]" />
+          <div id="setup-p1-roles" class="space-y-2"></div>
+        </div>
+
+        <!-- Giocatore 2 -->
+        <div class="p-4 rounded bg-[#efe4ce]/80 border border-[#9d835d] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-cinzel font-bold text-sm text-[#1f4d36]">VIAGGIATORE 2 (G2)</span>
+            <span class="px-2 py-0.5 rounded bg-[#1f4d36] text-[#f4efe6] text-xs font-cinzel">Pedina Smeraldo</span>
+          </div>
+          <input id="setup-p2-name" type="text" value="Elena" placeholder="Nome Giocatore 2"
+                 class="w-full px-3 py-1.5 rounded bg-[#fdf8ee] border border-[#8a7351] font-cinzel text-sm text-[#1e1813]" />
+          <div id="setup-p2-roles" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div id="setup-error" class="hidden text-center text-sm font-bold text-[#7c1d1d]">
+        I due giocatori devono scegliere due ruoli di copertura diversi!
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button onclick="startNewGame()" class="wax-btn px-6 py-2.5 rounded font-cinzel font-bold text-sm tracking-wide">
+          🕯 Inizia il Turno 1 (Aprile 1575)
+        </button>
+        <button id="btn-cancel-setup" onclick="closeSetupModal()" class="ink-btn px-4 py-2.5 rounded font-cinzel text-sm hidden">
+          Annulla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALE CODICE & REGOLAMENTO RAPIDO                        -->
+  <!-- ========================================================= -->
+  <div id="rules-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="parchment max-w-5xl w-full p-4 sm:p-7 max-h-[92vh] overflow-y-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#9d835d] pb-3">
+        <div>
+          <span class="text-xs font-cinzel uppercase tracking-widest text-[#7c1d1d] font-bold">Codice Miniato · Genova MDLXXV</span>
+          <h2 class="font-display text-xl sm:text-2xl text-[#1e1813]">Istruzioni di Gioco &amp; Guida Pratica</h2>
+        </div>
+        <button onclick="closeRulesModal()" class="wax-btn px-3.5 py-1.5 rounded font-cinzel text-xs font-bold">✕ Chiudi</button>
+      </div>
+
+      <!-- Barra Sezioni Navigabili -->
+      <div class="flex flex-wrap gap-1.5 text-xs font-cinzel border-b border-[#b79d76] pb-3">
+        <a href="#rule-sec-1" class="ink-btn px-2.5 py-1 rounded">1. Obiettivo</a>
+        <a href="#rule-sec-2" class="ink-btn px-2.5 py-1 rounded">2. Guida App</a>
+        <a href="#rule-sec-3" class="ink-btn px-2.5 py-1 rounded">3. Ruoli &amp; Partenza</a>
+        <a href="#rule-sec-4" class="ink-btn px-2.5 py-1 rounded">4. Le 5 Fasi</a>
+        <a href="#rule-sec-5" class="ink-btn px-2.5 py-1 rounded">5. Quartieri &amp; Fazioni</a>
+        <a href="#rule-sec-6" class="ink-btn px-2.5 py-1 rounded">6. Eventi (2–12)</a>
+        <a href="#rule-sec-7" class="ink-btn px-2.5 py-1 rounded">7. Consigli Tattici</a>
+      </div>
+
+      <!-- 1. Obiettivo, Durata e Vittoria/Sconfitta -->
+      <details id="rule-sec-1" open class="rounded bg-[#efe4ce]/85 border border-[#9d835d] overflow-hidden">
+        <summary class="cursor-pointer px-4 py-2.5 font-cinzel font-bold text-sm sm:text-base text-[#7c1d1d] bg-[#e2d2b5]/80 hover:bg-[#d8c49e]">
+          1. Obiettivo, Durata e Condizioni di Vittoria / Sconfitta
+        </summary>
+        <div class="p-4 text-sm leading-relaxed space-y-2">
+          <p><strong>ZENA 1575</strong> è un gioco cooperativo per <strong>2 giocatori</strong> del XXI secolo bloccati nella Genova dell'<strong>Aprile 1575</strong> con la macchina del tempo guasta dietro Sottoripa.</p>
+          <p><strong>Durata:</strong> 12 Turni mensili (da <em>Aprile 1575</em> a <em>Marzo 1576</em>, promulgazione delle <em>Leges Novae</em>).</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded bg-[#1f4d36]/15 border border-[#1f4d36]">
+              <div class="font-cinzel font-bold text-[#1f4d36] text-xs uppercase mb-1">✦ Vittoria</div>
+              <p>Arrivare alla fine del <strong>Turno 12</strong> entrambi vivi (<strong>Salute ≥ 1</strong>), con <strong>Copertura ≥ 1</strong> e <strong>6/6 Punti Riparazione</strong>.</p>
+            </div>
+            <div class="p-3 rounded bg-[#7c1d1d]/15 border border-[#7c1d1d]">
+              <div class="font-cinzel font-bold text-[#7c1d1d] text-xs uppercase mb-1">☠ Sconfitta</div>
+              <p>Uno dei due muore (<strong>0 Salute</strong>), la <strong>Copertura</strong> tocca <strong>0</strong> (Inquisizione o galea a vita), oppure scade il Turno 12 senza aver completato i 6 Punti Riparazione.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2. Come si usa questa App -->
+      <details id="rule-sec-2" open class="rounded bg-[#efe4ce]/85 border border-[#9d835d] overflow-hidden">
+        <summary class="cursor-pointer px-4 py-2.5 font-cinzel font-bold text-sm sm:text-base text-[#7c1d1d] bg-[#e2d2b5]/80 hover:bg-[#d8c49e]">
+          2. Come si usa questa App (Guida Rapida ai Comandi)
+        </summary>
+        <div class="p-4 text-sm leading-relaxed grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-2.5 rounded bg-[#f4efe6]/80 border border-[#b79d76]">
+            <strong class="font-cinzel text-xs text-[#7c1d1d]">🗺 Plancia &amp; Mappa</strong>
+            <p class="mt-0.5">Cliccate direttamente su tacche, cuori, pulsanti <code>+/-</code> e ingranaggi per aggiornare <em>Salute, Zeneize, Copertura, Lire</em> (1 Scudo ≈ 4 Lire), <em>Tensione Civile, Allarme Peste</em> e <em>Riparazione</em>. Cliccate i quartieri sulla mappa SVG per muovere le pedine <strong>G1</strong>, <strong>G2</strong> e la casa (<strong>⌂</strong>), e usate il pannello sottostante per scegliere la Fazione Protettrice.</p>
+          </div>
+          <div class="p-2.5 rounded bg-[#f4efe6]/80 border border-[#b79d76]">
+            <strong class="font-cinzel text-xs text-[#7c1d1d]">🎲 Tiradadi d'Avorio</strong>
+            <p class="mt-0.5">Dal pannello scuro a destra potete lanciare <code>2d6</code> per gli <strong>Eventi Storici</strong> mensili (con pulsante per applicarne gli effetti) e per le <strong>Prove di Abilità</strong> (con selettore modificatore), oppure <code>1d6</code> per la <strong>Notte nei Caruggi</strong>.</p>
+          </div>
+          <div class="p-2.5 rounded bg-[#f4efe6]/80 border border-[#b79d76]">
+            <strong class="font-cinzel text-xs text-[#7c1d1d]">🕯 Cronaca del Game Master</strong>
+            <p class="mt-0.5">Seguite turno per turno il flusso guidato in <strong>5 fasi</strong>: affitto/evento, piano (insieme o divisi), azioni (2+2), notte nei caruggi e chiusura del mese. Gestisce incontri casuali con i PNG a scelta multipla e aggiorna il Diario di Sopravvivenza.</p>
+          </div>
+          <div class="p-2.5 rounded bg-[#f4efe6]/80 border border-[#b79d76]">
+            <strong class="font-cinzel text-xs text-[#7c1d1d]">🃏 Mazzo 22 Carte, Audio &amp; Salvataggio</strong>
+            <p class="mt-0.5">Nell'Archivio Carte filtrate <em>PNG Storici (12)</em> e <em>Oggetti &amp; Trucchi (10)</em>, cliccate una carta per girarla (<strong>flip 3D</strong>), pescate casualmente o usate gli effetti direttamente nell'inventario attivo. In alto attivate/disattivate l'<strong>Audio</strong>; i progressi si salvano automaticamente in <code>localStorage</code>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. Preparazione e 4 Ruoli di Copertura -->
+      <details id="rule-sec-3" class="rounded bg-[#efe4ce]/85 border border-[#9d835d] overflow-hidden">
+        <summary class="cursor-pointer px-4 py-2.5 font-cinzel font-bold text-sm sm:text-base text-[#7c1d1d] bg-[#e2d2b5]/80 hover:bg-[#d8c49e]">
+          3. Preparazione e i 4 Ruoli di Copertura
+        </summary>
+        <div class="p-4 text-sm space-y-3">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b-2 border-[#8a7351] font-cinzel text-[#7c1d1d]">
+                  <th class="py-1.5 pr-2">Ruolo di Copertura</th>
+                  <th class="py-1.5 pr-2">Bonus Meccanico</th>
+                  <th class="py-1.5">Punto Debole</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#b79d76]">
+                <tr>
+                  <td class="py-2 pr-2 font-bold">⚗ Lo Speziale Forestiero</td>
+                  <td class="py-2 pr-2">+2 alle prove di Salute e Prevenzione; riduce il costo delle cure.</td>
+                  <td class="py-2 italic text-[#7c1d1d]">Fallendo con 2–4 suscita sospetti di stregoneria (-2 Copertura).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-bold">✒ Il Computista</td>
+                  <td class="py-2 pr-2">+2 alle prove di Lavoro (uffici/mercanti) e Commercio.</td>
+                  <td class="py-2 italic text-[#7c1d1d]">-1 a fuga o difesa fisica.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-bold">📐 Il Disegnatore di Cantiere</td>
+                  <td class="py-2 pr-2">+2 per lavorare nei cantieri di Strada Nuova e trovare Pezzi di Riparazione.</td>
+                  <td class="py-2 italic text-[#7c1d1d]">Ogni fallimento in cantiere costa -1 Salute.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-bold">🎭 Il Mediante (Viaggiatore)</td>
+                  <td class="py-2 pr-2">+2 a Copertura, Protezione e Corruzione.</td>
+                  <td class="py-2 italic text-[#7c1d1d]">Guadagna 1 Lira in meno nei lavori umili.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-2.5 rounded bg-[#201a15] text-[#f4efe6] text-xs font-cinzel">
+            Valori di Partenza: Salute 8/10 a testa · Copertura 6/10 condivisa · Lire 12 condivise · Zeneize 0/3 a testa (-1 interazioni popolari se a 0) · Tensione Civile 3/10 · Allarme Peste 2/10 · Riparazione 0/6.
+          </div>
+        </div>
+      </details>
+
+      <!-- 4. Struttura del Turno (5 Fasi) -->
+      <details id="rule-sec-4" class="rounded bg-[#efe4ce]/85 border border-[#9d835d] overflow-hidden">
+        <summary class="cursor-pointer px-4 py-2.5 font-cinzel font-bold text-sm sm:text-base text-[#7c1d1d] bg-[#e2d2b5]/80 hover:bg-[#d8c49e]">
+          4. Struttura del Turno (Le 5 Fasi Mensili)
+        </summary>
+        <div class="p-4 text-sm leading-relaxed space-y-2">
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><strong>Fase 1 – Affitto e Bollettino Storico:</strong> pagate l'affitto del quartiere + <strong>2 Lire</strong> totali di vitto (senza soldi dormite in strada: <strong>-2 Salute, -1 Copertura</strong>). Poi tirate <code>2d6</code> sulla Tabella Eventi Storici.</li>
+            <li><strong>Fase 2 – Insieme o Divisi?:</strong> restare insieme dà <strong>+1 reciproco</strong> alle prove fisiche e di sicurezza; dividersi copre 2 zone diverse ma <strong>raddoppia i danni</strong> di Salute o Copertura sui fallimenti.</li>
+            <li><strong>Fase 3 – Azioni (2 a testa):</strong> Lavorare, Studiare lingua e costumi (+1 Zeneize o recupera Copertura), Cercare Protezione, Caccia ai Componenti (+1 Riparazione, costa ≥4 Lire o accesso a botteghe), Prevenzione e Cura (+2 Salute o scudo dal contagio per il turno).</li>
+            <li><strong>Fase 4 – Risoluzione delle Prove (<code>2d6 + Modificatori</code>):</strong>
+              <ul class="list-disc pl-5 mt-1 text-xs sm:text-sm">
+                <li><strong>2–6:</strong> Fallimento (complicazione: perdita di 1–2 Salute, Copertura o Lire).</li>
+                <li><strong>7–9:</strong> Successo con costo (riuscite ma spendete 2 Lire extra, attirate una spia o vi affaticate).</li>
+                <li><strong>10+:</strong> Successo pieno (bonus +1 Lira o +1 Copertura).</li>
+              </ul>
+            </li>
+            <li><strong>Fase 5 – La Notte nei Caruggi:</strong> tirate <code>1d6</code>. Se <strong>≤</strong> al Pericolo Notturno del quartiere (<strong>+1</strong> se Tensione Civile ≥ 7), subite imboscata, perquisizione o contagio (prova di fuga/corruzione oppure <strong>-2 Salute</strong> o <strong>-3 Lire</strong>).</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- 5. Quartieri, Fazioni, Pericoli & Regole Storiche -->
+      <details id="rule-sec-5" class="rounded bg-[#efe4ce]/85 border border-[#9d835d] overflow-hidden">
+        <summary class="cursor-pointer px-4 py-2.5 font-cinzel font-bold text-sm sm:text-base text-[#7c1d1d] bg-[#e2d2b5]/80 hover:bg-[#d8c49e]">
+          5. Quartieri di Genova, Fazioni, Pericoli &amp; Regole Storiche
+        </summary>
+        <div class="p-4 text-sm space-y-3">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b-2 border-[#8a7351] font-cinzel text-[#7c1d1d]">
+                  <th class="py-1 pr-2">Quartiere</th>
+                  <th class="py-1 pr-2">Affitto</th>
+                  <th class="py-1 pr-2">Pericolo</th>
+                  <th class="py-1">Bonus e Rischi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#b79d76]">
+                <tr><td class="py-1.5 pr-2 font-bold">Sarzano / Castello / Ravecca</td><td>4 Lire</td><td>2 (Basso)</td><td>Zona alta e ventilata: +1 Prevenzione e Cura. Ronde rionali attente.</td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Sottoripa &amp; Il Molo</td><td>3 Lire</td><td>4 (Alto)</td><td>+2 per Componenti rari, ma +1 rischio contagio dalle navi.</td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Cantieri di Strada Nuova</td><td>Solo giorno</td><td>5 (Letale)</td><td>Non affittabile di notte. Di giorno +2 ai guadagni di lavoro.</td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Prè &amp; Campo Pisano</td><td>1 Lira</td><td>5 (Estremo)</td><td>Quasi gratuito per nascondersi, ma tagliagole e pulci ovunque.</td></tr>
+                <tr><td class="py-1.5 pr-2 font-bold">Portoria / San Vincenzo</td><td>2 Lire</td><td>3 (Medio)</td><td>Vicino all'Ospedale di Pammatone e ai setaioli. Ottimo inizio.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+            <div class="p-2.5 rounded bg-[#f4efe6]/80 border border-[#b79d76]">
+              <strong class="font-cinzel text-[#7c1d1d]">🛡 Fazioni Protettrici</strong>
+              <ul class="list-disc pl-4 mt-1 space-y-0.5">
+                <li><strong>Maestri Antelami (Arti):</strong> +2 Lire/mese e copertura accento.</li>
+                <li><strong>Portico di San Luca (Nobili Vecchi):</strong> +3 Lire/mese e metalli rari (+1 Pericolo Notturno).</li>
+                <li><strong>Portico di San Pietro (Nobili Nuovi):</strong> -1 Pericolo Notturno nei caruggi (rischio col blocco Doria).</li>
+                <li><strong>Banco di San Giorgio / Clero:</strong> +2 Copertura (scrutinio Sant'Uffizio).</li>
+              </ul>
+            </div>
+            <div class="p-2.5 rounded bg-[#f4efe6]/80 border border-[#b79d76]">
+              <strong class="font-cinzel text-[#7c1d1d]">☠ Chi Evitare &amp; Soglie Critiche</strong>
+              <ul class="list-disc pl-4 mt-1 space-y-0.5">
+                <li><strong>Sant'Uffizio, Bargelli, Bravi/Cappellazzi</strong> e <strong>Medici accademici</strong> (curano con salassi: senza lo Speziale tirate <code>1d6</code>, con <code>1–3</code> perdete 1 Salute invece di guadagnarla!).</li>
+                <li><strong>Tabù Lingua:</strong> se vi scappa al tavolo una parola moderna o anglicismo durante il ruolo: <strong>-1 Copertura</strong>!</li>
+                <li><strong>Soglie:</strong> Tensione Civile ≥ 8 (sparatorie e blocchi notturni); Allarme Peste ≥ 8 (quarantena, -1 Salute/turno senza precauzioni).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6. Tabella Eventi Storici (2-12) -->
+      <details id="rule-sec-6" class="rounded bg-[#efe4ce]/85 border border-[#9d835d] overflow-hidden">
+        <summary class="cursor-pointer px-4 py-2.5 font-cinzel font-bold text-sm sm:text-base text-[#7c1d1d] bg-[#e2d2b5]/80 hover:bg-[#d8c49e]">
+          6. Tabella Eventi Storici (2–12)
+        </summary>
+        <div class="p-4">
+          <div id="rules-events-table" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+      </details>
+
+      <!-- 7. Consigli Tattici -->
+      <details id="rule-sec-7" class="rounded bg-[#efe4ce]/85 border border-[#9d835d] overflow-hidden">
+        <summary class="cursor-pointer px-4 py-2.5 font-cinzel font-bold text-sm sm:text-base text-[#7c1d1d] bg-[#e2d2b5]/80 hover:bg-[#d8c49e]">
+          7. Consigli Tattici per la Sopravvivenza
+        </summary>
+        <div class="p-4 text-sm">
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Iniziate a <strong>Portoria</strong> per risparmiare, poi spostate l'alloggio a <strong>Sarzano/Castello</strong> appena avete entrate stabili.</li>
+            <li>Non fingete lo <em>zeneize</em> se siete ancora a 0: spacciatevi per <strong>lombardi antelami</strong> o <strong>toscani</strong>.</li>
+            <li>Non bevete mai acqua cruda dalle cisterne: bollite l'acqua o bevete <strong>vino annacquato</strong>.</li>
+            <li>Usate <strong>acquavite</strong> e <strong>sapone alla cenere</strong> su ogni ferita nei cantieri per evitare la sepsi.</li>
+            <li>Nascondete sempre dispositivi del XXI secolo, plastica e acciaio inox lontano dagli occhi del Sant'Uffizio.</li>
+            <li>Evitate di restare esposti con i <strong>Nobili Vecchi</strong> in estate se esplode la rivolta dei Nuovi.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALE GUIDA RAPIDA INIZIALE (PERGAMENA DI BENVENUTO)     -->
+  <!-- ========================================================= -->
+  <div id="quickguide-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="parchment max-w-2xl w-full p-5 sm:p-7 space-y-4 border-2 border-[#c9a24b]">
+      <div class="text-center space-y-1 border-b border-[#9d835d] pb-3">
+        <span class="font-cinzel text-xs uppercase tracking-widest text-[#7c1d1d] font-bold">Benvenuti a Genova · Aprile 1575</span>
+        <h2 class="font-display text-2xl text-[#1e1813]">Guida Rapida alla Sopravvivenza</h2>
+      </div>
+      <div class="text-sm leading-relaxed space-y-2.5 text-[#2c2118]">
+        <p>La vostra macchina del tempo è precipitata dietro <strong>Sottoripa</strong>. Sopravvivete <strong>12 mesi</strong> (fino a Marzo 1576) raggiungendo <strong>6/6 Punti Riparazione</strong>, entrambi vivi (Salute ≥ 1) e con Copertura ≥ 1.</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Plancia &amp; Mappa:</strong> cliccate tacche, cuori, ingranaggi e quartieri sulla mappa SVG per aggiornare risorse e spostare le pedine <strong>G1, G2</strong> e la casa (<strong>⌂</strong>).</li>
+          <li><strong>Tiradadi:</strong> usate il pannello d'avorio per lanciare <code>2d6</code> (Eventi/Prove) e <code>1d6</code> (Notte nei Caruggi).</li>
+          <li><strong>Game Master &amp; Carte:</strong> seguite le 5 fasi mensili narrative e cliccate le <strong>22 carte</strong> per girarle in 3D.</li>
+          <li><strong>Istruzioni Complete:</strong> sempre riapribili in ogni momento dal pulsante <strong>📜 Istruzioni &amp; Regolamento</strong> in alto.</li>
+        </ul>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#9d835d]">
+        <label class="inline-flex items-center gap-2 text-xs font-cinzel text-[#4d4035] cursor-pointer select-none">
+          <input type="checkbox" id="chk-hide-quickguide" class="accent-[#7c1d1d] w-4 h-4" />
+          Non mostrare più all'avvio
+        </label>
+        <div class="flex gap-2">
+          <button onclick="closeQuickGuide(true)" class="ink-btn px-3.5 py-2 rounded font-cinzel text-xs">Apri Regolamento Completo</button>
+          <button onclick="closeQuickGuide(false)" class="wax-btn px-5 py-2 rounded font-cinzel text-xs font-bold">⚔ Inizia a Giocare</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       AUDIO ENGINE (WEB AUDIO API - NESSUN FILE ESTERNO)
+       ========================================================================= */
+    let audioEnabled = false;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('audio-icon').textContent = audioEnabled ? '🔊' : '🔇';
+      if (audioEnabled) {
+        initAudio();
+        playSound('seal');
+        showToast('Effetti sonori attivati', 'info');
+      } else {
+        showToast('Effetti sonori disattivati', 'info');
+      }
+    }
+
+    function playSound(type) {
+      if (!audioEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      if (type === 'dice') {
+        // Rotolio dadi d'avorio sul legno
+        for (let i = 0; i < 5; i++) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220 + Math.random() * 280, now + i * 0.065);
+          gain.gain.setValueAtTime(0.12, now + i * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.045);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.05);
+        }
+      } else if (type === 'bell') {
+        // Rintocco di campana di San Lorenzo
+        const freqs = [293.66, 587.33, 880];
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.14 / (idx + 1), now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.6);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 1.65);
+        });
+      } else if (type === 'seal') {
+        // Sigillo di ceralacca
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.17);
+      } else if (type === 'parchment') {
+        // Fruscio di pergamena (rumore filtrato)
+        const bufferSize = audioCtx.sampleRate * 0.12;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.3;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1400;
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+        noise.start(now);
+      }
+    }
+
+    /* =========================================================================
+       DATI STORICI E DI GIOCO
+       ========================================================================= */
+    const MONTHS = [
+      'Aprile 1575', 'Maggio 1575', 'Giugno 1575', 'Luglio 1575',
+      'Agosto 1575', 'Settembre 1575', 'Ottobre 1575', 'Novembre 1575',
+      'Dicembre 1575', 'Gennaio 1576', 'Febbraio 1576', 'Marzo 1576'
+    ];
+
+    const ROLES = [
+      {
+        id: 'speziale',
+        name: 'Lo Speziale Forestiero',
+        bonus: '+2 Salute e Prevenzione; cure scontate',
+        weakness: 'Se fallisce con 2–4 suscita sospetti di stregoneria (-2 Copertura)',
+        icon: '⚗'
+      },
+      {
+        id: 'computista',
+        name: 'Il Computista',
+        bonus: '+2 Lavoro (uffici/mercanti) e Commercio',
+        weakness: 'Fragile negli scontri fisici (-1 fuga o difesa)',
+        icon: '✒'
+      },
+      {
+        id: 'disegnatore',
+        name: 'Il Disegnatore di Cantiere',
+        bonus: '+2 Cantieri Strada Nuova e Pezzi di Riparazione',
+        weakness: 'Ogni fallimento in cantiere costa -1 Salute',
+        icon: '📐'
+      },
+      {
+        id: 'mediante',
+        name: 'Il Mediante (Viaggiatore)',
+        bonus: '+2 Copertura, Protezione e Corruzione',
+        weakness: 'Guadagna 1 Lira in meno nei lavori umili',
+        icon: '🎭'
+      }
+    ];
+
+    const DISTRICTS = {
+      sarzano: {
+        id: 'sarzano', name: 'Sarzano / Castello / Ravecca', rent: 4, danger: 2, rentable: true,
+        x: 536, y: 316,
+        desc: 'Zona alta e ventilata, piena di artigiani. +1 a Prevenzione e Cura. Ronde rionali attente.'
+      },
+      sottoripa: {
+        id: 'sottoripa', name: 'Sottoripa & Il Molo', rent: 3, danger: 4, rentable: true,
+        x: 355, y: 275,
+        desc: 'Cuore commerciale e portuale. +2 per trovare Componenti rari, ma +1 rischio contagio dalle navi.'
+      },
+      strada_nuova: {
+        id: 'strada_nuova', name: 'Cantieri di Strada Nuova', rent: 0, danger: 5, rentable: false,
+        x: 363, y: 175,
+        desc: 'Non affittabile (letale di notte). Di giorno: +2 ai guadagni di lavoro nei cantieri dei Rolli.'
+      },
+      pre: {
+        id: 'pre', name: 'Prè & Campo Pisano', rent: 1, danger: 5, rentable: true,
+        x: 178, y: 272,
+        desc: 'Quasi gratuito; ideale per sparire con Copertura bassa, ma infestato da tagliagole e pulci.'
+      },
+      portoria: {
+        id: 'portoria', name: 'Portoria / San Vincenzo', rent: 2, danger: 3, rentable: true,
+        x: 556, y: 212,
+        desc: 'Vicino all\'Ospedale di Pammatone e ai setaioli. Ottimo compromesso iniziale.'
+      }
+    };
+
+    const FACTIONS = [
+      { id: 'none', name: 'Nessun Protettore', bonus: 'Nessun vincolo politico', risk: 'Siete forestieri senza padrino' },
+      { id: 'antelami', name: 'Maestri Antelami', bonus: '+2 Lire/mese e copertura accento', risk: 'Lavoro duro nei cantieri' },
+      { id: 'san_luca', name: 'Portico di San Luca (Vecchi)', bonus: '+3 Lire/mese e metalli rari', risk: '+1 Pericolo Notturno (odio popolare)' },
+      { id: 'san_pietro', name: 'Portico di San Pietro (Nuovi)', bonus: '-1 Pericolo Notturno nei caruggi', risk: 'Rischio durante blocco Doria' },
+      { id: 'san_giorgio', name: 'Banco di S. Giorgio / Clero', bonus: '+2 prove di Copertura', risk: 'Scrutinio del Sant\'Uffizio' }
+    ];
+
+    const EVENTS = {
+      2: {
+        title: 'Sospetto di Contagio al Porto!',
+        desc: 'Una galea proveniente da Messina viene bloccata davanti al Molo. +2 Allarme Peste; chi è al Molo/Sottoripa perde 2 Salute se non supera Salute 7+.',
+        apply: () => {
+          changeStat('peste', 2);
+          state.players.forEach(p => {
+            if (p.district === 'sottoripa' && !p.protectedFromPlague) {
+              p.hp = clamp(p.hp - 2, 0, 10);
+              addDiary('Contagio al Molo', `${p.name} subisce miasmi a Sottoripa (-2 Salute).`, 'danger');
+            }
+          });
+        }
+      },
+      3: {
+        title: 'Scontro armato a Piazza Banchi',
+        desc: 'Tra seguaci dei Nobili Vecchi e Nuovi scoppiano tafferugli con archibugi. +2 Tensione Civile.',
+        apply: () => changeStat('tensione', 2)
+      },
+      4: {
+        title: 'Retata del Sant\'Uffizio',
+        desc: 'Un libraio viene arrestato a San Domenico per testi proibiti. -1 Copertura (ignorato se protetti da San Giorgio/Clero).',
+        apply: () => {
+          if (state.faction !== 'san_giorgio') changeStat('copertura', -1);
+          else addDiary('Scudo del Clero', 'La protezione del Banco/Ordini vi salva dalla retata.', 'good');
+        }
+      },
+      5: {
+        title: 'Piogge torrenziali e fogne straripate',
+        desc: 'I vicoli bassi si allagano di liquami; esplodono febbri intestinali. +1 Allarme Peste; chi vive a Prè o Sottoripa perde 1 Salute.',
+        apply: () => {
+          changeStat('peste', 1);
+          if (state.homeDistrict === 'pre' || state.homeDistrict === 'sottoripa') {
+            state.players.forEach(p => { if (!p.protectedFromPlague) p.hp = clamp(p.hp - 1, 0, 10); });
+          }
+        }
+      },
+      6: {
+        title: 'Arrivo dei marmi di Carrara',
+        desc: 'Grandi blocchi raggiungono Palazzo Tursi in Strada Nuova. +2 Lire di ingaggio straordinario!',
+        apply: () => changeLire(2)
+      },
+      7: {
+        title: 'Mese ordinario nella Superba',
+        desc: 'Le botteghe aprono, le campane di San Lorenzo scandiscono il tempo. Nessun malus; +1 morale.',
+        apply: () => addDiary('Mese Ordinario', 'Nessun imprevisto cittadino questo mese.', 'info')
+      },
+      8: {
+        title: 'Festa di una Corporazione',
+        desc: 'L\'Arte dei Setaioli offre vino e pane: recuperate 2 Lire di vitto e +1 Zeneize al primo giocatore sotto 3.',
+        apply: () => {
+          changeLire(2);
+          const p = state.players.find(pl => pl.zeneize < 3);
+          if (p) p.zeneize++;
+        }
+      },
+      9: {
+        title: 'Asta al Banco di San Giorgio',
+        desc: 'Mercanti e banchieri cercano scrivani onesti. +4 Lire e +1 Copertura!',
+        apply: () => { changeLire(4); changeStat('copertura', 1); }
+      },
+      10: {
+        title: 'Blocco navale di Gian Andrea Doria',
+        desc: 'Le navi dei Vecchi fermano il grano: il vitto sale a 4 Lire questo mese (-2 Lire extra), ma i contrabbandieri vendono Componenti a prezzo scontato!',
+        apply: () => {
+          state.doriaBlockade = true;
+          changeLire(-2);
+          state.copperDiscount = true;
+        }
+      },
+      11: {
+        title: 'Incontro con un alchimista illuminato',
+        desc: 'Un fonditore si incuriosisce delle vostre conoscenze: +1 Riparazione gratis, ma -1 Copertura.',
+        apply: () => { changeStat('riparazione', 1); changeStat('copertura', -1); }
+      },
+      12: {
+        title: 'Voci di Tregua e Istituzione del Bussolo',
+        desc: 'Gli inviati del Papa e dell\'Imperatore mediano la pace per i futuri Rolli: -2 Tensione Civile, +1 Copertura, +2 Lire!',
+        apply: () => { changeStat('tensione', -2); changeStat('copertura', 1); changeLire(2); }
+      }
+    };
+
+    /* 12 PNG STORICI */
+    const NPCS = [
+      {
+        id: 'cantone', type: 'npc', name: 'Bernardino Cantone', role: 'Capomastro · Strada Nuova', faction: 'Alleato Antelamo',
+        summary: 'Architetto dei cantieri dei Rolli. Offre lavoro sicuro ai forestieri.',
+        bio: 'Capomastro luganese che diresse la costruzione di Strada Nuova e dei palazzi dell\'Alessi. Capisce subito chi sa tenere in mano squadra e compasso.',
+        rule: 'Se lo incontri: puoi lavorare subito nei cantieri (+4 Lire) o ottenere +1 Riparazione pagando 3 Lire.',
+        svg: `<path d="M16,44 L32,12 L48,44 Z" fill="none" stroke="#1e1813" stroke-width="2.5"/><line x1="22" y1="34" x2="42" y2="34" stroke="#7c1d1d" stroke-width="2"/><circle cx="32" cy="14" r="3" fill="#c9a24b"/>`,
+        choices: [
+          { label: 'Chiedi ingaggio in cantiere (+4 Lire)', fn: () => { changeLire(4); return 'Cantone vi affida il rilievo di una cornice in marmo: guadagnate 4 Lire.'; } },
+          { label: 'Compra rame e viti di precisione (-3 Lire, +1 Riparazione)', fn: () => { if (state.lire < 3) return 'Non avete 3 Lire sufficienti!'; changeLire(-3); changeStat('riparazione', 1); return 'Cantone vi cede raccordi in ottone e rame purissimo (+1 Riparazione).'; } }
+        ]
+      },
+      {
+        id: 'doria', type: 'npc', name: 'Gian Andrea Doria', role: 'Ammiraglio · Nobili Vecchi', faction: 'Potere & Assedio',
+        summary: 'Erede di Andrea Doria, guida la flotta e i Nobili Vecchi.',
+        bio: 'Principe di Melfi e ammiraglio di Filippo II. Nel 1575 lascia Genova con i Nobili Vecchi e stringe la città con la flotta.',
+        rule: 'Se lo incontri: puoi accettare oro spagnolo (+6 Lire, +1 Tensione, -1 Copertura) oppure giurare neutralità (+1 Copertura).',
+        svg: `<path d="M14,38 Q32,48 50,38 L46,44 L18,44 Z" fill="#1e1813"/><line x1="32" y1="12" x2="32" y2="38" stroke="#1e1813" stroke-width="2.5"/><path d="M32,14 L48,26 L32,32 Z" fill="#7c1d1d"/>`,
+        choices: [
+          { label: 'Accetta una commessa d\'oro (+6 Lire, +1 Tensione, -1 Copertura)', fn: () => { changeLire(6); changeStat('tensione', 1); changeStat('copertura', -1); return 'Ricevete scudi d\'oro, ma gli sguardi nei vicoli si fanno ostili.'; } },
+          { label: 'Rifiuta con diplomazia (+1 Copertura)', fn: () => { changeStat('copertura', 1); return 'Mantenete un profilo basso e neutrale (+1 Copertura).'; } }
+        ]
+      },
+      {
+        id: 'senarega', type: 'npc', name: 'Matteo Senarega', role: 'Cancelliere della Repubblica', faction: 'Diplomazia',
+        summary: 'Voce moderata che prepara la pace delle Leges Novae.',
+        bio: 'Umanista e statista genovese, futuro Doge. Cerca di evitare la distruzione della Repubblica tra le due fazioni.',
+        rule: 'Se lo incontri: +2 Copertura grazie a un lasciapassare, oppure -2 Tensione Civile aiutandolo con i dispacci.',
+        svg: `<rect x="18" y="14" width="28" height="36" rx="2" fill="#f4efe6" stroke="#1e1813" stroke-width="2"/><line x1="23" y1="22" x2="41" y2="22" stroke="#1e1813" stroke-width="1.5"/><line x1="23" y1="29" x2="41" y2="29" stroke="#1e1813" stroke-width="1.5"/><circle cx="38" cy="42" r="5" fill="#7c1d1d"/>`,
+        choices: [
+          { label: 'Ottieni lasciapassare notarile (+2 Copertura)', fn: () => { changeStat('copertura', 2); return 'Il sigillo del Cancelliere placa ogni sospetto (+2 Copertura).'; } },
+          { label: 'Aiuta a trascrivere i dispacci di pace (-2 Tensione)', fn: () => { changeStat('tensione', -2); return 'I dispacci giungono in tempo al Senato (-2 Tensione Civile).'; } }
+        ]
+      },
+      {
+        id: 'inquisitore', type: 'npc', name: 'Fra\' Girolamo da Savona', role: 'Inquisitore · San Domenico', faction: 'Minaccia Sant\'Uffizio',
+        summary: 'Scruta ogni forestiero sospetto di eresia o arti proibite.',
+        bio: 'Domenicano inflessibile del tribunale del Sant\'Uffizio di Genova. Diffida di chi parla di medicina strana o stelle.',
+        rule: 'Se lo incontri: paga 3 Lire di elemosina per allontanarlo, oppure rischia una prova (perdi 2 Copertura).',
+        svg: `<line x1="32" y1="10" x2="32" y2="52" stroke="#1e1813" stroke-width="4"/><line x1="18" y1="22" x2="46" y2="22" stroke="#1e1813" stroke-width="4"/><circle cx="32" cy="22" r="7" fill="none" stroke="#7c1d1d" stroke-width="2"/>`,
+        choices: [
+          { label: 'Offri elemosina al convento (-3 Lire)', fn: () => { if (state.lire < 3) { changeStat('copertura', -2); return 'Non avete 3 Lire! L\'inquisitore annota i vostri nomi (-2 Copertura).'; } changeLire(-3); return 'La vostra devozione lo soddisfa per oggi.'; } },
+          { label: 'Rispondi in latino e sfidalo (-1 Copertura)', fn: () => { changeStat('copertura', -1); return 'Riuscite a cavarvela, ma restate sotto osservazione (-1 Copertura).'; } }
+        ]
+      },
+      {
+        id: 'grimaldi', type: 'npc', name: 'Niccolò Grimaldi', role: '"Il Monarca" · Banchiere', faction: 'Oro & Rischio',
+        summary: 'Il più ricco finanziere d\'Europa, committente di Palazzo Tursi.',
+        bio: 'Prestatore della Corona di Spagna, padrone di immense ricchezze e simbolo del potere dei Nobili Vecchi.',
+        rule: 'Se lo incontri: ottieni 5 Lire per consulenza contabile, ma +1 Tensione Civile.',
+        svg: `<circle cx="32" cy="32" r="18" fill="#c9a24b" stroke="#1e1813" stroke-width="2"/><text x="32" y="38" text-anchor="middle" font-family="Cinzel" font-size="18" font-weight="700" fill="#1e1813">S</text>`,
+        choices: [
+          { label: 'Revisiona i suoi registri (+5 Lire, +1 Tensione)', fn: () => { changeLire(5); changeStat('tensione', 1); return 'Grimaldi paga profumatamente la vostra partita doppia (+5 Lire).'; } },
+          { label: 'Declina con inchino (+1 Copertura)', fn: () => { changeStat('copertura', 1); return 'Evitate di legarvi al banchiere più odiato dai popolani.'; } }
+        ]
+      },
+      {
+        id: 'coronato', type: 'npc', name: 'Bartolomeo Coronato', role: 'Capopopolo · Nobili Nuovi', faction: 'Caruggi & Rivolta',
+        summary: 'Guida le milizie popolari e i Nobili Nuovi nei vicoli.',
+        bio: 'Esponente radicale del Portico di San Pietro, difensore delle botteghe e della seta contro il monopolio dei Vecchi.',
+        rule: 'Se lo incontri: ti protegge nei caruggi (-1 Tensione o +1 Zeneize), oppure ti chiede 2 Lire per le milizie.',
+        svg: `<path d="M18,46 L46,18 M38,18 L46,18 L46,26" stroke="#7c1d1d" stroke-width="3" fill="none"/><path d="M22,42 L16,48" stroke="#1e1813" stroke-width="4"/>`,
+        choices: [
+          { label: 'Bevi vino con i suoi uomini (+1 Zeneize a entrambi)', fn: () => { state.players.forEach(p => p.zeneize = clamp(p.zeneize + 1, 0, 3)); return 'Imparate espressioni autentiche dei caruggi (+1 Zeneize a entrambi).'; } },
+          { label: 'Dona 2 Lire alle ronde (-2 Lire, +1 Copertura)', fn: () => { if (state.lire >= 2) changeLire(-2); changeStat('copertura', 1); return 'Le ronde popolari ora vi salutano per nome (+1 Copertura).'; } }
+        ]
+      },
+      {
+        id: 'camallo', type: 'npc', name: 'Mastro Battista', role: '"O Camallo" · Capo Facchini', faction: 'Molo & Contrabbando',
+        summary: 'Controlla ogni cassa che sbarca al Porto di Genova.',
+        bio: 'Console della Compagnia dei Caravana. Conosce ogni segreto di Sottoripa e parla solo uno zeneize strettissimo.',
+        rule: 'Se lo incontri: scambia 3 Lire per una Carta Oggetto casuale, oppure impara +1 Zeneize.',
+        svg: `<rect x="16" y="22" width="32" height="24" rx="2" fill="#8a643b" stroke="#1e1813" stroke-width="2"/><line x1="16" y1="34" x2="48" y2="34" stroke="#1e1813" stroke-width="2"/><line x1="32" y1="22" x2="32" y2="46" stroke="#1e1813" stroke-width="2"/>`,
+        choices: [
+          { label: 'Compra merce di contrabbando (-3 Lire, +1 Oggetto)', fn: () => { if (state.lire < 3) return 'Servono 3 Lire!'; changeLire(-3); const it = giveRandomItem(); return `Battista vi passa di nascosto: ${it.name}!`; } },
+          { label: 'Aiutalo a scaricare sacchi (+2 Lire, +1 Zeneize G1)', fn: () => { changeLire(2); state.players[0].zeneize = clamp(state.players[0].zeneize + 1, 0, 3); return 'Fatica bestiale ma ottima paga e lezione di dialetto.'; } }
+        ]
+      },
+      {
+        id: 'caterina', type: 'npc', name: 'Caterina la Setaiola', role: 'Artigiana · Portoria', faction: 'Rifugio & Copertura',
+        summary: 'Tessitrice di velluti neri genovesi, cuore generoso.',
+        bio: 'Lavora la seta grezza nei vicoli di Portoria. Ha perso il marito in mare e offre riparo a chi rispetta le regole del quartiere.',
+        rule: 'Se la incontri: recupera +2 Salute a entrambi con vitto caldo, oppure +1 Copertura.',
+        svg: `<circle cx="32" cy="32" r="14" fill="none" stroke="#7c1d1d" stroke-width="2.5"/><path d="M22,22 L42,42 M42,22 L22,42" stroke="#c9a24b" stroke-width="2"/>`,
+        choices: [
+          { label: 'Accetta minestra calda e riposo (+2 Salute a entrambi)', fn: () => { state.players.forEach(p => p.hp = clamp(p.hp + 2, 0, 10)); return 'Un pasto bollito e sicuro vi rimette in forze (+2 Salute).'; } },
+          { label: 'Fatti cucire abiti locali (+1 Copertura)', fn: () => { changeStat('copertura', 1); return 'Con i nuovi mantelli di lana grezza passate inosservati (+1 Copertura).'; } }
+        ]
+      },
+      {
+        id: 'medico', type: 'npc', name: 'Dottor Ambrogio Spinola', role: 'Medico Accademico', faction: 'Rischio Salassi',
+        summary: 'Cura ogni febbre con salassi massicci e mercurio.',
+        bio: 'Laureato a Padova, applica rigidamente la teoria degli umori di Galeno. Più pericoloso della malattia stessa.',
+        rule: 'Se accetti le sue cure: tira la sorte (50% -2 Salute, 50% +1 Salute). Meglio rifiutare!',
+        svg: `<path d="M18,28 Q32,12 46,28 L32,48 Z" fill="#efe4ce" stroke="#1e1813" stroke-width="2"/><circle cx="27" cy="28" r="3" fill="#1e1813"/><circle cx="37" cy="28" r="3" fill="#1e1813"/>`,
+        choices: [
+          { label: 'Rifiuta cortesemente i salassi (Nessun danno)', fn: () => 'Ringraziate il luminare e vi tenete ben lontani dalle sue lancette.' },
+          { label: 'Accetta la cura accademica (Rischioso!)', fn: () => { if (Math.random() < 0.5) { state.players[0].hp = clamp(state.players[0].hp - 2, 0, 10); return 'Il salasso indebolisce gravemente G1 (-2 Salute)!'; } state.players[0].hp = clamp(state.players[0].hp + 1, 0, 10); return 'Per puro miracolo la febbre cala (+1 Salute a G1).'; } }
+        ]
+      },
+      {
+        id: 'bargello', type: 'npc', name: 'Il Bargello', role: 'Capo degli Sbirri', faction: 'Perquisizione & Galee',
+        summary: 'Caccia vagabondi senza patria per i remi delle galee.',
+        bio: 'Comandante della guardia di polizia della Repubblica. Spietato con chi gira senza lanterna o senza padrino.',
+        rule: 'Se lo incontri: corrompilo con 3 Lire oppure perdi 2 Copertura.',
+        svg: `<path d="M32,12 L46,20 L42,42 L32,50 L22,42 L18,20 Z" fill="#232629" stroke="#c9a24b" stroke-width="2"/><line x1="32" y1="18" x2="32" y2="42" stroke="#f4efe6" stroke-width="2"/>`,
+        choices: [
+          { label: 'Allunga 3 Lire di mancia (-3 Lire)', fn: () => { if (state.lire < 3) { changeStat('copertura', -2); return 'Siete al verde! Il Bargello vi scheda (-2 Copertura).'; } changeLire(-3); return 'Il Bargello chiude un occhio e vi lascia passare.'; } },
+          { label: 'Sgattaiola nei vicoli (-1 Copertura)', fn: () => { changeStat('copertura', -1); return 'Sfuggite all\'arresto, ma ora le ronde vi cercano (-1 Copertura).'; } }
+        ]
+      },
+      {
+        id: 'occhialaio', type: 'npc', name: 'Lorenzo l\'Occhialaio', role: 'Artigiano Ottico · Soziglia', faction: 'Componenti Macchina',
+        summary: 'Mola lenti di cristallo di rocca di precisione straordinaria.',
+        bio: 'Maestro vetraio con bottega vicino a Soziglia. Affascinato dalle vostre conoscenze di ottica e geometria.',
+        rule: 'Se lo incontri: ottieni +1 Riparazione per sole 2 Lire, oppure ricevi una Lente Molata.',
+        svg: `<circle cx="22" cy="32" r="9" fill="none" stroke="#1e1813" stroke-width="2.5"/><circle cx="42" cy="32" r="9" fill="none" stroke="#1e1813" stroke-width="2.5"/><line x1="31" y1="32" x2="33" y2="32" stroke="#1e1813" stroke-width="2.5"/>`,
+        choices: [
+          { label: 'Commissiona un condensatore ottico (-2 Lire, +1 Riparazione)', fn: () => { if (state.lire < 2) return 'Servono 2 Lire!'; changeLire(-2); changeStat('riparazione', 1); return 'Lorenzo incide cristalli perfetti per il nucleo (+1 Riparazione)!'; } },
+          { label: 'Chiedi una Lente di riserva (+Carta Lente Molata)', fn: () => { addToInventory('lente'); return 'Aggiungi la Lente di Cristallo Molata al tuo inventario.'; } }
+        ]
+      },
+      {
+        id: 'margherita', type: 'npc', name: 'Margherita di Sarzano', role: 'Ostessa · Taverna del Gallo', faction: 'Voci & Vitto',
+        summary: 'Conosce ogni pettegolezzo di nobili, navi e sbirri.',
+        bio: 'Gestisce una locanda pulita sulle alture di Sarzano. Serve buon vino delle Cinque Terre e farinata calda.',
+        rule: 'Se la incontri: -1 Allarme Peste/Tensione grazie alle sue dritte, oppure +1 Salute a entrambi.',
+        svg: `<path d="M22,16 L42,16 L38,46 L26,46 Z" fill="#7c1d1d" stroke="#1e1813" stroke-width="2"/><path d="M40,22 Q50,22 50,30 Q50,38 39,38" fill="none" stroke="#1e1813" stroke-width="2"/>`,
+        choices: [
+          { label: 'Ascolta le sue soffiate (-1 Tensione, +1 Copertura)', fn: () => { changeStat('tensione', -1); changeStat('copertura', 1); return 'Vi avverte in anticipo sulle ronde notturne (+1 Copertura, -1 Tensione).'; } },
+          { label: 'Cena calda e vino buono (-1 Lira, +2 Salute a entrambi)', fn: () => { if (state.lire >= 1) changeLire(-1); state.players.forEach(p => p.hp = clamp(p.hp + 2, 0, 10)); return 'Farinata e vino schietto vi rigenerano (+2 Salute a entrambi).'; } }
+        ]
+      }
+    ];
+
+    /* 10 CARTE OGGETTO / TRUCCO DI SOPRAVVIVENZA */
+    const ITEMS = [
+      {
+        id: 'acquavite', type: 'item', name: 'Fiasca di Acquavite Rettificata', role: 'Disinfettante · XXI sec.', faction: 'Salute',
+        summary: 'Alcol ad alta gradazione per disinfettare ferite da cantiere.',
+        bio: 'Nel 1575 una scheggia di marmo o un chiodo arrugginito uccidono di sepsi. L\'acquavite rettificata salva la vita.',
+        rule: 'Usa per dare +2 Salute a entrambi i giocatori ed evitare infezioni.',
+        svg: `<path d="M28,12 L36,12 L36,20 L44,30 L44,48 L20,48 L20,30 L28,20 Z" fill="#c9a24b" fill-opacity="0.45" stroke="#1e1813" stroke-width="2"/>`,
+        use: () => { state.players.forEach(p => p.hp = clamp(p.hp + 2, 0, 10)); return 'Ferite disinfettate! +2 Salute a entrambi i viaggiatori.'; }
+      },
+      {
+        id: 'sapone', type: 'item', name: 'Panetto di Sapone alla Cenere', role: 'Igiene & Profilassi', faction: 'Anti-Peste',
+        summary: 'Protegge dall\'Allarme Peste per 2 turni consecutivi.',
+        bio: 'Lavarsi spesso le mani con sapone alla soda/cenere riduce drasticamente tifo, dissenteria e trasmissione da pulci.',
+        rule: 'Usa per immunizzare la squadra dal malus Peste per 2 turni e ridurre -1 Allarme Peste.',
+        svg: `<rect x="16" y="22" width="32" height="20" rx="6" fill="#f4efe6" stroke="#1e1813" stroke-width="2"/><circle cx="24" cy="18" r="3" fill="none" stroke="#2b4764"/><circle cx="42" cy="16" r="4" fill="none" stroke="#2b4764"/>`,
+        use: () => { state.players.forEach(p => p.soapTurns = 2); changeStat('peste', -1); return 'Profilassi attiva per 2 turni e -1 Allarme Peste!'; }
+      },
+      {
+        id: 'patente', type: 'item', name: 'Lettera di Patente Antelama', role: 'Documento di Corporazione', faction: 'Copertura',
+        summary: '+2 Copertura immediata contro Bargello e ronde.',
+        bio: 'Un documento timbrato dall\'Arte dei Maestri Muratori che giustifica il vostro accento forestiero.',
+        rule: 'Usa per guadagnare immediatamente +2 Copertura.',
+        svg: `<rect x="18" y="14" width="28" height="36" fill="#efe4ce" stroke="#1e1813" stroke-width="2"/><circle cx="32" cy="40" r="6" fill="#7c1d1d"/>`,
+        use: () => { changeStat('copertura', 2); return 'Mostrate la patente alle guardie: +2 Copertura!'; }
+      },
+      {
+        id: 'lente', type: 'item', name: 'Lente di Cristallo Molata', role: 'Ottica di Precisione', faction: 'Riparazione',
+        summary: '+1 Riparazione immediata della Macchina del Tempo.',
+        bio: 'Cristallo purissimo molato a mano a Soziglia, perfetto per focalizzare il nucleo temporale.',
+        rule: 'Usa per avanzare subito di +1 Riparazione (oppure vendila per 5 Lire dal pulsante).',
+        svg: `<circle cx="32" cy="32" r="16" fill="#d7e8eb" fill-opacity="0.6" stroke="#1e1813" stroke-width="2.5"/><path d="M24,24 Q28,20 34,22" fill="none" stroke="#ffffff" stroke-width="2"/>`,
+        use: () => { changeStat('riparazione', 1); return 'Lente installata nel nucleo temporale: +1 Riparazione!'; }
+      },
+      {
+        id: 'lanterna', type: 'item', name: 'Lanterna Cieca da Vicolo', role: 'Sicurezza Notturna', faction: 'Caruggi',
+        summary: '-1 al Pericolo Notturno per tutto il resto della partita.',
+        bio: 'Girare nei caruggi di notte senza lanterna accesa era reato: questa permette di oscurare la fiamma all\'istante.',
+        rule: 'Usa per attivare permanentemente -1 al Pericolo Notturno nei caruggi.',
+        svg: `<rect x="22" y="20" width="20" height="24" rx="2" fill="#e3c478" fill-opacity="0.5" stroke="#1e1813" stroke-width="2"/><path d="M26,20 L32,12 L38,20" fill="none" stroke="#1e1813" stroke-width="2"/>`,
+        use: () => { state.lanternActive = true; return 'Lanterna equipaggiata! Pericolo Notturno ridotto di -1.'; }
+      },
+      {
+        id: 'scudi', type: 'item', name: 'Borsa di Scudi Contraffatti', role: 'Trucco da Mercante', faction: 'Corruzione',
+        summary: 'Corrompe gratis guardie o ti fa guadagnare 4 Lire (rischio -1 Copertura).',
+        bio: 'Monete dorate con anima di piombo: funzionano al buio dei vicoli, ma mai alla luce del Banco di San Giorgio.',
+        rule: 'Usa per guadagnare +4 Lire immediate, ma perdi 1 Copertura.',
+        svg: `<path d="M24,20 Q16,32 20,46 L44,46 Q48,32 40,20 Z" fill="#8a643b" stroke="#1e1813" stroke-width="2"/><line x1="24" y1="22" x2="40" y2="22" stroke="#c9a24b" stroke-width="3"/>`,
+        use: () => { changeLire(4); changeStat('copertura', -1); return 'Spacciati gli scudi al porto: +4 Lire, -1 Copertura.'; }
+      },
+      {
+        id: 'decotto', type: 'item', name: 'Decotto Bollito di Timo e Aceto', role: 'Rimedio Sicuro', faction: 'Salute',
+        summary: '+2 Salute a entrambi senza rischi di salassi o sospetti.',
+        bio: 'Bollire l\'acqua elimina i patogeni; aggiungere timo e aceto lo rende credibile come "decotto contro i cattivi umori".',
+        rule: 'Usa per recuperare +2 Salute a entrambi e proteggerli dal contagio per questo turno.',
+        svg: `<path d="M18,28 L46,28 Q44,46 32,46 Q20,46 18,28 Z" fill="#1f4d36" fill-opacity="0.55" stroke="#1e1813" stroke-width="2"/><path d="M26,22 Q28,16 26,12 M36,22 Q38,16 36,12" stroke="#4d4035" fill="none" stroke-width="1.5"/>`,
+        use: () => { state.players.forEach(p => { p.hp = clamp(p.hp + 2, 0, 10); p.protectedFromPlague = true; }); return 'Decotto bevuto: +2 Salute e protezione contagio per il turno!'; }
+      },
+      {
+        id: 'bussola', type: 'item', name: 'Bussola Tascabile del XXI Secolo', role: 'Oggetto Anacronistico', faction: 'Alto Rischio',
+        summary: 'Grande vantaggio tecnico (+1 Riparazione), ma rischia di attirare il Sant\'Uffizio.',
+        bio: 'Acciaio inox e quadrante luminescente: se cade nelle mani sbagliate è prova certa di stregoneria.',
+        rule: 'Usa per ottenere +1 Riparazione, ma tira 1d6: con 1–2 perdi 3 Copertura!',
+        svg: `<circle cx="32" cy="32" r="16" fill="#232629" stroke="#c9a24b" stroke-width="2.5"/><polygon points="32,19 36,32 32,45 28,32" fill="#7c1d1d"/>`,
+        use: () => {
+          changeStat('riparazione', 1);
+          const r = rollD6();
+          if (r <= 2) { changeStat('copertura', -3); return `Riparazione +1, ma qualcuno ha visto il quadrante! (Dado ${r}: -3 Copertura!)`; }
+          return `Calibrazione perfetta senza testimoni! (Dado ${r}: +1 Riparazione)`;
+        }
+      },
+      {
+        id: 'mantello', type: 'item', name: 'Mantello da Artigiano Liso', role: 'Camuffamento', faction: 'Fuga',
+        summary: 'Fuga automatica da scontri o retate (+1 Copertura, -1 Tensione).',
+        bio: 'Tessuto ruvido di lana grigia che permette di confondersi all\'istante tra i lavoratori dei caruggi.',
+        rule: 'Usa per guadagnare +1 Copertura e ridurre -1 Tensione Civile.',
+        svg: `<path d="M24,14 L40,14 L48,48 L16,48 Z" fill="#4d4035" stroke="#1e1813" stroke-width="2"/>`,
+        use: () => { changeStat('copertura', 1); changeStat('tensione', -1); return 'Vi confondete nella folla dei caruggi (+1 Copertura, -1 Tensione).'; }
+      },
+      {
+        id: 'rame', type: 'item', name: 'Lingotto di Rame Puro del Molo', role: 'Materiale Conduttivo', faction: 'Riparazione',
+        summary: 'Sconta di 3 Lire la prossima azione di Riparazione.',
+        bio: 'Rame raffinato giunto sulle navi mercantili: essenziale per riavvolgere le bobine della macchina del tempo.',
+        rule: 'Usa per scontare di 3 Lire la prossima Caccia ai Componenti / Riparazione.',
+        svg: `<polygon points="16,38 24,22 40,22 48,38" fill="#b86b35" stroke="#1e1813" stroke-width="2"/>`,
+        use: () => { state.copperDiscount = true; return 'Lingotto pronto! La prossima Riparazione costerà 3 Lire in meno.'; }
+      }
+    ];
+
+    /* =========================================================================
+       STATO DI GIOCO & SALVATAGGIO LOCALSTORAGE
+       ========================================================================= */
+    const STORAGE_KEY = 'zena1575_state_v1';
+    let selectedDistrictId = 'portoria';
+    let cardFilter = 'all';
+    let setupP1Role = 'speziale';
+    let setupP2Role = 'disegnatore';
+
+    let state = createDefaultState();
+
+    function createDefaultState() {
+      return {
+        started: false,
+        turn: 1,
+        phase: 1,
+        gameOver: null,
+        endReason: '',
+        players: [
+          { name: 'Marco', roleId: 'speziale', hp: 8, zeneize: 0, district: 'portoria', actionsLeft: 2, protectedFromPlague: false, soapTurns: 0 },
+          { name: 'Elena', roleId: 'disegnatore', hp: 8, zeneize: 0, district: 'portoria', actionsLeft: 2, protectedFromPlague: false, soapTurns: 0 }
+        ],
+        homeDistrict: 'portoria',
+        together: true,
+        faction: 'none',
+        copertura: 6,
+        lire: 12,
+        tensione: 3,
+        peste: 2,
+        riparazione: 0,
+        currentEventRoll: null,
+        eventApplied: false,
+        doriaBlockade: false,
+        copperDiscount: false,
+        lanternActive: false,
+        inventory: ['acquavite', 'decotto'],
+        activeNpcId: null,
+        nightState: null,
+        diary: []
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.players && parsed.players.length === 2) {
+            state = Object.assign(createDefaultState(), parsed);
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    /* =========================================================================
+       UTILITY & HELPERS
+       ========================================================================= */
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function rollD6() { return Math.floor(Math.random() * 6) + 1; }
+    function getRole(id) { return ROLES.find(r => r.id === id) || ROLES[0]; }
+    function getCard(id) { return [...NPCS, ...ITEMS].find(c => c.id === id); }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const colors = {
+        info: 'bg-[#241913] border-[#c9a24b] text-[#f4efe6]',
+        good: 'bg-[#1f4d36] border-[#c9a24b] text-[#f4efe6]',
+        danger: 'bg-[#7c1d1d] border-[#e3c478] text-[#f4efe6]'
+      };
+      div.className = `px-4 py-2.5 rounded border shadow-xl font-cinzel text-xs pointer-events-auto transition-all ${colors[type] || colors.info}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 300); }, 3200);
+    }
+
+    function addDiary(title, text, type = 'info') {
+      state.diary.unshift({ turn: state.turn, month: MONTHS[state.turn - 1], title, text, type });
+      if (state.diary.length > 60) state.diary.pop();
+    }
+
+    function changeLire(delta) {
+      state.lire = Math.max(0, state.lire + delta);
+      playSound('seal');
+      saveState();
+      renderAll();
+    }
+
+    function changeStat(stat, delta) {
+      const maxMap = { copertura: 10, tensione: 10, peste: 10, riparazione: 6 };
+      state[stat] = clamp(state[stat] + delta, 0, maxMap[stat] || 10);
+      checkGameOver();
+      saveState();
+      renderAll();
+    }
+
+    function setStat(stat, val) {
+      const maxMap = { copertura: 10, tensione: 10, peste: 10, riparazione: 6 };
+      state[stat] = clamp(val, 0, maxMap[stat] || 10);
+      playSound('seal');
+      checkGameOver();
+      saveState();
+      renderAll();
+    }
+
+    function checkGameOver() {
+      if (state.gameOver) return;
+      if (state.players[0].hp <= 0 || state.players[1].hp <= 0) {
+        state.gameOver = 'loss';
+        const dead = state.players[0].hp <= 0 ? state.players[0].name : state.players[1].name;
+        state.endReason = `${dead} non è sopravvissuto ai pericoli della Genova del 1575. Senza il tuo compagno, la macchina del tempo resta sepolta per sempre dietro Sottoripa.`;
+        playSound('bell');
+      } else if (state.copertura <= 0) {
+        state.gameOver = 'loss';
+        state.endReason = 'La vostra Copertura è crollata a 0: il Bargello e gli uomini del Sant\'Uffizio vi hanno arrestato prima che poteste riaccendere il motore temporale.';
+        playSound('bell');
+      }
+    }
+
+    /* =========================================================================
+       NAVIGAZIONE TAB & MODALI
+       ========================================================================= */
+    function switchTab(tab) {
+      playSound('parchment');
+      ['board', 'gm', 'cards'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'gm') renderGM();
+      if (tab === 'cards') renderCards();
+    }
+
+    function openRulesModal() {
+      playSound('parchment');
+      const tbl = document.getElementById('rules-events-table');
+      tbl.innerHTML = Object.entries(EVENTS).map(([k, ev]) => `
+        <div class="p-2 rounded bg-[#efe4ce]/80 border border-[#b79d76]">
+          <span class="font-cinzel font-bold text-[#7c1d1d]">${k} · ${ev.title}</span>
+          <p class="text-[#2c2118] mt-0.5">${ev.desc}</p>
+        </div>
+      `).join('');
+      document.getElementById('rules-modal').classList.remove('hidden');
+    }
+    function closeRulesModal() { document.getElementById('rules-modal').classList.add('hidden'); }
+
+    const QUICKGUIDE_KEY = 'zena1575_hide_quickguide_v1';
+    function openQuickGuide() {
+      document.getElementById('quickguide-modal').classList.remove('hidden');
+    }
+    function closeQuickGuide(openFullRules) {
+      const hide = document.getElementById('chk-hide-quickguide').checked;
+      if (hide) {
+        try { localStorage.setItem(QUICKGUIDE_KEY, '1'); } catch (e) {}
+      }
+      document.getElementById('quickguide-modal').classList.add('hidden');
+      if (openFullRules) openRulesModal();
+    }
+    function closeSetupModal() { document.getElementById('setup-modal').classList.add('hidden'); }
+
+    function renderSetupRoles() {
+      const renderCol = (containerId, selectedRole, playerIdx) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = ROLES.map(r => {
+          const isSel = selectedRole === r.id;
+          return `
+            <div onclick="selectSetupRole(${playerIdx}, '${r.id}')"
+                 class="p-2.5 rounded border cursor-pointer transition-all ${isSel ? 'bg-[#7c1d1d]/15 border-[#7c1d1d] shadow' : 'bg-[#fdf8ee]/70 border-[#b79d76] hover:border-[#7c1d1d]'}">
+              <div class="font-cinzel font-bold text-xs text-[#1e1813] flex items-center justify-between">
+                <span>${r.icon} ${r.name}</span>
+                ${isSel ? '<span class="text-[#7c1d1d]">✦ Scelto</span>' : ''}
+              </div>
+              <div class="text-xs text-[#1f4d36] mt-0.5">+ ${r.bonus}</div>
+              <div class="text-[11px] text-[#7c1d1d] italic">- ${r.weakness}</div>
+            </div>
+          `;
+        }).join('');
+      };
+      renderCol('setup-p1-roles', setupP1Role, 0);
+      renderCol('setup-p2-roles', setupP2Role, 1);
+    }
+
+    function selectSetupRole(pIdx, roleId) {
+      if (pIdx === 0) setupP1Role = roleId;
+      else setupP2Role = roleId;
+      document.getElementById('setup-error').classList.add('hidden');
+      renderSetupRoles();
+    }
+
+    function startNewGame() {
+      if (setupP1Role === setupP2Role) {
+        document.getElementById('setup-error').classList.remove('hidden');
+        return;
+      }
+      const n1 = document.getElementById('setup-p1-name').value.trim() || 'Marco';
+      const n2 = document.getElementById('setup-p2-name').value.trim() || 'Elena';
+      state = createDefaultState();
+      state.started = true;
+      state.players[0].name = n1;
+      state.players[0].roleId = setupP1Role;
+      state.players[1].name = n2;
+      state.players[1].roleId = setupP2Role;
+      addDiary('Aprile 1575 · Lo Schianto', `La macchina del tempo si è schiantata dietro Sottoripa. ${n1} (${getRole(setupP1Role).name}) e ${n2} (${getRole(setupP2Role).name}) iniziano la sopravvivenza a Portoria.`, 'info');
+      saveState();
+      closeSetupModal();
+      playSound('bell');
+      renderAll();
+      switchTab('gm');
+      showToast('Nuova partita iniziata! Benvenuti a Genova, 1575.', 'good');
+    }
+
+    /* =========================================================================
+       INTERAZIONI MAPPA & FAZIONI
+       ========================================================================= */
+    function selectDistrict(id) {
+      selectedDistrictId = id;
+      playSound('parchment');
+      renderMap();
+    }
+
+    function setHomeDistrict() {
+      const d = DISTRICTS[selectedDistrictId];
+      if (!d.rentable) {
+        showToast('Strada Nuova non è affittabile: letale di notte!', 'danger');
+        return;
+      }
+      if (state.homeDistrict !== d.id) {
+        state.homeDistrict = d.id;
+        changeStat('copertura', -1);
+        addDiary('Trasloco', `Nuovo alloggio stabilito a ${d.name} (-1 Copertura per sospetti dei vicini).`, 'info');
+        showToast(`Alloggio spostato a ${d.name} (-1 Copertura)`, 'info');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function movePlayerToSelected(pIdx) {
+      state.players[pIdx].district = selectedDistrictId;
+      playSound('seal');
+      saveState();
+      renderAll();
+      showToast(`${state.players[pIdx].name} spostato a ${DISTRICTS[selectedDistrictId].name}`, 'info');
+    }
+
+    function selectFaction(fId) {
+      state.faction = fId;
+      const f = FACTIONS.find(x => x.id === fId);
+      addDiary('Protezione Politica', `Nuovo protettore scelto: ${f.name}.`, 'info');
+      playSound('seal');
+      saveState();
+      renderAll();
+      showToast(`Protettore: ${f.name}`, 'good');
+    }
+
+    /* =========================================================================
+       TIRADADI ANIMATO
+       ========================================================================= */
+    function animateDice(d1Val, d2Val, callback) {
+      playSound('dice');
+      const el1 = document.getElementById('die-1');
+      const el2 = document.getElementById('die-2');
+      el1.classList.add('rolling');
+      if (d2Val !== null) el2.classList.add('rolling');
+      setTimeout(() => {
+        el1.classList.remove('rolling');
+        el2.classList.remove('rolling');
+        el1.textContent = d1Val;
+        el2.textContent = d2Val !== null ? d2Val : '—';
+        if (callback) callback();
+      }, 420);
+    }
+
+    function rollHistoricalEvent(fromGM) {
+      const d1 = rollD6(), d2 = rollD6(), tot = d1 + d2;
+      animateDice(d1, d2, () => {
+        const ev = EVENTS[tot];
+        state.currentEventRoll = tot;
+        state.eventApplied = false;
+        const box = document.getElementById('dice-result-box');
+        box.innerHTML = `
+          <div class="font-cinzel font-bold text-[#e3c478]">Evento ${tot}: ${ev.title}</div>
+          <p class="text-xs mt-1">${ev.desc}</p>
+          <button onclick="applyCurrentEvent()" class="gold-btn mt-2 px-3 py-1 rounded text-xs font-cinzel font-bold">Applica Effetti Evento</button>
+        `;
+        addDiary(`Evento Storico (${tot})`, `${ev.title}: ${ev.desc}`, tot <= 5 || tot === 10 ? 'danger' : 'good');
+        saveState();
+        if (fromGM) renderGM();
+      });
+    }
+
+    function applyCurrentEvent() {
+      if (!state.currentEventRoll || state.eventApplied) {
+        showToast('Evento già applicato!', 'info');
+        return;
+      }
+      EVENTS[state.currentEventRoll].apply();
+      state.eventApplied = true;
+      playSound('bell');
+      saveState();
+      renderAll();
+      showToast('Effetti dell\'Evento Storico applicati!', 'good');
+    }
+
+    function rollSkillCheck() {
+      const mod = parseInt(document.getElementById('dice-mod').value, 10) || 0;
+      const d1 = rollD6(), d2 = rollD6(), raw = d1 + d2, tot = raw + mod;
+      animateDice(d1, d2, () => {
+        let label = '', color = '';
+        if (tot <= 6) { label = 'FALLIMENTO (2–6): Complicazione!'; color = 'text-red-400'; }
+        else if (tot <= 9) { label = 'SUCCESSO CON COSTO (7–9)'; color = 'text-amber-300'; }
+        else { label = 'SUCCESSO PIENO (10+): Ottimo risultato!'; color = 'text-emerald-300'; }
+        document.getElementById('dice-result-box').innerHTML = `
+          <div class="font-cinzel font-bold ${color}">${label}</div>
+          <p class="text-xs mt-1">Dadi: ${d1} + ${d2} (${raw}) ${mod >= 0 ? '+' : ''}${mod} = <strong>${tot}</strong></p>
+        `;
+      });
+    }
+
+    function rollNightCheck(fromGM) {
+      const d1 = rollD6();
+      const home = DISTRICTS[state.homeDistrict];
+      let danger = home.danger;
+      if (state.tensione >= 7) danger++;
+      if (state.faction === 'san_luca') danger++;
+      if (state.faction === 'san_pietro') danger = Math.max(1, danger - 1);
+      if (state.lanternActive) danger = Math.max(1, danger - 1);
+
+      animateDice(d1, null, () => {
+        const hit = d1 <= danger;
+        document.getElementById('dice-result-box').innerHTML = `
+          <div class="font-cinzel font-bold ${hit ? 'text-red-400' : 'text-emerald-300'}">
+            ${hit ? '🌙 IMBOSCATA / PERQUISIZIONE NEI CARUGGI!' : '🌙 Notte tranquilla a ' + home.name}
+          </div>
+          <p class="text-xs mt-1">Dado Notte: <strong>${d1}</strong> vs Pericolo Notturno <strong>${danger}</strong>.</p>
+        `;
+        if (fromGM) {
+          state.nightState = { roll: d1, danger, triggered: hit, resolved: !hit };
+          if (!hit) addDiary('Notte Tranquilla', `Nessun pericolo a ${home.name} (Dado ${d1} > ${danger}).`, 'good');
+          saveState();
+          renderGM();
+        }
+      });
+    }
+
+    /* =========================================================================
+       MODALITÀ GAME MASTER (5 FASI GUIDATE)
+       ========================================================================= */
+    function renderGM() {
+      const phaseNames = [
+        'Fase 1: Affitto, Vitto & Evento Storico',
+        'Fase 2: Piano di Sopravvivenza',
+        'Fase 3: Azioni dei Viaggiatori (2 a testa)',
+        'Fase 4: La Notte nei Caruggi',
+        'Fase 5: Chiusura del Mese'
+      ];
+      document.getElementById('gm-title').textContent = `${MONTHS[state.turn - 1]} · Genova`;
+      document.getElementById('gm-phase-badge').textContent = `Fase ${state.phase} / 5`;
+
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById('step-' + i);
+        if (i === state.phase) {
+          el.className = 'p-1.5 rounded border border-[#7c1d1d] bg-[#7c1d1d] text-[#f4efe6] font-bold';
+        } else if (i < state.phase) {
+          el.className = 'p-1.5 rounded border border-[#1f4d36] bg-[#1f4d36]/20 text-[#1f4d36] font-bold';
+        } else {
+          el.className = 'p-1.5 rounded border border-[#a88e67] bg-[#efe4ce]/60 text-[#4d4035]';
+        }
+      }
+
+      // Stato rapido
+      document.getElementById('gm-quick-status').innerHTML = `
+        <div class="p-2 rounded bg-[#140e0b] border border-[#c9a24b]/25">
+          <div class="text-[#c9b796]">${state.players[0].name}</div>
+          <div class="font-cinzel text-sm text-[#f4efe6]">❤ ${state.players[0].hp}/10 · 🗣 ${state.players[0].zeneize}/3</div>
+        </div>
+        <div class="p-2 rounded bg-[#140e0b] border border-[#c9a24b]/25">
+          <div class="text-[#c9b796]">${state.players[1].name}</div>
+          <div class="font-cinzel text-sm text-[#f4efe6]">❤ ${state.players[1].hp}/10 · 🗣 ${state.players[1].zeneize}/3</div>
+        </div>
+        <div class="p-2 rounded bg-[#140e0b] border border-[#c9a24b]/25">
+          <div class="text-[#c9b796]">Lire / Copertura</div>
+          <div class="font-cinzel text-sm text-[#e3c478]">💰 ${state.lire} L · 🎭 ${state.copertura}/10</div>
+        </div>
+        <div class="p-2 rounded bg-[#140e0b] border border-[#c9a24b]/25">
+          <div class="text-[#c9b796]">Riparazione</div>
+          <div class="font-cinzel text-sm text-[#e3c478]">⚙ ${state.riparazione}/6 · ☣ ${state.peste}</div>
+        </div>
+      `;
+
+      // Diario
+      document.getElementById('diary-count').textContent = `${state.diary.length} voci`;
+      document.getElementById('diary-log').innerHTML = state.diary.map(d => {
+        const border = d.type === 'danger' ? 'border-[#7c1d1d]' : d.type === 'good' ? 'border-[#1f4d36]' : 'border-[#9d835d]';
+        return `
+          <div class="p-2.5 rounded bg-[#efe4ce]/70 border-l-4 ${border}">
+            <div class="flex justify-between text-[11px] font-cinzel text-[#4d4035]">
+              <span class="font-bold text-[#1e1813]">${d.title}</span>
+              <span>${d.month}</span>
+            </div>
+            <p class="text-xs text-[#2c2118] mt-0.5">${d.text}</p>
+          </div>
+        `;
+      }).join('');
+
+      const stage = document.getElementById('gm-stage');
+      if (state.gameOver) {
+        stage.innerHTML = `<p class="italic text-[#7c1d1d] font-bold">La partita è conclusa. Avvia una Nuova Partita per tornare nel 1575.</p>`;
+        return;
+      }
+
+      // Incontro PNG attivo?
+      if (state.activeNpcId) {
+        const npc = NPCS.find(n => n.id === state.activeNpcId);
+        stage.innerHTML = `
+          <div class="p-4 rounded bg-[#efe4ce] border-2 border-[#7c1d1d] space-y-3">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 bg-[#f4efe6] rounded border border-[#8a7351]">${npc.svg}</svg>
+              <div>
+                <span class="text-xs font-cinzel uppercase text-[#7c1d1d] font-bold">Incontro nei Caruggi</span>
+                <h3 class="font-display text-xl text-[#1e1813]">${npc.name} · ${npc.role}</h3>
+                <p class="text-sm italic text-[#4d4035]">${npc.bio}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              ${npc.choices.map((c, idx) => `
+                <button onclick="resolveNpcChoice('${npc.id}', ${idx})" class="wax-btn px-3.5 py-2 rounded text-xs font-cinzel font-bold">${c.label}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // FASE 1: Affitto & Evento
+      if (state.phase === 1) {
+        const home = DISTRICTS[state.homeDistrict];
+        const foodCost = state.doriaBlockade ? 4 : 2;
+        const totalCost = home.rent + foodCost;
+        const ev = state.currentEventRoll ? EVENTS[state.currentEventRoll] : null;
+        stage.innerHTML = `
+          ${state.turn === 1 ? `
+            <div class="p-3.5 rounded bg-[#201a15] text-[#efe4ce] border border-[#c9a24b]/50 italic text-sm">
+              "Aprile 1575. Il fumo acre del nucleo temporale riempie il magazzino dietro Sottoripa. Fuori nei caruggi risuonano passi ferrati e grida in zeneize: Nobili Vecchi e Nuovi sono sull'orlo della guerra civile. Avete 12 mesi per riparare la macchina e tornare a casa."
+            </div>
+          ` : ''}
+          <p>Siete alloggiati a <strong>${home.name}</strong>. Il costo mensile è di <strong>${home.rent} Lire</strong> di affitto + <strong>${foodCost} Lire</strong> di vitto (Totale: <strong>${totalCost} Lire</strong>).</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="payUpkeep(${totalCost})" class="gold-btn px-4 py-2 rounded text-xs font-cinzel font-bold">💰 Paga Affitto &amp; Vitto (${totalCost} Lire)</button>
+            <button onclick="rollHistoricalEvent(true)" class="wax-btn px-4 py-2 rounded text-xs font-cinzel font-bold">🎲 Tira Evento Storico (2d6)</button>
+          </div>
+          ${ev ? `
+            <div class="p-3.5 rounded bg-[#efe4ce] border border-[#7c1d1d] space-y-2">
+              <div class="font-cinzel font-bold text-[#7c1d1d]">Evento ${state.currentEventRoll}: ${ev.title}</div>
+              <p class="text-sm">${ev.desc}</p>
+              <div class="flex gap-2">
+                ${!state.eventApplied ? `<button onclick="applyCurrentEvent()" class="gold-btn px-3 py-1.5 rounded text-xs font-cinzel font-bold">Applica Effetti</button>` : '<span class="text-xs font-bold text-[#1f4d36]">✓ Effetti applicati</span>'}
+                <button onclick="nextPhase()" class="wax-btn px-4 py-1.5 rounded text-xs font-cinzel font-bold">Prosegui alla Fase 2 →</button>
+              </div>
+            </div>
+          ` : `<p class="text-xs italic text-[#4d4035]">Tira l'Evento Storico per sbloccare la Fase 2.</p>`}
+        `;
+      }
+      // FASE 2: Piano di Sopravvivenza
+      else if (state.phase === 2) {
+        stage.innerHTML = `
+          <p>Decidete il vostro <strong>Piano di Sopravvivenza</strong> per ${MONTHS[state.turn - 1]}:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div onclick="choosePlan(true)" class="p-4 rounded border-2 cursor-pointer transition-all ${state.together ? 'border-[#7c1d1d] bg-[#7c1d1d]/10' : 'border-[#a88e67] bg-[#efe4ce]/60'}">
+              <h3 class="font-cinzel font-bold text-[#1e1813]">🤝 Restare Insieme</h3>
+              <p class="text-xs text-[#4d4035] mt-1">Vi date <strong>+1 reciproco</strong> a tutte le prove fisiche e di sicurezza. Ideale quando la Tensione Civile è alta.</p>
+            </div>
+            <div onclick="choosePlan(false)" class="p-4 rounded border-2 cursor-pointer transition-all ${!state.together ? 'border-[#7c1d1d] bg-[#7c1d1d]/10' : 'border-[#a88e67] bg-[#efe4ce]/60'}">
+              <h3 class="font-cinzel font-bold text-[#1e1813]">🧭 Dividervi in Città</h3>
+              <p class="text-xs text-[#4d4035] mt-1">Coprite due quartieri diversi (+1 Lira nei lavori), ma i fallimenti infliggono <strong>doppio danno</strong>.</p>
+            </div>
+          </div>
+          <button onclick="nextPhase()" class="wax-btn px-5 py-2 rounded text-xs font-cinzel font-bold">Conferma Piano e Inizia Azioni →</button>
+        `;
+      }
+      // FASE 3: Azioni dei Giocatori
+      else if (state.phase === 3) {
+        const actionsDone = state.players[0].actionsLeft === 0 && state.players[1].actionsLeft === 0;
+        stage.innerHTML = `
+          <p class="text-sm">Ogni viaggiatore compie <strong>2 azioni</strong> questo mese. Scegliete il quartiere e l'azione:</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${state.players.map((p, idx) => `
+              <div class="p-3.5 rounded bg-[#efe4ce]/80 border border-[#9d835d] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-cinzel font-bold text-sm ${idx === 0 ? 'text-[#7c1d1d]' : 'text-[#1f4d36]'}">${p.name} (${getRole(p.roleId).icon})</span>
+                  <span class="text-xs font-cinzel font-bold px-2 py-0.5 rounded bg-[#232629] text-[#f4efe6]">Azioni: ${p.actionsLeft}/2</span>
+                </div>
+                <select onchange="setPlayerDistrict(${idx}, this.value)" class="w-full text-xs font-cinzel p-1.5 rounded bg-[#fdf8ee] border border-[#8a7351]">
+                  ${Object.values(DISTRICTS).map(d => `<option value="${d.id}" ${p.district === d.id ? 'selected' : ''}>📍 ${d.name}</option>`).join('')}
+                </select>
+                <div class="grid grid-cols-1 gap-1.5 pt-1">
+                  <button ${p.actionsLeft <= 0 ? 'disabled' : ''} onclick="doAction(${idx}, 'work')" class="gold-btn py-1.5 px-2 rounded text-xs font-cinzel font-bold text-left">💰 Lavorare (Guadagna Lire)</button>
+                  <button ${p.actionsLeft <= 0 ? 'disabled' : ''} onclick="doAction(${idx}, 'zeneize')" class="ink-btn py-1.5 px-2 rounded text-xs font-cinzel text-left">🗣 Studiare Zeneize &amp; Copertura</button>
+                  <button ${p.actionsLeft <= 0 ? 'disabled' : ''} onclick="doAction(${idx}, 'repair')" class="wax-btn py-1.5 px-2 rounded text-xs font-cinzel font-bold text-left">⚙ Caccia ai Componenti (${state.copperDiscount ? '1 Lira' : '4 Lire'})</button>
+                  <button ${p.actionsLeft <= 0 ? 'disabled' : ''} onclick="doAction(${idx}, 'heal')" class="ink-btn py-1.5 px-2 rounded text-xs font-cinzel text-left">⚗ Prevenzione &amp; Cura (+2 Salute)</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button onclick="triggerRandomNpc()" class="ink-btn px-3.5 py-2 rounded text-xs font-cinzel">🎭 Incontra un PNG Storico</button>
+            <button onclick="nextPhase()" class="wax-btn px-5 py-2 rounded text-xs font-cinzel font-bold">
+              ${actionsDone ? 'Passa alla Notte nei Caruggi →' : 'Salta Azioni Residue → Notte'}
+            </button>
+          </div>
+        `;
+      }
+      // FASE 4: La Notte nei Caruggi
+      else if (state.phase === 4) {
+        const ns = state.nightState;
+        stage.innerHTML = `
+          <p>Cala la notte su <strong>${DISTRICTS[state.homeDistrict].name}</strong>. Le campane di San Lorenzo suonano il coprifuoco: tirate 1d6 contro il Pericolo Notturno.</p>
+          ${!ns ? `
+            <button onclick="rollNightCheck(true)" class="wax-btn px-5 py-2.5 rounded text-sm font-cinzel font-bold">🌙 Tira Pericolo Notturno (1d6)</button>
+          ` : ns.triggered && !ns.resolved ? `
+            <div class="p-4 rounded bg-[#7c1d1d]/15 border-2 border-[#7c1d1d] space-y-3">
+              <h3 class="font-cinzel font-bold text-[#7c1d1d]">⚔ Imboscata nei Caruggi! (Dado ${ns.roll} ≤ Pericolo ${ns.danger})</h3>
+              <p class="text-sm">Ombre armate di archibugi o sbirri del Bargello vi bloccano il vicolo. Come reagite?</p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="resolveNight('bribe')" class="gold-btn px-3.5 py-2 rounded text-xs font-cinzel font-bold">💰 Corrompi (-3 Lire)</button>
+                <button onclick="resolveNight('flee')" class="wax-btn px-3.5 py-2 rounded text-xs font-cinzel font-bold">🏃 Fuggi nei vicoli (Prova 2d6)</button>
+                <button onclick="resolveNight('endure')" class="ink-btn px-3.5 py-2 rounded text-xs font-cinzel">🛡 Subisci lo scontro (-2 Salute G1)</button>
+              </div>
+            </div>
+          ` : `
+            <div class="p-3.5 rounded bg-[#1f4d36]/15 border border-[#1f4d36]">
+              <p class="font-cinzel font-bold text-[#1f4d36]">✓ Notte superata! (Dado ${ns.roll} vs Pericolo ${ns.danger})</p>
+            </div>
+            <button onclick="nextPhase()" class="wax-btn px-5 py-2 rounded text-xs font-cinzel font-bold">Chiudi il Mese →</button>
+          `}
+        `;
+      }
+      // FASE 5: Chiusura del Mese
+      else if (state.phase === 5) {
+        const isLast = state.turn === 12;
+        stage.innerHTML = `
+          <div class="p-4 rounded bg-[#efe4ce] border border-[#9d835d] space-y-2">
+            <h3 class="font-cinzel font-bold text-[#7c1d1d]">Riepilogo di ${MONTHS[state.turn - 1]}</h3>
+            <p class="text-sm">
+              ${state.faction === 'antelami' ? '• I Maestri Antelami vi versano +2 Lire di paga fissa.<br>' : ''}
+              ${state.faction === 'san_luca' ? '• Il Portico di San Luca vi versa +3 Lire di sussidio.<br>' : ''}
+              ${state.peste >= 8 ? '• <strong class="text-[#7c1d1d]">Allarme Peste ≥ 8:</strong> chi non ha prevenzione perde 1 Salute.<br>' : ''}
+              • Stato Riparazione Macchina del Tempo: <strong>${state.riparazione} / 6</strong>.
+            </p>
+          </div>
+          <button onclick="finishMonth()" class="wax-btn px-6 py-2.5 rounded text-sm font-cinzel font-bold">
+            ${isLast ? '⚡ Riaccendi la Macchina del Tempo (Esito Finale)' : '⏭ Avanza al Mese Successivo (' + MONTHS[state.turn] + ')'}
+          </button>
+        `;
+      }
+    }
+
+    function payUpkeep(cost) {
+      if (state.lire >= cost) {
+        changeLire(-cost);
+        addDiary('Affitto e Vitto', `Pagate ${cost} Lire per alloggio a ${DISTRICTS[state.homeDistrict].name} e vitto.`, 'info');
+        showToast(`Pagate ${cost} Lire`, 'info');
+      } else {
+        state.lire = 0;
+        state.players.forEach(p => p.hp = clamp(p.hp - 2, 0, 10));
+        changeStat('copertura', -1);
+        addDiary('Notte per Strada', 'Non avevate abbastanza Lire: dormite nei vicoli (-2 Salute a entrambi, -1 Copertura).', 'danger');
+        showToast('Lire insufficienti! -2 Salute, -1 Copertura', 'danger');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function choosePlan(together) {
+      state.together = together;
+      playSound('seal');
+      saveState();
+      renderGM();
+    }
+
+    function setPlayerDistrict(pIdx, distId) {
+      state.players[pIdx].district = distId;
+      saveState();
+      renderMap();
+    }
+
+    function doAction(pIdx, actionType) {
+      const p = state.players[pIdx];
+      if (p.actionsLeft <= 0) return;
+
+      if (actionType === 'repair') {
+        const cost = state.copperDiscount ? 1 : 4;
+        if (state.lire < cost) {
+          showToast(`Servono ${cost} Lire per i componenti!`, 'danger');
+          return;
+        }
+        changeLire(-cost);
+        state.copperDiscount = false;
+      }
+
+      p.actionsLeft--;
+      const d1 = rollD6(), d2 = rollD6();
+      let mod = 0;
+      if (state.together && (actionType === 'work' || actionType === 'repair')) mod += 1;
+      if (p.zeneize === 0 && (p.district === 'pre' || p.district === 'sottoripa' || p.district === 'portoria')) mod -= 1;
+
+      if (actionType === 'work') {
+        if (p.roleId === 'computista') mod += 2;
+        if (p.roleId === 'disegnatore' && p.district === 'strada_nuova') mod += 2;
+      } else if (actionType === 'repair') {
+        if (p.roleId === 'disegnatore') mod += 2;
+        if (p.district === 'sottoripa') mod += 2;
+      } else if (actionType === 'heal') {
+        if (p.roleId === 'speziale') mod += 2;
+        if (p.district === 'sarzano') mod += 1;
+      } else if (actionType === 'zeneize') {
+        if (p.roleId === 'mediante') mod += 2;
+        if (state.faction === 'san_giorgio') mod += 2;
+      }
+
+      const raw = d1 + d2;
+      const tot = raw + mod;
+      playSound('dice');
+
+      const failMult = state.together ? 1 : 2;
+      let msg = '';
+
+      if (tot <= 6) {
+        // Fallimento
+        if (p.roleId === 'speziale' && raw <= 4) {
+          changeStat('copertura', -2);
+          msg = `${p.name} fallisce (${tot}) e suscita sospetti di stregoneria (-2 Copertura)!`;
+        } else if (p.roleId === 'disegnatore' && p.district === 'strada_nuova') {
+          p.hp = clamp(p.hp - 1 * failMult, 0, 10);
+          msg = `${p.name} si ferisce sul cantiere di Strada Nuova (${tot}: -${1 * failMult} Salute).`;
+        } else {
+          changeStat('copertura', -1 * failMult);
+          msg = `${p.name} fallisce l'azione (${tot}): attira sguardi sospetti (-${1 * failMult} Copertura).`;
+        }
+        addDiary('Azione Fallita', msg, 'danger');
+        showToast(msg, 'danger');
+      } else {
+        // Successo (7-9 con costo o 10+ pieno)
+        const full = tot >= 10;
+        if (actionType === 'work') {
+          let earn = p.district === 'strada_nuova' ? 5 : 3;
+          if (!state.together) earn += 1;
+          if (p.roleId === 'mediante') earn = Math.max(1, earn - 1);
+          if (full) earn += 1;
+          changeLire(earn);
+          msg = `${p.name} lavora a ${DISTRICTS[p.district].name} (${tot}): guadagna +${earn} Lire!`;
+        } else if (actionType === 'zeneize') {
+          if (p.zeneize < 3) p.zeneize++;
+          if (full) changeStat('copertura', 1);
+          msg = `${p.name} migliora lo Zeneize (${p.zeneize}/3)${full ? ' e +1 Copertura' : ''}!`;
+        } else if (actionType === 'repair') {
+          changeStat('riparazione', 1);
+          if (full) { const it = giveRandomItem(); msg = `${p.name} ripara un modulo (+1 Riparazione) e trova: ${it.name}!`; }
+          else msg = `${p.name} recupera componenti e avanza di +1 Riparazione!`;
+        } else if (actionType === 'heal') {
+          p.hp = clamp(p.hp + 2, 0, 10);
+          p.protectedFromPlague = true;
+          msg = `${p.name} applica igiene moderna (${tot}): +2 Salute e schermo anti-contagio!`;
+        }
+        addDiary('Azione Riuscita', msg, 'good');
+        showToast(msg, 'good');
+      }
+
+      // 25% di probabilità di incontro PNG casuale dopo un'azione
+      if (Math.random() < 0.25 && !state.activeNpcId) {
+        const npc = NPCS[Math.floor(Math.random() * NPCS.length)];
+        state.activeNpcId = npc.id;
+      }
+
+      checkGameOver();
+      saveState();
+      renderAll();
+    }
+
+    function triggerRandomNpc() {
+      const npc = NPCS[Math.floor(Math.random() * NPCS.length)];
+      state.activeNpcId = npc.id;
+      playSound('parchment');
+      saveState();
+      renderGM();
+    }
+
+    function resolveNpcChoice(npcId, choiceIdx) {
+      const npc = NPCS.find(n => n.id === npcId);
+      const res = npc.choices[choiceIdx].fn();
+      state.activeNpcId = null;
+      addDiary(`Incontro: ${npc.name}`, res, 'info');
+      showToast(res, 'info');
+      checkGameOver();
+      saveState();
+      renderAll();
+    }
+
+    function resolveNight(choice) {
+      if (choice === 'bribe') {
+        if (state.lire < 3) {
+          showToast('Non avete 3 Lire!', 'danger');
+          return;
+        }
+        changeLire(-3);
+        addDiary('Corruzione Notturna', 'Pagate 3 Lire alle ombre nei vicoli e tornate sani e salvi.', 'info');
+      } else if (choice === 'flee') {
+        const mod = state.together ? 1 : 0;
+        const tot = rollD6() + rollD6() + mod;
+        if (tot >= 7) {
+          addDiary('Fuga nei Caruggi', `Fuga riuscita (${tot}) tra i vicoli bui!`, 'good');
+          showToast(`Fuga riuscita (${tot})!`, 'good');
+        } else {
+          state.players[0].hp = clamp(state.players[0].hp - 2, 0, 10);
+          addDiary('Fuga Fallita', `Feriti nella fuga (${tot}): -2 Salute a ${state.players[0].name}.`, 'danger');
+          showToast(`Fuga fallita (${tot}): -2 Salute!`, 'danger');
+        }
+      } else {
+        state.players[0].hp = clamp(state.players[0].hp - 2, 0, 10);
+        addDiary('Scontro Notturno', `${state.players[0].name} incassa il colpo (-2 Salute).`, 'danger');
+      }
+      state.nightState.resolved = true;
+      checkGameOver();
+      saveState();
+      renderAll();
+    }
+
+    function nextPhase() {
+      state.phase = Math.min(5, state.phase + 1);
+      playSound('parchment');
+      saveState();
+      renderAll();
+    }
+
+    function finishMonth() {
+      // Bonus fazione
+      if (state.faction === 'antelami') changeLire(2);
+      if (state.faction === 'san_luca') changeLire(3);
+
+      // Peste alta
+      if (state.peste >= 8) {
+        state.players.forEach(p => {
+          if (!p.protectedFromPlague && p.soapTurns <= 0) {
+            p.hp = clamp(p.hp - 1, 0, 10);
+            addDiary('Quarantena Peste', `${p.name} subisce -1 Salute per l'epidemia.`, 'danger');
+          }
+        });
+      }
+
+      // Verifica fine turno 12
+      if (state.turn >= 12) {
+        if (state.riparazione >= 6 && state.copertura >= 1 && state.players[0].hp > 0 && state.players[1].hp > 0) {
+          state.gameOver = 'win';
+          state.endReason = 'Marzo 1576! Mentre Genova promulga le Leges Novae e inaugura l\'epoca dei Palazzi dei Rolli, riaccendete il nucleo temporale dietro Sottoripa e tornate sani e salvi nel XXI secolo!';
+        } else {
+          state.gameOver = 'loss';
+          state.endReason = 'È arrivato marzo 1576 ma la macchina del tempo non è riparata (servivano 6/6 ingranaggi). La finestra temporale si chiude: resterete cittadini della Superba per sempre.';
+        }
+        playSound('bell');
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Avanza mese
+      state.turn++;
+      state.phase = 1;
+      state.currentEventRoll = null;
+      state.eventApplied = false;
+      state.doriaBlockade = false;
+      state.nightState = null;
+      state.players.forEach(p => {
+        p.actionsLeft = 2;
+        p.protectedFromPlague = false;
+        if (p.soapTurns > 0) p.soapTurns--;
+      });
+      playSound('bell');
+      addDiary(`Inizio ${MONTHS[state.turn - 1]}`, 'Un nuovo mese comincia tra i caruggi di Genova.', 'info');
+      checkGameOver();
+      saveState();
+      renderAll();
+    }
+
+    /* =========================================================================
+       ARCHIVIO 22 CARTE & INVENTARIO
+       ========================================================================= */
+    function addToInventory(itemId) {
+      state.inventory.push(itemId);
+      playSound('seal');
+      saveState();
+      renderAll();
+    }
+
+    function giveRandomItem() {
+      const it = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+      state.inventory.push(it.id);
+      return it;
+    }
+
+    function useInventoryItem(itemId) {
+      const idx = state.inventory.indexOf(itemId);
+      if (idx === -1) return;
+      const item = ITEMS.find(i => i.id === itemId);
+      const msg = item.use();
+      state.inventory.splice(idx, 1);
+      addDiary(`Oggetto Usato: ${item.name}`, msg, 'good');
+      showToast(msg, 'good');
+      playSound('seal');
+      checkGameOver();
+      saveState();
+      renderAll();
+    }
+
+    function setCardFilter(f) {
+      cardFilter = f;
+      ['all', 'npc', 'item', 'inv'].forEach(id => {
+        document.getElementById('flt-' + id).className = (id === f)
+          ? 'wax-btn px-3 py-1.5 rounded text-xs font-cinzel font-bold'
+          : 'ink-btn px-3 py-1.5 rounded text-xs font-cinzel';
+      });
+      renderCards();
+    }
+
+    function drawRandomCard() {
+      const all = [...NPCS, ...ITEMS];
+      const pick = all[Math.floor(Math.random() * all.length)];
+      playSound('parchment');
+      if (pick.type === 'item') {
+        addToInventory(pick.id);
+        showToast(`Pescato Oggetto: ${pick.name} (aggiunto all'inventario!)`, 'good');
+      } else {
+        state.activeNpcId = pick.id;
+        saveState();
+        switchTab('gm');
+        showToast(`Incontro PNG pescato: ${pick.name}!`, 'info');
+      }
+    }
+
+    function meetNpcInGM(npcId) {
+      state.activeNpcId = npcId;
+      saveState();
+      switchTab('gm');
+      showToast('Incontro attivato nella Cronaca del Game Master!', 'info');
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cards-grid');
+      let list = [...NPCS, ...ITEMS];
+      if (cardFilter === 'npc') list = NPCS;
+      else if (cardFilter === 'item') list = ITEMS;
+      else if (cardFilter === 'inv') {
+        const counts = {};
+        state.inventory.forEach(id => counts[id] = (counts[id] || 0) + 1);
+        list = ITEMS.filter(i => counts[i.id]);
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full parchment p-8 text-center italic text-[#4d4035]">Nessuna carta nell'inventario. Aggiungi oggetti dall'archivio o pescali!</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(c => {
+        const inInvCount = state.inventory.filter(id => id === c.id).length;
+        const badgeColor = c.type === 'npc' ? 'bg-[#7c1d1d]' : 'bg-[#1f4d36]';
+        return `
+          <div class="card-scene">
+            <div class="card-inner" onclick="this.classList.toggle('flipped'); playSound('parchment')">
+              <!-- FRONTE -->
+              <div class="card-face parchment p-4 flex flex-col justify-between border-2 border-[#8a7351]">
+                <div class="flex items-center justify-between text-[10px] font-cinzel uppercase">
+                  <span class="px-2 py-0.5 rounded ${badgeColor} text-[#f4efe6] font-bold">${c.type === 'npc' ? 'PNG Storico' : 'Oggetto'}</span>
+                  <span class="text-[#7c1d1d] font-bold">${c.faction}</span>
+                </div>
+                <div class="my-2 flex flex-col items-center text-center">
+                  <div class="w-24 h-24 rounded-full bg-[#f4efe6] border-2 border-[#8a7351] flex items-center justify-center shadow-inner mb-2">
+                    <svg viewBox="0 0 64 64" class="w-16 h-16">${c.svg}</svg>
+                  </div>
+                  <h3 class="font-display text-base text-[#1e1813] leading-tight">${c.name}</h3>
+                  <div class="text-xs font-cinzel text-[#7c1d1d] mt-0.5">${c.role}</div>
+                  <p class="text-xs text-[#4d4035] italic mt-2">${c.summary}</p>
+                </div>
+                <div class="text-center text-[11px] font-cinzel text-[#7a6140] border-t border-[#b79d76] pt-1.5">
+                  ↻ Clicca per biografia &amp; regola
+                </div>
+              </div>
+
+              <!-- RETRO -->
+              <div class="card-face card-back parchment-dark p-4 flex flex-col justify-between border-2 border-[#c9a24b]">
+                <div class="space-y-2">
+                  <h4 class="font-cinzel font-bold text-sm text-[#e3c478] border-b border-[#c9a24b]/30 pb-1">${c.name}</h4>
+                  <p class="text-xs text-[#dfd2b8] leading-relaxed">${c.bio}</p>
+                  <div class="p-2 rounded bg-[#120c09] border border-[#c9a24b]/40 text-xs text-[#f4efe6]">
+                    <strong class="text-[#e3c478] font-cinzel">Regola:</strong> ${c.rule}
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-2" onclick="event.stopPropagation()">
+                  ${c.type === 'npc' ? `
+                    <button onclick="meetNpcInGM('${c.id}')" class="wax-btn w-full py-1.5 rounded text-xs font-cinzel font-bold">🕯 Incontra nel GM</button>
+                  ` : `
+                    <button onclick="addToInventory('${c.id}')" class="gold-btn flex-1 py-1.5 rounded text-xs font-cinzel font-bold">+ Inventario (${inInvCount})</button>
+                    ${inInvCount > 0 ? `<button onclick="useInventoryItem('${c.id}')" class="wax-btn flex-1 py-1.5 rounded text-xs font-cinzel font-bold">⚡ Usa Effetto</button>` : ''}
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       RENDERING PLANCIA, MAPPA E TRACCIATI
+       ========================================================================= */
+    function renderAll() {
+      // Header
+      document.getElementById('hdr-month').textContent = MONTHS[state.turn - 1];
+      document.getElementById('hdr-turn').textContent = state.turn;
+      const pLabels = ['Affitto & Evento', 'Piano', 'Azioni (2+2)', 'Notte Caruggi', 'Fine Mese'];
+      document.getElementById('hdr-phase-name').textContent = `Fase ${state.phase}: ${pLabels[state.phase - 1]}`;
+      document.getElementById('inv-count-badge').textContent = state.inventory.length;
+      document.getElementById('flt-inv-count').textContent = state.inventory.length;
+
+      // Game Over Banner
+      const goBanner = document.getElementById('gameover-banner');
+      if (state.gameOver) {
+        goBanner.classList.remove('hidden');
+        document.getElementById('gameover-title').textContent = state.gameOver === 'win'
+          ? '✦ VITTORIA! RITORNO AL XXI SECOLO ✦'
+          : '☠ SCONFITTA · INTRAPPOLATI NEL 1575 ☠';
+        document.getElementById('gameover-desc').textContent = state.endReason;
+      } else {
+        goBanner.classList.add('hidden');
+      }
+
+      renderCalendar();
+      renderMap();
+      renderFactions();
+      renderPlayers();
+      renderSharedTracks();
+      renderGM();
+      renderCards();
+    }
+
+    function renderCalendar() {
+      const el = document.getElementById('calendar-track');
+      el.innerHTML = MONTHS.map((m, idx) => {
+        const t = idx + 1;
+        const active = t === state.turn;
+        const past = t < state.turn;
+        return `
+          <button onclick="state.turn=${t}; saveState(); renderAll();"
+                  class="px-1.5 py-1.5 rounded text-[11px] font-cinzel border transition-all ${active ? 'bg-[#7c1d1d] text-[#f4efe6] border-[#c9a24b] font-bold shadow' : past ? 'bg-[#1f4d36]/20 border-[#1f4d36] text-[#1f4d36]' : 'bg-[#efe4ce]/60 border-[#a88e67] text-[#4d4035] hover:border-[#7c1d1d]'}">
+            <div>T${t}</div>
+            <div class="text-[9px] truncate">${m.split(' ')[0]}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMap() {
+      Object.keys(DISTRICTS).forEach(id => {
+        const el = document.getElementById('zone-' + id);
+        if (el) el.classList.toggle('selected', id === selectedDistrictId);
+      });
+
+      const d = DISTRICTS[selectedDistrictId];
+      document.getElementById('dist-name').textContent = d.name;
+      document.getElementById('dist-badges').textContent = `${d.rentable ? 'Affitto: ' + d.rent + ' Lire' : 'Solo Giorno'} · Pericolo: ${d.danger}`;
+      document.getElementById('dist-desc').textContent = d.desc;
+      document.getElementById('btn-set-home').disabled = !d.rentable;
+
+      // Pedine sulla mappa
+      const tokens = document.getElementById('map-tokens');
+      const home = DISTRICTS[state.homeDistrict];
+      const p1 = DISTRICTS[state.players[0].district];
+      const p2 = DISTRICTS[state.players[1].district];
+      tokens.innerHTML = `
+        <g transform="translate(${home.x}, ${home.y - 28})">
+          <circle r="11" fill="#c9a24b" stroke="#1e1813" stroke-width="1.5"/>
+          <text y="4" text-anchor="middle" font-size="12" fill="#1e1813" font-weight="700">⌂</text>
+        </g>
+        <g transform="translate(${p1.x - 16}, ${p1.y + 18})">
+          <circle r="11" fill="#7c1d1d" stroke="#f4efe6" stroke-width="2"/>
+          <text y="3.5" text-anchor="middle" font-family="Cinzel" font-size="9" fill="#f4efe6" font-weight="700">G1</text>
+        </g>
+        <g transform="translate(${p2.x + 16}, ${p2.y + 18})">
+          <circle r="11" fill="#1f4d36" stroke="#f4efe6" stroke-width="2"/>
+          <text y="3.5" text-anchor="middle" font-family="Cinzel" font-size="9" fill="#f4efe6" font-weight="700">G2</text>
+        </g>
+      `;
+    }
+
+    function renderFactions() {
+      const activeF = FACTIONS.find(f => f.id === state.faction);
+      document.getElementById('faction-active-label').textContent = activeF.name;
+      document.getElementById('faction-grid').innerHTML = FACTIONS.map(f => {
+        const isSel = f.id === state.faction;
+        return `
+          <button onclick="selectFaction('${f.id}')"
+                  class="text-left p-2.5 rounded border transition-all ${isSel ? 'bg-[#7c1d1d]/15 border-[#7c1d1d] shadow' : 'bg-[#efe4ce]/60 border-[#a88e67] hover:border-[#7c1d1d]'}">
+            <div class="font-cinzel font-bold text-xs text-[#1e1813]">${f.name}</div>
+            <div class="text-[11px] text-[#1f4d36] mt-0.5">+ ${f.bonus}</div>
+            <div class="text-[10px] text-[#7c1d1d] italic">- ${f.risk}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPlayers() {
+      const el = document.getElementById('players-panel');
+      el.innerHTML = state.players.map((p, idx) => {
+        const role = getRole(p.roleId);
+        const hpPips = Array.from({ length: 10 }, (_, i) => {
+          const v = i + 1;
+          return `<span onclick="setPlayerHP(${idx}, ${v === p.hp ? v - 1 : v})" class="pip ${v <= p.hp ? 'hp-on' : ''}">${v}</span>`;
+        }).join('');
+        const zenPips = Array.from({ length: 3 }, (_, i) => {
+          const v = i + 1;
+          return `<span onclick="setPlayerZen(${idx}, ${v === p.zeneize ? v - 1 : v})" class="pip ${v <= p.zeneize ? 'zen-on' : ''}">${v}</span>`;
+        }).join('');
+        return `
+          <div class="p-3 rounded bg-[#efe4ce]/75 border border-[#b79d76] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <div class="font-cinzel font-bold text-sm ${idx === 0 ? 'text-[#7c1d1d]' : 'text-[#1f4d36]'}">
+                ${role.icon} ${p.name} · <span class="text-xs font-normal text-[#2c2118]">${role.name}</span>
+              </div>
+              <span class="text-[11px] font-cinzel text-[#4d4035]">📍 ${DISTRICTS[p.district].name.split(' ')[0]}</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-cinzel mb-1"><span>❤ Salute</span><strong>${p.hp} / 10</strong></div>
+              <div class="flex flex-wrap gap-1">${hpPips}</div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] font-cinzel">🗣 Padronanza Zeneize (${p.zeneize === 0 ? '-1 popolari' : 'OK'})</span>
+              <div class="flex gap-1">${zenPips}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setPlayerHP(idx, val) {
+      state.players[idx].hp = clamp(val, 0, 10);
+      playSound('seal');
+      checkGameOver();
+      saveState();
+      renderAll();
+    }
+
+    function setPlayerZen(idx, val) {
+      state.players[idx].zeneize = clamp(val, 0, 3);
+      playSound('seal');
+      saveState();
+      renderAll();
+    }
+
+    function renderSharedTracks() {
+      document.getElementById('val-lire').textContent = state.lire;
+      document.getElementById('val-scudi').textContent = (state.lire / 4).toFixed(1);
+      document.getElementById('val-copertura').textContent = `${state.copertura} / 10`;
+      document.getElementById('val-tensione').textContent = `${state.tensione} / 10`;
+      document.getElementById('val-peste').textContent = `${state.peste} / 10`;
+      document.getElementById('val-riparazione').textContent = `${state.riparazione} / 6`;
+
+      const buildTrack = (id, val, stat, onClass, dangerAt, dangerClass) => {
+        document.getElementById(id).innerHTML = Array.from({ length: 10 }, (_, i) => {
+          const v = i + 1;
+          const active = v <= val;
+          const cls = active ? (dangerAt && v >= dangerAt ? dangerClass : onClass) : '';
+          return `<span onclick="setStat('${stat}', ${v === val ? v - 1 : v})" class="pip ${cls}">${v}</span>`;
+        }).join('');
+      };
+
+      buildTrack('track-copertura', state.copertura, 'copertura', 'cov-on', null, '');
+      buildTrack('track-tensione', state.tensione, 'tensione', 'ten-on', 8, 'ten-danger');
+      buildTrack('track-peste', state.peste, 'peste', 'peste-on', 8, 'peste-danger');
+
+      // 6 Ingranaggi Riparazione
+      document.getElementById('track-riparazione').innerHTML = Array.from({ length: 6 }, (_, i) => {
+        const v = i + 1;
+        const on = v <= state.riparazione;
+        return `
+          <button onclick="setStat('riparazione', ${v === state.riparazione ? v - 1 : v})" class="gear-slot ${on ? 'active' : ''}" title="Modulo Riparazione ${v}">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="${on ? '#1e1813' : '#8a7351'}" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+            </svg>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       INIZIALIZZAZIONE
+       ========================================================================= */
+    window.onload = function () {
+      const hadSave = loadState();
+      renderAll();
+      if (!hadSave || !state.started) {
+        openSetupModal(true);
+      }
+      try {
+        if (localStorage.getItem(QUICKGUIDE_KEY) !== '1') {
+          openQuickGuide();
+        }
+      } catch (e) {
+        openQuickGuide();
+      }
+    };
+  </script>
+</body>
+</html>
