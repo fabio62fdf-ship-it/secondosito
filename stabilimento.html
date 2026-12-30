@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lido Onda Libera: stabilimento balneare inclusivo, completamente privo di barriere architettoniche e pet-friendly. Mare accessibile per tutti.">
+  <title>Lido Onda Libera — Spiaggia Inclusiva, Senza Barriere e Pet-Friendly</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABILI E PALETTE ACCESSIBILE (WCAG 2.2 AAA - Contrasto >= 7:1)
+       ========================================================================== */
+    :root {
+      /* Palette Marina ad Alto Contrasto */
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F4F6F8;
+      --bg-hero: #002B49;
+      --bg-toolbar: #001D33;
+
+      --text-primary: #002B49;      /* Contrasto su #FFFFFF = 14.58:1 | su #F4F6F8 = 13.47:1 */
+      --text-on-dark: #FFFFFF;      /* Contrasto su #002B49 = 14.58:1 */
+
+      --accent-cta: #9E2A00;        /* Corallo scuro: testo bianco su #9E2A00 = 7.62:1 (AAA) */
+      --accent-cta-hover: #7A2000;
+      --accent-amber: #FFB703;      /* Ambra: testo #002B49 su #FFB703 = 8.33:1 (AAA) */
+      --accent-amber-hover: #E09F00;
+
+      --border-color: #4A6070;
+      --border-subtle: #C5D0D8;
+
+      --error-bg: #FFF0F0;
+      --error-text: #8C0000;
+      --success-bg: #EDF7ED;
+      --success-text: #0B4F1C;
+
+      --focus-color: #FFB703;
+      --focus-outline-dark: #002B49;
+
+      /* Ombre leggere per dare profondità senza ridurre la leggibilità */
+      --shadow-card: 0 6px 18px rgba(0, 43, 73, 0.08);
+
+      /* Tipografia */
+      --font-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-dyslexia: "OpenDyslexic", "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
+      --font-current: var(--font-base);
+      --letter-spacing: normal;
+      --word-spacing: normal;
+      --line-height: 1.65;
+
+      /* Spaziature e raggi */
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --max-width: 1140px;
+      --transition-speed: 0.2s;
+    }
+
+    /* ==========================================================================
+       2. MODALITÀ ALTO CONTRASTO E PREFERENZE UTENTE
+       ========================================================================== */
+    html.high-contrast {
+      --bg-primary: #000000;
+      --bg-secondary: #121212;
+      --bg-hero: #000000;
+      --bg-toolbar: #000000;
+
+      --text-primary: #FFFFFF;
+      --text-on-dark: #FFFF00;
+
+      --accent-cta: #FFFF00;
+      --accent-cta-hover: #FFD000;
+      --accent-amber: #FFFF00;
+      --accent-amber-hover: #FFFFFF;
+
+      --border-color: #FFFF00;
+      --border-subtle: #FFFF00;
+
+      --error-bg: #000000;
+      --error-text: #FF8080;
+      --success-bg: #000000;
+      --success-text: #80FF80;
+
+      --focus-color: #00FFFF;
+      --focus-outline-dark: #000000;
+      --shadow-card: none;
+    }
+
+    html.dyslexia-font {
+      --font-current: var(--font-dyslexia);
+      --letter-spacing: 0.05em;
+      --word-spacing: 0.14em;
+      --line-height: 1.8;
+    }
+
+    html.reduced-motion,
+    html.reduced-motion *,
+    html.reduced-motion *::before,
+    html.reduced-motion *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. RESET E BASE RESPONSIVE
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 112.5%; /* Base 18px */
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-current);
+      font-size: 1rem;
+      line-height: var(--line-height);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      overflow-x: clip;
+    }
+
+    p,
+    li {
+      max-width: 70ch;
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    h1 { font-size: clamp(2rem, 4.5vw, 2.85rem); margin-bottom: 0.85rem; }
+    h2 { font-size: clamp(1.55rem, 3.5vw, 2.15rem); margin-bottom: 1rem; }
+    h3 { font-size: clamp(1.2rem, 2.5vw, 1.4rem); margin-bottom: 0.5rem; }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 2px;
+    }
+
+    html.high-contrast a {
+      color: #FFFF00;
+    }
+
+    :focus-visible {
+      outline: 4px solid var(--focus-color);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px var(--focus-outline-dark);
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    /* ==========================================================================
+       4. SKIP LINK
+       ========================================================================== */
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 1rem;
+      z-index: 1000;
+      background-color: var(--accent-amber);
+      color: #002B49;
+      font-weight: 700;
+      padding: 0.85rem 1.25rem;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      border: 3px solid #002B49;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    html.high-contrast .skip-link {
+      background-color: #FFFF00;
+      color: #000000;
+      border-color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       5. BARRA DEGLI STRUMENTI DI ACCESSIBILITÀ
+       ========================================================================== */
+    .a11y-toolbar {
+      background-color: var(--bg-toolbar);
+      color: var(--text-on-dark);
+      border-bottom: 2px solid var(--border-color);
+      padding-block: 0.6rem;
+    }
+
+    .a11y-toolbar__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .a11y-toolbar__title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .a11y-toolbar__controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .a11y-btn {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0.45rem 0.85rem;
+      background-color: #003A63;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+    }
+
+    .a11y-btn:hover {
+      background-color: var(--accent-amber);
+      color: #002B49;
+      border-color: var(--accent-amber);
+    }
+
+    .a11y-btn[aria-pressed="true"] {
+      background-color: var(--accent-amber);
+      color: #002B49;
+      border-color: #FFFFFF;
+      box-shadow: inset 0 0 0 2px #002B49;
+    }
+
+    html.high-contrast .a11y-btn {
+      background-color: #000000;
+      color: #FFFF00;
+      border-color: #FFFF00;
+    }
+
+    html.high-contrast .a11y-btn:hover,
+    html.high-contrast .a11y-btn[aria-pressed="true"] {
+      background-color: #FFFF00;
+      color: #000000;
+      border-color: #FFFFFF;
+    }
+
+    .font-size-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    html.high-contrast .font-size-badge {
+      border: 1px solid #FFFF00;
+      color: #FFFF00;
+      background-color: #000000;
+    }
+
+    /* ==========================================================================
+       6. HEADER E NAVIGAZIONE PRINCIPALE
+       ========================================================================== */
+    .site-header {
+      background-color: var(--bg-primary);
+      border-bottom: 2px solid var(--border-subtle);
+      padding-block: 0.85rem;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      min-height: 48px;
+      padding-inline: 0.25rem;
+    }
+
+    .brand svg {
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0.5rem 0.9rem;
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 2px solid var(--text-primary);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .main-nav {
+      width: 100%;
+      display: none;
+    }
+
+    .main-nav.is-open {
+      display: block;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0.5rem 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+    }
+
+    .nav-list a:hover {
+      background-color: var(--bg-secondary);
+      border-color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .nav-list a.nav-cta {
+      background-color: var(--accent-cta);
+      color: #FFFFFF;
+      justify-content: center;
+    }
+
+    .nav-list a.nav-cta:hover {
+      background-color: var(--accent-cta-hover);
+      color: #FFFFFF;
+      border-color: var(--text-primary);
+    }
+
+    html.high-contrast .nav-list a.nav-cta {
+      background-color: #FFFF00;
+      color: #000000;
+    }
+
+    @media (min-width: 900px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .main-nav {
+        display: block;
+        width: auto;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        align-items: center;
+        margin-top: 0;
+        gap: 0.5rem;
+      }
+    }
+
+    /* ==========================================================================
+       7. PULSANTI
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-width: 48px;
+      min-height: 52px;
+      padding: 0.75rem 1.5rem;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--transition-speed), transform var(--transition-speed);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-amber);
+      color: #002B49;
+      border-color: var(--accent-amber);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-amber-hover);
+      border-color: #FFFFFF;
+    }
+
+    .btn-accent {
+      background-color: var(--accent-cta);
+      color: #FFFFFF;
+      border-color: var(--accent-cta);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-cta-hover);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(0, 29, 51, 0.65);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #FFFFFF;
+      color: #002B49;
+    }
+
+    html.high-contrast .btn-primary,
+    html.high-contrast .btn-accent {
+      background-color: #FFFF00;
+      color: #000000;
+      border-color: #FFFFFF;
+    }
+
+    html.high-contrast .btn-outline-light {
+      background-color: #000000;
+      color: #FFFF00;
+      border-color: #FFFF00;
+    }
+
+    /* ==========================================================================
+       8. HERO SECTION CON FOTO PANORAMICA E VELO AD ALTO CONTRASTO
+       ========================================================================== */
+    .hero {
+      background-color: var(--bg-hero);
+      background-image:
+        linear-gradient(135deg, rgba(0, 25, 46, 0.90) 0%, rgba(0, 43, 73, 0.78) 100%),
+        url("https://www.italianbeach.club/wp-content/uploads/2026/05/7a60529e-1928-4cc1-bcfd-fa7417c6d195-1-613x450-1.jpg");
+      background-size: cover;
+      background-position: center;
+      color: var(--text-on-dark);
+      padding-block: clamp(3.5rem, 8vw, 6.25rem);
+      border-bottom: 6px solid var(--accent-amber);
+    }
+
+    html.high-contrast .hero {
+      background-image: none;
+      background-color: #000000;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(0, 25, 46, 0.75);
+      border: 2px solid var(--accent-amber);
+      color: var(--text-on-dark);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+      margin-bottom: 2rem;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       9. SEZIONI, GALLERIE FOTOGRAFICHE E SCHEDE
+       ========================================================================== */
+    .section {
+      padding-block: clamp(2.75rem, 6vw, 4.5rem);
+    }
+
+    .section--alt {
+      background-color: var(--bg-secondary);
+      border-block: 2px solid var(--border-subtle);
+    }
+
+    .section-intro {
+      margin-bottom: 2rem;
+    }
+
+    /* Galleria fotografica accessibile */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    @media (min-width: 760px) {
+      .photo-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .photo-figure {
+      margin: 0;
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-hero);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Ritaglio pulito per la foto della passerella */
+    .photo-frame img.crop-walkway {
+      transform: scale(1.22);
+    }
+
+    .photo-caption {
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-top: 2px solid var(--border-subtle);
+      background-color: var(--bg-primary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-hero);
+      color: var(--accent-amber);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    html.high-contrast .card-icon {
+      background-color: #000000;
+      color: #FFFF00;
+      border-color: #FFFF00;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 1.85rem;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 900;
+      color: var(--accent-cta);
+    }
+
+    html.high-contrast .feature-list li::before {
+      color: #FFFF00;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .pet-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 860px) {
+      .pet-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: stretch;
+      }
+    }
+
+    .info-box {
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      border-left: 8px solid var(--accent-cta);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    html.high-contrast .info-box {
+      border-left-color: #FFFF00;
+    }
+
+    .location-banner {
+      margin-bottom: 1.75rem;
+    }
+
+    .location-banner .photo-frame {
+      aspect-ratio: 21 / 9;
+      min-height: 220px;
+    }
+
+    /* ==========================================================================
+       10. MODULO DI PRENOTAZIONE ACCESSIBILE
+       ========================================================================== */
+    .booking-form {
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+      box-shadow: var(--shadow-card);
+      max-width: 780px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      font-weight: 700;
+    }
+
+    .required-mark {
+      color: var(--accent-cta);
+      font-weight: 800;
+    }
+
+    html.high-contrast .required-mark {
+      color: #FFFF00;
+    }
+
+    .form-hint {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .form-control {
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      width: 100%;
+    }
+
+    .form-control[aria-invalid="true"] {
+      border-color: var(--error-text);
+      border-width: 3px;
+      background-color: var(--error-bg);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    fieldset.form-fieldset {
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      margin: 0 0 1.5rem 0;
+    }
+
+    fieldset.form-fieldset legend {
+      font-weight: 800;
+      padding-inline: 0.5rem;
+    }
+
+    .checkbox-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-height: 48px;
+      padding: 0.45rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .checkbox-item:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      accent-color: var(--accent-cta);
+      cursor: pointer;
+    }
+
+    .error-message {
+      color: var(--error-text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0;
+      display: none;
+    }
+
+    .error-message.is-visible {
+      display: block;
+    }
+
+    .status-banner {
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 3px solid;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    .status-banner--error {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-text);
+    }
+
+    .status-banner--success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-text);
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-hero);
+      color: var(--text-on-dark);
+      padding-block: 3rem 2rem;
+      border-top: 6px solid var(--accent-amber);
+    }
+
+    .site-footer a {
+      color: var(--accent-amber);
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 780px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr 1.2fr;
+      }
+    }
+
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      padding-top: 1.25rem;
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#contenuto-principale" class="skip-link">Salta al contenuto principale</a>
+
+  <!-- Barra degli Strumenti di Accessibilità -->
+  <aside class="a11y-toolbar" aria-label="Strumenti di accessibilità">
+    <div class="container a11y-toolbar__inner">
+      <p class="a11y-toolbar__title" id="a11y-toolbar-label">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="4.5" r="2"></circle>
+          <path d="M5 9h14M12 9v5m0 0-3.5 6M12 14l3.5 6"></path>
+        </svg>
+        Accessibilità
+      </p>
+
+      <div class="a11y-toolbar__controls" role="group" aria-labelledby="a11y-toolbar-label">
+        <button type="button" class="a11y-btn" id="btn-font-dec" aria-label="Riduci dimensione testo">
+          A−
+        </button>
+        <span class="font-size-badge" id="font-size-display" aria-hidden="true">100%</span>
+        <button type="button" class="a11y-btn" id="btn-font-inc" aria-label="Aumenta dimensione testo">
+          A+
+        </button>
+        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false">
+          Alto Contrasto
+        </button>
+        <button type="button" class="a11y-btn" id="btn-dyslexia" aria-pressed="false">
+          Font Dislessia
+        </button>
+        <button type="button" class="a11y-btn" id="btn-motion" aria-pressed="false">
+          Riduci Animazioni
+        </button>
+        <button type="button" class="a11y-btn" id="btn-reset" aria-label="Ripristina impostazioni predefinite">
+          Ripristina
+        </button>
+      </div>
+    </div>
+    <div id="a11y-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </aside>
+
+  <!-- Intestazione e Navigazione -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#contenuto-principale" class="brand" aria-label="Lido Onda Libera, torna all'inizio">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="3"></circle>
+          <path d="M6 21c3-3 6-3 9 0s6 3 9 0 4-2 6-1" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          <circle cx="24" cy="11" r="3.5" fill="currentColor"></circle>
+        </svg>
+        <span>Lido Onda Libera</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="navigazione-principale"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+        Menu
+      </button>
+
+      <nav id="navigazione-principale" class="main-nav" aria-label="Navigazione principale">
+        <ul class="nav-list">
+          <li><a href="#senza-barriere">Spiaggia Senza Barriere</a></li>
+          <li><a href="#pet-friendly">Area Pet-Friendly</a></li>
+          <li><a href="#come-arrivare">Come Arrivare</a></li>
+          <li><a href="#prenota" class="nav-cta">Prenota ora</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenuto Principale -->
+  <main id="contenuto-principale" tabindex="-1">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-titolo">
+      <div class="container">
+        <p class="hero-badge">
+          <span aria-hidden="true">★</span>
+          100% Senza Barriere &amp; Pet-Friendly
+        </p>
+        <h1 id="hero-titolo">Il mare è di tutti. Nessuno escluso.</h1>
+        <p class="hero-subtitle">
+          Al Lido Onda Libera trovi una spiaggia completamente accessibile, senza gradini né ostacoli, dove persone con disabilità, famiglie con passeggini e amici a quattro zampe vivono il mare in piena libertà.
+        </p>
+        <div class="hero-actions">
+          <a href="#prenota" class="btn btn-primary">Prenota la tua postazione</a>
+          <a href="#senza-barriere" class="btn btn-outline-light">Scopri i servizi accessibili</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEZIONE SPIAGGIA SENZA BARRIERE -->
+    <section id="senza-barriere" class="section" aria-labelledby="titolo-barriere">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="titolo-barriere">Spiaggia Senza Barriere</h2>
+          <p>
+            Abbiamo progettato ogni percorso e ogni servizio per offrirti autonomia, sicurezza e comfort, dal parcheggio fino all’ingresso in acqua.
+          </p>
+        </div>
+
+        <!-- Galleria fotografica dei servizi accessibili -->
+        <div class="photo-strip">
+          <figure class="photo-figure">
+            <div class="photo-frame">
+              <img
+                src="https://media.posterstore.com/site_images/6862c93892c536b9cc92986c_1404896567_PS51437-8.jpg"
+                alt="Ampia passerella in legno chiaro con corrimano laterali che attraversa la sabbia e arriva direttamente verso il mare"
+                class="crop-walkway"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="photo-caption">Passerelle larghe fino alla riva</figcaption>
+          </figure>
+
+          <figure class="photo-figure">
+            <div class="photo-frame">
+              <img
+                src="https://www.tessituraselva.com/wp-content/uploads/2024/07/sedia_job_accessibilita_spiaggia_mare_tessitura_selva-scaled.jpg"
+                alt="Ragazzo sorridente seduto su una sedia da mare anfibia JOB con grandi ruote gialle, spinto sulla spiaggia davanti al mare azzurro"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="photo-caption">Sedie da mare anfibie gratuite</figcaption>
+          </figure>
+
+          <figure class="photo-figure">
+            <div class="photo-frame">
+              <img
+                src="https://www.sbircialanotizia.it/wp-content/uploads/2026/04/27/caricamenti_982_123742141546_156.jpg"
+                alt="Pannello inclinato con mappa tattile in rilievo della costa e della spiaggia, leggibile al tatto e con legenda ad alto contrasto"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="photo-caption">Mappe tattili in rilievo e Braille</figcaption>
+          </figure>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+                <path d="M4 20 8 4M20 20 16 4M6 16h12M7 11h10M8 6h8"></path>
+              </svg>
+            </div>
+            <h3>Passerelle rigide fino alla battigia</h3>
+            <p>
+              Camminamenti larghi 180 cm in legno composito antiscivolo e antischeggia, senza dislivelli. Collegano l’ingresso, gli ombrelloni e il mare per carrozzine elettriche, manuali e passeggini.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="17" r="4"></circle>
+                <path d="M12 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM9 13l3-4h4l2 5h2"></path>
+                <path d="M3 21c2-1 4-1 6 0s4 1 6 0 4-1 6 0"></path>
+              </svg>
+            </div>
+            <h3>Sedie da mare anfibie gratuite</h3>
+            <p>
+              Mettiamo a disposizione 6 sedie anfibie (modelli JOB e Sand &amp; Sea) gratuite su richiesta. Puoi usarle in autonomia o chiedere il supporto del nostro personale formato per entrare in acqua.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+                <path d="M4 12h16M7 12V6a4 4 0 0 1 8 0M6 16v2m4-2v3m4-3v2m4-2v3"></path>
+              </svg>
+            </div>
+            <h3>Docce, spogliatoi e bagni attrezzati</h3>
+            <p>
+              Spazi ampi con raggio di manovra di almeno 180 cm, maniglioni di sostegno, sedute ribaltabili, docce calde a livello pavimento e lettino spogliatoio per adulti e bambini.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+                <path d="M12 3v18M5 8h14M5 16h14"></path>
+                <circle cx="8" cy="8" r="1.5" fill="currentColor"></circle>
+                <circle cx="16" cy="16" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <h3>Mappe tattili e percorsi sensoriali</h3>
+            <p>
+              All’ingresso trovi una mappa tattile in rilievo con testi in Braille e caratteri ingranditi. Percorsi tattilo-plantari guidano persone cieche e ipovedenti verso bar, servizi e riva.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEZIONE AREA PET-FRIENDLY -->
+    <section id="pet-friendly" class="section section--alt" aria-labelledby="titolo-pet">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="titolo-pet">Area Pet-Friendly: vacanza insieme al tuo cane</h2>
+          <p>
+            I cani di ogni taglia sono i benvenuti, inclusi ovviamente i cani guida e da assistenza (che hanno accesso gratuito in tutto lo stabilimento).
+          </p>
+        </div>
+
+        <div class="pet-layout">
+          <article class="card">
+            <h3>Cosa trovi nell’area dedicata</h3>
+            <ul class="feature-list">
+              <li><strong>Ombrelloni ben distanziati:</strong> almeno 5 metri tra una postazione e l’altra per garantire ombra e tranquillità.</li>
+              <li><strong>Acqua fresca sempre pronta:</strong> fontanelle dedicate e ciotole igienizzate fornite all’arrivo.</li>
+              <li><strong>Doccia per cani:</strong> postazione con acqua dolce a getto delicato e pedana antiscivolo per togliere salsedine e sabbia.</li>
+              <li><strong>Kit di benvenuto gratuito:</strong> sacchetti igienici biodegradabili e stuoia fresca su richiesta.</li>
+              <li><strong>Specchio d’acqua dedicato:</strong> accesso al mare consentito in ogni momento della giornata.</li>
+            </ul>
+          </article>
+
+          <figure class="photo-figure">
+            <div class="photo-frame" style="flex: 1;">
+              <img
+                src="https://www.rover.com/blog/wp-content/uploads/2019/05/mare-cani-e1438698290354.jpg"
+                alt="Bulldog inglese seduto comodamente su una sedia da spiaggia arancione all'ombra di un ombrellone colorato davanti al mare"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="photo-caption">Ombra ampia, relax e mare aperto anche per gli amici a quattro zampe</figcaption>
+          </figure>
+        </div>
+
+        <aside class="info-box" aria-labelledby="titolo-regole-pet">
+          <h3 id="titolo-regole-pet">Regole semplici per stare bene tutti</h3>
+          <p>Per vivere una giornata serena insieme agli altri ospiti ti chiediamo solo quattro piccole attenzioni:</p>
+          <ul class="feature-list">
+            <li>Porta con te il libretto sanitario aggiornato del tuo cane.</li>
+            <li>Usa il guinzaglio negli spostamenti lungo le passerelle e nelle aree comuni.</li>
+            <li>Raccogli subito eventuali bisogni usando i cestini dedicati vicini alle postazioni.</li>
+            <li>Assicurati che il tuo amico abbia sempre ombra e acqua durante le ore più calde.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. SEZIONE COME ARRIVARE E PARCHEGGI -->
+    <section id="come-arrivare" class="section" aria-labelledby="titolo-arrivare">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="titolo-arrivare">Come Arrivare e Parcheggi</h2>
+          <p>
+            Lido Onda Libera si trova sul Lungomare della Libertà 42, 00122 Lido di Ostia (RM). L’ingresso è completamente a livello stradale.
+          </p>
+        </div>
+
+        <figure class="photo-figure location-banner">
+          <div class="photo-frame">
+            <img
+              src="https://img.spiagge.it/images/site/msm/ecoresort-le-sirene---caroli-hotels-69e22f7f34fdf.jpg"
+              alt="Vista panoramica dall'alto dello stabilimento balneare immerso nel verde, con spiaggia attrezzata e mare cristallino a pochi passi dalla strada"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="photo-caption">Accesso diretto dalla strada pianeggiante, circondato dal verde fino alla riva</figcaption>
+        </figure>
+
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Parcheggi riservati all’ingresso</h3>
+            <ul class="feature-list">
+              <li><strong>12 stalli riservati gratuiti</strong> per veicoli con contrassegno disabili, situati a 10 metri dall’ingresso principale.</li>
+              <li>Larghezza stalli di 3,5 metri per consentire l’apertura comoda di rampe laterali e posteriori.</li>
+              <li>Fondo in asfalto liscio e regolare, senza ghiaia o buche.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Mezzi pubblici e pendenze del percorso</h3>
+            <ul class="feature-list">
+              <li><strong>Autobus accessibili:</strong> fermata "Lungomare Libertà / Onda" a 60 metri, servita dalla linea 06 con pedana ribassata.</li>
+              <li><strong>Pendenza massima del 4%:</strong> dall’ingresso alle passerelle sulla sabbia non ci sono gradini né salite ripide.</li>
+              <li><strong>Assistenza all’arrivo:</strong> se hai bisogno di una mano per scaricare attrezzature, chiamaci 5 minuti prima del tuo arrivo.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODULO DI PRENOTAZIONE ACCESSIBILE -->
+    <section id="prenota" class="section section--alt" aria-labelledby="titolo-prenota">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="titolo-prenota">Prenota la tua postazione</h2>
+          <p>
+            Compila i campi qui sotto per riservare il tuo ombrellone. I campi contrassegnati con l’asterisco (<span class="required-mark" aria-hidden="true">*</span><span class="sr-only">obbligatorio</span>) sono obbligatori.
+          </p>
+        </div>
+
+        <div id="form-error-summary" class="status-banner status-banner--error" role="alert" tabindex="-1" hidden>
+          <p style="margin-top: 0;">Controlla i campi indicati prima di inviare la richiesta:</p>
+          <ul id="form-error-list" style="margin-bottom: 0;"></ul>
+        </div>
+
+        <div id="form-success-message" class="status-banner status-banner--success" aria-live="polite" tabindex="-1" hidden>
+        </div>
+
+        <form id="booking-form" class="booking-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nome">Nome e cognome <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                class="form-control"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="errore-nome"
+              >
+              <p id="errore-nome" class="error-message"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Indirizzo email <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="hint-email errore-email"
+              >
+              <p id="hint-email" class="form-hint">Ti invieremo qui la conferma della prenotazione.</p>
+              <p id="errore-email" class="error-message"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Numero di telefono <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                class="form-control"
+                autocomplete="tel"
+                required
+                aria-required="true"
+                aria-describedby="hint-telefono errore-telefono"
+              >
+              <p id="hint-telefono" class="form-hint">Utile per concordare l’accoglienza se richiesto.</p>
+              <p id="errore-telefono" class="error-message"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="data-visita">Data della visita <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="date"
+                id="data-visita"
+                name="data-visita"
+                class="form-control"
+                required
+                aria-required="true"
+                aria-describedby="errore-data"
+              >
+              <p id="errore-data" class="error-message"></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ospiti">Numero di persone</label>
+            <select id="ospiti" name="ospiti" class="form-control">
+              <option value="1">1 persona</option>
+              <option value="2" selected>2 persone</option>
+              <option value="3">3 persone</option>
+              <option value="4">4 persone</option>
+              <option value="5+">5 o più persone</option>
+            </select>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend>Esigenze di accessibilità e accoglienza (facoltativo)</legend>
+            <div class="checkbox-list">
+              <label class="checkbox-item" for="need-job">
+                <input type="checkbox" id="need-job" name="esigenze" value="Sedia da mare anfibia">
+                <span><strong>Ho bisogno della sedia da mare anfibia</strong> (gratuita su richiesta)</span>
+              </label>
+
+              <label class="checkbox-item" for="need-dog">
+                <input type="checkbox" id="need-dog" name="esigenze" value="Area Pet-Friendly">
+                <span><strong>Porto il mio cane</strong> (postazione in Area Pet-Friendly con ciotola e ombra)</span>
+              </label>
+
+              <label class="checkbox-item" for="need-passerella">
+                <input type="checkbox" id="need-passerella" name="esigenze" value="Postazione adiacente alla passerella">
+                <span><strong>Desidero una postazione direttamente sulla passerella principale</strong></span>
+              </label>
+
+              <label class="checkbox-item" for="need-staff">
+                <input type="checkbox" id="need-staff" name="esigenze" value="Assistenza all'arrivo">
+                <span><strong>Richiedo supporto dello staff all’arrivo</strong> (dal parcheggio alla postazione)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="note">Altre note o richieste particolari (facoltativo)</label>
+            <textarea
+              id="note"
+              name="note"
+              class="form-control"
+              aria-describedby="hint-note"
+            ></textarea>
+            <p id="hint-note" class="form-hint">Ad esempio: orario di arrivo previsto, cane guida, o preferenza di vicinanza ai servizi.</p>
+          </div>
+
+          <button type="submit" class="btn btn-accent">Invia richiesta di prenotazione</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Lido Onda Libera</h2>
+          <p>
+            Lungomare della Libertà 42<br>
+            00122 Lido di Ostia (RM)
+          </p>
+          <p>
+            <strong>Orari di apertura:</strong><br>
+            Tutti i giorni, dalle 08:00 alle 20:00 (da maggio a ottobre).
+          </p>
+        </div>
+
+        <div>
+          <h2>Contatti diretti</h2>
+          <ul class="footer-list">
+            <li>
+              <a href="tel:+390655501928">Telefono: +39 06 5550 1928</a>
+            </li>
+            <li>
+              <a href="mailto:accoglienza@lidoondalibera.it">Email: accoglienza@lidoondalibera.it</a>
+            </li>
+          </ul>
+          <p>Rispondiamo anche via WhatsApp e SMS al numero di telefono indicato.</p>
+        </div>
+
+        <div>
+          <h2>Dichiarazione di Accessibilità</h2>
+          <p>
+            Questo sito è progettato secondo le linee guida <strong>WCAG 2.2 livello AA/AAA</strong> e i principi dello Universal Design. Garantisce contrasti elevati, piena navigabilità da tastiera, compatibilità con screen reader e personalizzazione tipografica.
+          </p>
+          <p>
+            Hai riscontrato una difficoltà su questo sito? Scrivici a
+            <a href="mailto:accessibilita@lidoondalibera.it">accessibilita@lidoondalibera.it</a>: interveniamo entro 48 ore.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin: 0;">&copy; 2026 Lido Onda Libera — Mare senza barriere.</p>
+        <a href="#contenuto-principale">Torna in cima alla pagina</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'lido_onda_libera_a11y_prefs';
+      const htmlEl = document.documentElement;
+      const announcer = document.getElementById('a11y-announcer');
+
+      const btnFontDec = document.getElementById('btn-font-dec');
+      const btnFontInc = document.getElementById('btn-font-inc');
+      const fontSizeDisplay = document.getElementById('font-size-display');
+      const btnContrast = document.getElementById('btn-contrast');
+      const btnDyslexia = document.getElementById('btn-dyslexia');
+      const btnMotion = document.getElementById('btn-motion');
+      const btnReset = document.getElementById('btn-reset');
+
+      const systemReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const defaultPrefs = {
+        fontScale: 100,
+        highContrast: false,
+        dyslexiaFont: false,
+        reducedMotion: systemReducedMotion
+      };
+
+      function loadPrefs() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return { ...defaultPrefs };
+          return { ...defaultPrefs, ...JSON.parse(saved) };
+        } catch (e) {
+          return { ...defaultPrefs };
+        }
+      }
+
+      function savePrefs(prefs) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+        } catch (e) {}
+      }
+
+      function announce(message) {
+        announcer.textContent = '';
+        setTimeout(() => {
+          announcer.textContent = message;
+        }, 50);
+      }
+
+      let prefs = loadPrefs();
+
+      function applyPrefs() {
+        const computedPercent = (112.5 * prefs.fontScale) / 100;
+        htmlEl.style.fontSize = computedPercent + '%';
+        fontSizeDisplay.textContent = prefs.fontScale + '%';
+
+        btnFontDec.disabled = prefs.fontScale <= 100;
+        btnFontInc.disabled = prefs.fontScale >= 150;
+
+        htmlEl.classList.toggle('high-contrast', prefs.highContrast);
+        btnContrast.setAttribute('aria-pressed', String(prefs.highContrast));
+
+        htmlEl.classList.toggle('dyslexia-font', prefs.dyslexiaFont);
+        btnDyslexia.setAttribute('aria-pressed', String(prefs.dyslexiaFont));
+
+        htmlEl.classList.toggle('reduced-motion', prefs.reducedMotion);
+        btnMotion.setAttribute('aria-pressed', String(prefs.reducedMotion));
+
+        savePrefs(prefs);
+      }
+
+      btnFontInc.addEventListener('click', function () {
+        if (prefs.fontScale < 150) {
+          prefs.fontScale += 10;
+          applyPrefs();
+          announce('Dimensione testo aumentata al ' + prefs.fontScale + ' per cento.');
+        }
+      });
+
+      btnFontDec.addEventListener('click', function () {
+        if (prefs.fontScale > 100) {
+          prefs.fontScale -= 10;
+          applyPrefs();
+          announce('Dimensione testo ridotta al ' + prefs.fontScale + ' per cento.');
+        }
+      });
+
+      btnContrast.addEventListener('click', function () {
+        prefs.highContrast = !prefs.highContrast;
+        applyPrefs();
+        announce(prefs.highContrast ? 'Modalità alto contrasto attivata.' : 'Modalità alto contrasto disattivata.');
+      });
+
+      btnDyslexia.addEventListener('click', function () {
+        prefs.dyslexiaFont = !prefs.dyslexiaFont;
+        applyPrefs();
+        announce(prefs.dyslexiaFont ? 'Font ad alta leggibilità per dislessia attivato.' : 'Font standard ripristinato.');
+      });
+
+      btnMotion.addEventListener('click', function () {
+        prefs.reducedMotion = !prefs.reducedMotion;
+        applyPrefs();
+        announce(prefs.reducedMotion ? 'Animazioni ridotte e messe in pausa.' : 'Animazioni riattivate.');
+      });
+
+      btnReset.addEventListener('click', function () {
+        prefs = { ...defaultPrefs };
+        applyPrefs();
+        announce('Tutte le impostazioni di accessibilità sono state ripristinate.');
+      });
+
+      applyPrefs();
+
+      /* Menu mobile */
+      const menuToggle = document.getElementById('menu-toggle');
+      const mainNav = document.getElementById('navigazione-principale');
+
+      function closeMenu() {
+        mainNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      menuToggle.addEventListener('click', function () {
+        const isOpen = mainNav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
+          closeMenu();
+          menuToggle.focus();
+        }
+      });
+
+      mainNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      /* Validazione Form */
+      const form = document.getElementById('booking-form');
+      const errorSummary = document.getElementById('form-error-summary');
+      const errorList = document.getElementById('form-error-list');
+      const successMessage = document.getElementById('form-success-message');
+
+      const dataInput = document.getElementById('data-visita');
+      const todayISO = new Date().toISOString().split('T')[0];
+      dataInput.setAttribute('min', todayISO);
+
+      function setFieldError(inputEl, errorEl, message) {
+        if (message) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          errorEl.textContent = 'Errore: ' + message;
+          errorEl.classList.add('is-visible');
+        } else {
+          inputEl.removeAttribute('aria-invalid');
+          errorEl.textContent = '';
+          errorEl.classList.remove('is-visible');
+        }
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const nomeInput = document.getElementById('nome');
+        const emailInput = document.getElementById('email');
+        const telInput = document.getElementById('telefono');
+        const errors = [];
+
+        if (!nomeInput.value.trim()) {
+          const msg = 'Inserisci il tuo nome e cognome.';
+          setFieldError(nomeInput, document.getElementById('errore-nome'), msg);
+          errors.push({ id: 'nome', message: msg });
+        } else {
+          setFieldError(nomeInput, document.getElementById('errore-nome'), '');
+        }
+
+        const emailVal = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailVal || !emailRegex.test(emailVal)) {
+          const msg = 'Inserisci un indirizzo email valido (es. mario.rossi@esempio.it).';
+          setFieldError(emailInput, document.getElementById('errore-email'), msg);
+          errors.push({ id: 'email', message: msg });
+        } else {
+          setFieldError(emailInput, document.getElementById('errore-email'), '');
+        }
+
+        const telVal = telInput.value.trim();
+        if (telVal.length < 6) {
+          const msg = 'Inserisci un numero di telefono valido per poterti contattare.';
+          setFieldError(telInput, document.getElementById('errore-telefono'), msg);
+          errors.push({ id: 'telefono', message: msg });
+        } else {
+          setFieldError(telInput, document.getElementById('errore-telefono'), '');
+        }
+
+        if (!dataInput.value) {
+          const msg = 'Seleziona la data della tua visita.';
+          setFieldError(dataInput, document.getElementById('errore-data'), msg);
+          errors.push({ id: 'data-visita', message: msg });
+        } else {
+          setFieldError(dataInput, document.getElementById('errore-data'), '');
+        }
+
+        if (errors.length > 0) {
+          successMessage.hidden = true;
+          errorList.innerHTML = '';
+
+          errors.forEach(function (err) {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + err.id;
+            a.textContent = err.message;
+            li.appendChild(a);
+            errorList.appendChild(li);
+          });
+
+          errorSummary.hidden = false;
+          errorSummary.focus();
+          return;
+        }
+
+        errorSummary.hidden = true;
+        const esigenzeSelezionate = Array.from(form.querySelectorAll('input[name="esigenze"]:checked'))
+          .map(function (cb) { return cb.value; });
+
+        const dettagliEsigenze = esigenzeSelezionate.length > 0
+          ? ' Abbiamo annotato le tue esigenze: ' + esigenzeSelezionate.join(', ') + '.'
+          : '';
+
+        successMessage.textContent =
+          'Grazie ' + nomeInput.value.trim() + '! La tua richiesta per il ' +
+          dataInput.value + ' è stata ricevuta.' + dettagliEsigenze +
+          ' Ti invieremo la conferma all’indirizzo ' + emailVal + '.';
+
+        successMessage.hidden = false;
+        successMessage.focus();
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
